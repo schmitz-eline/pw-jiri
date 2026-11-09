@@ -30,3 +30,5 @@ Thumbs.db
 /bootstrap/cache/
 /storage/app/
 /storage/framework/
+/.github/git-commit-instructions.md
+/.github/
