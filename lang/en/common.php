@@ -36,5 +36,11 @@ return [
             'email' => 'johndoe@gmail.com',
             'password' => 'Password1234',
         ]
+    ],
+
+    'link_titles' => [
+        'back_home' => 'Back to the home page',
+        'login' => 'To the login page',
+        'register' => 'To the account creation page',
     ]
 ];
