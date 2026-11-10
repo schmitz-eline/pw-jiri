@@ -22,24 +22,10 @@
 
 @layer views {
 
+    /* Général */
+
     h1, h2, a, button, p, span {
         @apply leading-none
-    }
-
-    .auth__body {
-        @apply relative min-h-screen flex inset-0 items-center justify-center
-    }
-
-    .auth__bg {
-        @apply absolute inset-0 w-full h-full object-cover -z-10
-    }
-
-    .auth__main-content {
-        @apply flex flex-col p-10 gap-20 bg-linen w-[50vw] overflow-scroll my-[10vh]
-    }
-
-    .auth__main-content p {
-        @apply leading-[1.4]
     }
 
     .primary-title {
@@ -56,5 +42,53 @@
 
     .btn--default {
         @apply text-linen bg-ash-brown
+    }
+
+    ::placeholder {
+        @apply text-ash-brown
+    }
+
+    /* Auth */
+
+    .auth__body {
+        @apply relative min-h-screen flex inset-0 items-center justify-center
+    }
+
+    .auth__bg {
+        @apply absolute inset-0 w-full h-full object-cover -z-10
+    }
+
+    .auth__main-content {
+        @apply flex flex-col p-10 gap-20 bg-linen w-[50vw] overflow-scroll my-[10vh]
+    }
+
+    .auth__description {
+        @apply font-semibold text-[28px] text-ash-brown leading-[1.4]
+    }
+
+    .auth__redirect {
+        @apply font-semibold text-xl text-ash-brown cursor-pointer leading-none
+    }
+
+    .auth__form {
+        @apply flex flex-col gap-10
+    }
+
+    /* Formulaires */
+
+    .field, .field__content {
+        @apply flex flex-col gap-3
+    }
+
+    .field__content label, .field__content input {
+        @apply font-semibold text-xl leading-none text-shadow-grey
+    }
+
+    .field__content input {
+        @apply bg-white border border-pale-oak rounded-lg p-2 w-100
+    }
+
+    .field__error {
+        @apply text-error
     }
 }
