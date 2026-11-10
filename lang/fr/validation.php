@@ -55,7 +55,7 @@ return [
     'doesnt_contain' => 'Le champ :attribute ne doit contenir aucune des valeurs suivantes : :values.',
     'doesnt_end_with' => 'Le champ :attribute ne doit pas se terminer par l’une des valeurs suivantes : :values.',
     'doesnt_start_with' => 'Le champ :attribute ne doit pas commencer par l’une des valeurs suivantes : :values.',
-    'email' => 'Le champ :attribute doit être une adresse e-mail valide.',
+    'email' => 'Le champ :attribute doit être une adresse email valide.',
     'encoding' => 'Le champ :attribute doit être encodé en :encoding.',
     'ends_with' => 'Le champ :attribute doit se terminer par l’une des valeurs suivantes : :values.',
     'enum' => 'La valeur sélectionnée pour :attribute est invalide.',
@@ -197,8 +197,12 @@ return [
     */
 
     'custom' => [
-        'attribute-name' => [
-            'rule-name' => 'message personnalisé',
+        'email' => [
+            'unique' => 'Cette adresse email est déjà utilisée.',
+        ],
+
+        'password' => [
+            'confirmed' => 'Les mots de passe ne correspondent pas.',
         ],
     ],
 
@@ -213,6 +217,12 @@ return [
     |
     */
 
-    'attributes' => [],
+    'attributes' => [
+        'first_name' => 'prénom',
+        'last_name' => 'nom',
+        'email' => 'adresse email',
+        'password' => 'mot de passe',
+        'password_confirmation' => 'confirmation du mot de passe',
+    ],
 
 ];
