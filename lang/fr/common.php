@@ -36,5 +36,11 @@ return [
             'email' => 'jeanvaljean@gmail.com',
             'password' => 'Motdepasse1234',
         ]
+    ],
+
+    'link_titles' => [
+        'back_home' => 'Retourner à la page d’accueil',
+        'login' => 'Vers la page de connexion',
+        'register' => 'Vers la page de création de compte',
     ]
 ];

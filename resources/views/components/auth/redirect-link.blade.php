@@ -1,5 +1,5 @@
-@props(['href'])
+@props(['href', 'title'])
 
-<a href="{{ $href }}" {{ $attributes->merge(['class' => 'underline']) }}>
+<a href="{{ $href }}" title="{{ $title }}" {{ $attributes->merge(['class' => 'underline']) }}>
     {{ $slot }}
 </a>

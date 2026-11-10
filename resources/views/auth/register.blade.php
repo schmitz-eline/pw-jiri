@@ -50,7 +50,7 @@
 
     <p class="auth__redirect">
         {{ __('common.register.redirect') }}&nbsp;
-        <x-auth.redirect-link href="{{ route('login') }}">
+        <x-auth.redirect-link href="{{ route('login') }}" title="{{ __('common.link_titles.login') }}">
             {{ __('common.actions.login') }}
         </x-auth.redirect-link>
     </p>
