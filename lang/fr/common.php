@@ -16,6 +16,14 @@ return [
         'redirect' => 'Vous avez déjà un compte ?',
     ],
 
+    'login' => [
+        'page_title' => 'Connexion',
+        'heading' => 'Me connecter',
+        'description' => 'Connectez-vous pour accéder à votre compte JIRI.',
+        'forgot_password' => 'J’ai oublié mon mot de passe',
+        'redirect' => 'Vous n’avez pas encore de compte ?',
+    ],
+
     'actions' => [
         'login' => 'Me connecter',
         'register' => 'Me créer un compte',
@@ -39,8 +47,6 @@ return [
     ],
 
     'link_titles' => [
-        'back_home' => 'Retourner à la page d’accueil',
-        'login' => 'Vers la page de connexion',
-        'register' => 'Vers la page de création de compte',
+        'back_welcome' => 'Retourner à la page de bienvenue',
     ]
 ];
