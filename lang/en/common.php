@@ -30,10 +30,17 @@ return [
         'description' => 'Enter your email address to receive a link to reset your password.',
     ],
 
+    'reset_password' => [
+        'page_title' => 'Reset password',
+        'heading' => 'Reset my password',
+        'description' => 'Enter your email address and choose a new password.',
+    ],
+
     'actions' => [
         'login' => 'Log in',
         'register' => 'Create an account',
         'send_reset_link' => 'Receive link',
+        'reset_password' => 'Reset my password',
     ],
 
     'form' => [
@@ -43,6 +50,8 @@ return [
             'email' => 'Email address',
             'password' => 'Password',
             'password_confirmation' => 'Confirm password',
+            'new_password' => 'New password',
+            'new_password_confirmation' => 'Confirm new password',
         ],
 
         'placeholders' => [

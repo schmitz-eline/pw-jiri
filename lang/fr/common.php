@@ -30,10 +30,17 @@ return [
         'description' => 'Entrez votre adresse email afin de recevoir un lien de réinitialisation de votre mot de passe.',
     ],
 
+    'reset_password' => [
+        'page_title' => 'Réinitialisation du mot de passe',
+        'heading' => 'Réinitialiser mon mot de passe',
+        'description' => 'Entrez votre adresse email et choisissez votre nouveau mot de passe.',
+    ],
+
     'actions' => [
         'login' => 'Me connecter',
         'register' => 'Me créer un compte',
         'send_reset_link' => 'Recevoir le lien',
+        'reset_password' => 'Réinitialiser mon mot de passe',
     ],
 
     'form' => [
@@ -43,6 +50,8 @@ return [
             'email' => 'Adresse email',
             'password' => 'Mot de passe',
             'password_confirmation' => 'Confirmer le mot de passe',
+            'new_password' => 'Nouveau mot de passe',
+            'new_password_confirmation' => 'Confirmer le nouveau mot de passe',
         ],
 
         'placeholders' => [
