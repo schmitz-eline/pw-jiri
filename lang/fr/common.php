@@ -24,9 +24,16 @@ return [
         'redirect' => 'Vous n’avez pas encore de compte ?',
     ],
 
+    'request_password_reset_link' => [
+        'page_title' => 'Mot de passe oublié',
+        'heading' => 'Mot de passe oublié ?',
+        'description' => 'Entrez votre adresse email afin de recevoir un lien de réinitialisation de votre mot de passe.',
+    ],
+
     'actions' => [
         'login' => 'Me connecter',
         'register' => 'Me créer un compte',
+        'send_reset_link' => 'Recevoir le lien',
     ],
 
     'form' => [
