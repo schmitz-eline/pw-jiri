@@ -24,9 +24,16 @@ return [
         'redirect' => 'Don’t have an account yet?',
     ],
 
+    'request_password_reset_link' => [
+        'page_title' => 'Forgot Password',
+        'heading' => 'Forgot your password?',
+        'description' => 'Enter your email address to receive a link to reset your password.',
+    ],
+
     'actions' => [
         'login' => 'Log in',
         'register' => 'Create an account',
+        'send_reset_link' => 'Receive link',
     ],
 
     'form' => [

@@ -14,9 +14,9 @@ return [
     */
 
     'reset' => 'Votre mot de passe a été réinitialisé.',
-    'sent' => 'Nous vous avons envoyé le lien de réinitialisation de votre mot de passe par e-mail.',
+    'sent' => 'Le lien de réinitialisation a été envoyé. Vérifiez votre boîte de réception.',
     'throttled' => 'Veuillez attendre avant de réessayer.',
     'token' => 'Ce jeton de réinitialisation de mot de passe est invalide.',
-    'user' => 'Nous ne trouvons aucun utilisateur avec cette adresse e-mail.',
+    'user' => 'Nous ne trouvons aucun utilisateur avec cette adresse email.',
 
 ];
