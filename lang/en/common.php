@@ -16,6 +16,14 @@ return [
         'redirect' => 'Already have an account?',
     ],
 
+    'login' => [
+        'page_title' => 'Login',
+        'heading' => 'Log in',
+        'description' => 'Log in to access your JIRI account.',
+        'forgot_password' => 'I forgot my password',
+        'redirect' => 'Don’t have an account yet?',
+    ],
+
     'actions' => [
         'login' => 'Log in',
         'register' => 'Create an account',
