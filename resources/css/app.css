@@ -18,6 +18,7 @@
     --color-soft-blush: #FFD8D8;
 
     --color-error: #D10000;
+    --color-feedback: #417000;
 }
 
 @layer views {
@@ -90,5 +91,9 @@
 
     .field__error {
         @apply text-error text-xl
+    }
+
+    .feedback {
+        @apply font-semibold text-xl leading-none text-feedback
     }
 }
