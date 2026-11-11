@@ -39,8 +39,6 @@ return [
     ],
 
     'link_titles' => [
-        'back_home' => 'Back to the home page',
-        'login' => 'To the login page',
-        'register' => 'To the account creation page',
+        'back_welcome' => 'Back to the welcome page',
     ]
 ];
