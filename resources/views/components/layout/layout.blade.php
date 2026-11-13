@@ -1,4 +1,4 @@
-@props(['page_title', 'layout'])
+@props(['page_title', 'layout', 'heading' => null])
 
     <!doctype html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -17,7 +17,18 @@
     </body>
 @elseif($layout === 'app')
     <body class="app__body">
-    {{ $slot }}
+    <x-app.sidebar.sidebar/>
+    <main class="app__main-content">
+        @if($page_title === __('common.dashboard.page_title'))
+            <h1 class="sro">{{ __('common.dashboard.page_title') }}</h1>
+            <p class="primary-title">
+                {{ __('common.dashboard.greeting', ['user_first_name' => auth()->user()->first_name]) }}
+            </p>
+        @else
+            <h1 class="primary-title">{{ $heading ?? $page_title }}</h1>
+        @endif
+        {{ $slot }}
+    </main>
     </body>
 @endif
 </html>

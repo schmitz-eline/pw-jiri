@@ -36,11 +36,32 @@ return [
         'description' => 'Enter your email address and choose a new password.',
     ],
 
+    'dashboard' => [
+        'page_title' => 'Dashboard',
+        'greeting' => 'Hi :user_first_name!',
+    ],
+
+    'sidebar' => [
+        'group_titles' => [
+            'nav' => 'Navigation',
+            'account' => 'Account',
+        ],
+
+        'links' => [
+            'dashboard' => 'Dashboard',
+            'exams' => 'Exams',
+            'projects' => 'Projects',
+            'contacts' => 'Contacts',
+            'settings' => 'Settings',
+        ]
+    ],
+
     'actions' => [
         'login' => 'Log in',
         'register' => 'Create an account',
         'send_reset_link' => 'Receive link',
         'reset_password' => 'Reset my password',
+        'logout' => 'Log out',
     ],
 
     'form' => [
@@ -64,5 +85,6 @@ return [
 
     'link_titles' => [
         'back_welcome' => 'Back to the welcome page',
+        'back_dashboard' => 'Back to the dashboard',
     ]
 ];

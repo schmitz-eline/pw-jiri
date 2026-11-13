@@ -25,6 +25,14 @@
 
     /* Général */
 
+    .sro {
+        @apply absolute -left-249.75 top-auto w-px h-px overflow-hidden
+    }
+
+    body {
+        @apply min-h-screen flex
+    }
+
     h1, h2, a, button, p, span {
         @apply leading-none
     }
@@ -52,7 +60,7 @@
     /* Auth */
 
     .auth__body {
-        @apply relative min-h-screen flex inset-0 items-center justify-center
+        @apply relative inset-0 items-center justify-center
     }
 
     .auth__bg {
@@ -73,6 +81,42 @@
 
     .auth__form {
         @apply flex flex-col gap-10
+    }
+
+    /* App */
+
+    .app__body {
+        @apply bg-linen
+    }
+
+    .app__main-content {
+        @apply p-10
+    }
+
+    /* Sidebar */
+
+    .app__sidebar {
+        @apply flex flex-col bg-shadow-grey text-linen px-6 py-10 gap-20
+    }
+
+    .sidebar__menu {
+        @apply flex flex-col gap-10
+    }
+
+    .sidebar__menu__group {
+        @apply flex flex-col gap-4
+    }
+
+    .sidebar__menu__group span {
+        @apply text-dusty-taupe text-[14px] uppercase
+    }
+
+    .sidebar__menu__group ul {
+        @apply flex flex-col gap-2
+    }
+
+    .sidebar__link {
+        @apply flex items-center text-pale-oak gap-3
     }
 
     /* Formulaires */

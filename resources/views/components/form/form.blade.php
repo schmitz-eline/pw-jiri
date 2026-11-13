@@ -1,6 +1,6 @@
 @props(['action', 'method'])
 
-<form action="{{ $action }}" method="{{ $method }}" {{ $attributes->merge(['class' => 'form']) }}>
+<form action="{{ $action }}" method="{{ $method }}" {{ $attributes }}>
     @csrf
     {{ $slot }}
 </form>
