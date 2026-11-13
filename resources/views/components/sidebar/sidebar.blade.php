@@ -11,25 +11,25 @@
             <span>{{ __('common.sidebar.group_titles.nav') }}</span>
             <ul>
                 <li>
-                    <x-sidebar.link href="{{ route('dashboard') }}">
+                    <x-sidebar.link href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">
                         <x-icons.dashboard width="16" height="16" color="var(--color-pale-oak)"/>
                         {{ __('common.sidebar.links.dashboard') }}
                     </x-sidebar.link>
                 </li>
                 <li>
-                    <x-sidebar.link href="{{ route('exams') }}">
+                    <x-sidebar.link href="{{ route('exams') }}" :active="request()->routeIs('exams')">
                         <x-icons.date width="16" height="16" color="var(--color-pale-oak)"/>
                         {{ __('common.sidebar.links.exams') }}
                     </x-sidebar.link>
                 </li>
                 <li>
-                    <x-sidebar.link href="{{ route('projects') }}">
+                    <x-sidebar.link href="{{ route('projects') }}" :active="request()->routeIs('projects')">
                         <x-icons.project width="16" height="14" color="var(--color-pale-oak)"/>
                         {{ __('common.sidebar.links.projects') }}
                     </x-sidebar.link>
                 </li>
                 <li>
-                    <x-sidebar.link href="{{ route('contacts') }}">
+                    <x-sidebar.link href="{{ route('contacts') }}" :active="request()->routeIs('contacts')">
                         <x-icons.contacts width="16" height="14" color="var(--color-pale-oak)"/>
                         {{ __('common.sidebar.links.contacts') }}
                     </x-sidebar.link>
@@ -41,7 +41,7 @@
             <span>{{ __('common.sidebar.group_titles.account') }}</span>
             <ul>
                 <li>
-                    <x-sidebar.link href="{{ route('settings') }}">
+                    <x-sidebar.link href="{{ route('settings') }}" :active="request()->routeIs('settings')">
                         <x-icons.settings width="16" height="16" color="var(--color-pale-oak)"/>
                         {{ __('common.sidebar.links.settings') }}
                     </x-sidebar.link>

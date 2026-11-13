@@ -119,6 +119,10 @@
         @apply flex items-center text-pale-oak gap-3
     }
 
+    .sidebar__link--active {
+        @apply bg-ash-brown
+    }
+
     /* Formulaires */
 
     .field, .field__content {
