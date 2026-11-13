@@ -36,11 +36,32 @@ return [
         'description' => 'Entrez votre adresse email et choisissez votre nouveau mot de passe.',
     ],
 
+    'dashboard' => [
+        'page_title' => 'Dashboard',
+        'greeting' => 'Bonjour :user_first_name !',
+    ],
+
+    'sidebar' => [
+        'group_titles' => [
+            'nav' => 'Navigation',
+            'account' => 'Compte',
+        ],
+
+        'links' => [
+            'dashboard' => 'Dashboard',
+            'exams' => 'Épreuves',
+            'projects' => 'Projets',
+            'contacts' => 'Contacts',
+            'settings' => 'Réglages',
+        ]
+    ],
+
     'actions' => [
         'login' => 'Me connecter',
         'register' => 'Me créer un compte',
         'send_reset_link' => 'Recevoir le lien',
         'reset_password' => 'Réinitialiser mon mot de passe',
+        'logout' => 'Me déconnecter',
     ],
 
     'form' => [
@@ -64,5 +85,6 @@ return [
 
     'link_titles' => [
         'back_welcome' => 'Retourner à la page de bienvenue',
+        'back_dashboard' => 'Retourner au dashboard',
     ]
 ];
