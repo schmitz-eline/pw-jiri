@@ -17,7 +17,7 @@
     </body>
 @elseif($layout === 'app')
     <body class="app__body">
-    <x-app.sidebar.sidebar/>
+    <x-sidebar.sidebar/>
     <main class="app__main-content">
         @if($page_title === __('common.dashboard.page_title'))
             <h1 class="sro">{{ __('common.dashboard.page_title') }}</h1>

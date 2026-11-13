@@ -41,6 +41,22 @@ return [
         'greeting' => 'Bonjour :user_first_name !',
     ],
 
+    'exams' => [
+        'page_title' => 'Épreuves',
+    ],
+
+    'projects' => [
+        'page_title' => 'Projets',
+    ],
+
+    'contacts' => [
+        'page_title' => 'Contacts',
+    ],
+
+    'settings' => [
+        'page_title' => 'Réglages',
+    ],
+
     'sidebar' => [
         'group_titles' => [
             'nav' => 'Navigation',
