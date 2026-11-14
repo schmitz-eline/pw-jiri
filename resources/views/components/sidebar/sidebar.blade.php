@@ -17,19 +17,19 @@
                     </x-sidebar.link>
                 </li>
                 <li>
-                    <x-sidebar.link href="{{ route('exams') }}" :active="request()->routeIs('exams')">
+                    <x-sidebar.link href="{{ route('exams.index') }}" :active="request()->routeIs('exams.*')">
                         <x-icons.date width="16" height="16" color="var(--color-pale-oak)"/>
                         {{ __('common.sidebar.links.exams') }}
                     </x-sidebar.link>
                 </li>
                 <li>
-                    <x-sidebar.link href="{{ route('projects') }}" :active="request()->routeIs('projects')">
+                    <x-sidebar.link href="{{ route('projects.index') }}" :active="request()->routeIs('projects.*')">
                         <x-icons.project width="16" height="14" color="var(--color-pale-oak)"/>
                         {{ __('common.sidebar.links.projects') }}
                     </x-sidebar.link>
                 </li>
                 <li>
-                    <x-sidebar.link href="{{ route('contacts') }}" :active="request()->routeIs('contacts')">
+                    <x-sidebar.link href="{{ route('contacts.index') }}" :active="request()->routeIs('contacts.*')">
                         <x-icons.contacts width="16" height="14" color="var(--color-pale-oak)"/>
                         {{ __('common.sidebar.links.contacts') }}
                     </x-sidebar.link>
