@@ -9,10 +9,10 @@ class ExamSeeder extends Seeder
 {
     public function run(): void
     {
-        $myriam = User::where('email', 'myriam.dupont@hepl.be')->first();
-        $dylan = User::where('email', 'dylan.jacquet@hepl.be')->first();
-        $daniel = User::where('email', 'daniel.schreurs@hepl.be')->first();
-        $dominique = User::where('email', 'dominique.vilain@hepl.be')->first();
+        $myriam = User::whereEmail('myriam.dupont@hepl.be')->first();
+        $dylan = User::whereEmail('dylan.jacquet@hepl.be')->first();
+        $daniel = User::whereEmail('daniel.schreurs@hepl.be')->first();
+        $dominique = User::whereEmail('dominique.vilain@hepl.be')->first();
 
         $daniel->exams()->create([
             'name' => 'PFE juin 2028',
