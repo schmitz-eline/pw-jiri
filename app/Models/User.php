@@ -35,4 +35,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Exam::class)->orderByDesc('date');
     }
+
+    public function contacts(): HasMany
+    {
+        return $this->hasMany(Contact::class, 'user_id')->orderBy('last_name');
+    }
 }
