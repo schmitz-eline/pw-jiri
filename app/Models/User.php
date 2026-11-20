@@ -40,4 +40,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Contact::class, 'user_id')->orderBy('last_name');
     }
+
+    public function projects(): HasMany
+    {
+        return $this->hasMany(Project::class, 'user_id')->orderBy('name');
+    }
 }
