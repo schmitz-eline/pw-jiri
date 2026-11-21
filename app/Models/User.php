@@ -33,7 +33,34 @@ class User extends Authenticatable
 
     public function exams(): HasMany
     {
-        return $this->hasMany(Exam::class)->orderByDesc('date');
+        return $this->hasMany(Exam::class);
+    }
+
+    public function upcomingExams(): HasMany
+    {
+        return $this->exams()
+            ->where('date', '>', now())
+            ->oldest('date');
+    }
+
+    public function draftExams(): HasMany
+    {
+        //TODO: changer en fonction de si on a entré tous les étudiants / évaluateurs / projets (au moins un de chaque)
+        return $this->exams()->oldest('date');
+    }
+
+    public function ongoingExams(): HasMany
+    {
+        //TODO: changer en fonction de si on a cliqué sur 'Démarrer l’épreuve'
+        return $this->exams()->oldest('date');
+    }
+
+    public function pastExams(): HasMany
+    {
+        //TODO: changer en fonction de si on a cliqué sur 'Terminer l’épreuve'
+        return $this->exams()
+            ->where('date', '<', now())
+            ->orderByDesc('date');
     }
 
     public function contacts(): HasMany

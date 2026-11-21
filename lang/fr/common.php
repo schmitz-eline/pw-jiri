@@ -43,6 +43,28 @@ return [
 
     'exams' => [
         'page_title' => 'Épreuves',
+        'cards' => [
+            'link_title' => 'Voir les détails de l’épreuve',
+            'empty_text' => 'Aucune épreuve :empty_exams',
+            'empty_status' => [
+                'ongoing' => 'en cours',
+                'draft' => 'en cours de préparation',
+                'upcoming' => 'à venir',
+                'past' => 'terminée',
+            ],
+            'section_titles' => [
+                'ongoing' => 'En cours',
+                'draft' => 'En cours de préparation',
+                'upcoming' => 'Prochainement',
+                'past' => 'Terminées',
+            ],
+            'badges' => [
+                'ongoing' => 'En cours',
+                'draft' => 'En cours de préparation',
+                'upcoming' => 'Prochainement',
+                'past' => 'Terminée',
+            ],
+        ],
     ],
 
     'projects' => [

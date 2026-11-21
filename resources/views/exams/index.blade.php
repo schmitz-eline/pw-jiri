@@ -1,9 +1,18 @@
 <x-layout.layout page_title="{{ __('common.exams.page_title') }}" layout="app">
-    @if($exams->isNotEmpty())
-        @foreach($exams as $exam)
-            <p>{{ $exam->name }}, {{ $exam->date->translatedFormat('j F Y') }}, {{ $exam->start_time->format('H\hi') }} - {{ $exam->end_time->format('H\hi') }}</p>
-        @endforeach
-    @else
-        <p>Aucune épreuve à afficher</p>
-    @endif
+    <x-ui.exam-cards-list category="ongoing" :exams="$ongoingExams">
+        {{ __('common.exams.cards.section_titles.ongoing') }}
+        <x-slot:empty_exams>{{ __('common.exams.cards.empty_status.ongoing') }}</x-slot:empty_exams>
+    </x-ui.exam-cards-list>
+    <x-ui.exam-cards-list category="draft" :exams="$draftExams">
+        {{ __('common.exams.cards.section_titles.draft') }}
+        <x-slot:empty_exams>{{ __('common.exams.cards.empty_status.draft') }}</x-slot:empty_exams>
+    </x-ui.exam-cards-list>
+    <x-ui.exam-cards-list category="upcoming" :exams="$upcomingExams">
+        {{ __('common.exams.cards.section_titles.upcoming') }}
+        <x-slot:empty_exams>{{ __('common.exams.cards.empty_status.upcoming') }}</x-slot:empty_exams>
+    </x-ui.exam-cards-list>
+    <x-ui.exam-cards-list category="past" :exams="$pastExams">
+        {{ __('common.exams.cards.section_titles.past') }}
+        <x-slot:empty_exams>{{ __('common.exams.cards.empty_status.past') }}</x-slot:empty_exams>
+    </x-ui.exam-cards-list>
 </x-layout.layout>
