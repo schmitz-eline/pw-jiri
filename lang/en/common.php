@@ -43,6 +43,28 @@ return [
 
     'exams' => [
         'page_title' => 'Exams',
+        'cards' => [
+            'link_title' => 'See exam details',
+            'empty_text' => 'No :empty_exams exams',
+            'empty_status' => [
+                'ongoing' => 'ongoing',
+                'draft' => 'in preparation',
+                'upcoming' => 'upcoming',
+                'past' => 'finished',
+            ],
+            'section_titles' => [
+                'ongoing' => 'Ongoing',
+                'draft' => 'In preparation',
+                'upcoming' => 'Upcoming',
+                'past' => 'Finished',
+            ],
+            'badges' => [
+                'ongoing' => 'Ongoing',
+                'draft' => 'In preparation',
+                'upcoming' => 'Upcoming',
+                'past' => 'Finished',
+            ],
+        ],
     ],
 
     'projects' => [

@@ -42,7 +42,7 @@
     }
 
     .secondary-title {
-        @apply font-semibold text-[28px] text-shadow-grey
+        @apply font-semibold text-[28px] text-ash-brown
     }
 
     .btn {
@@ -54,7 +54,7 @@
     }
 
     ::placeholder {
-        @apply text-ash-brown
+        @apply text-dusty-taupe
     }
 
     /* Auth */
@@ -90,7 +90,7 @@
     }
 
     .app__main-content {
-        @apply p-10
+        @apply p-10 flex flex-col gap-20
     }
 
     /* Sidebar */
@@ -130,11 +130,15 @@
     }
 
     .field__content label, .field__content input {
-        @apply font-semibold text-xl leading-none text-shadow-grey
+        @apply font-semibold text-xl leading-none
+    }
+
+    .field__content label {
+        @apply text-shadow-grey
     }
 
     .field__content input {
-        @apply bg-white border border-pale-oak rounded-lg p-2 w-100
+        @apply bg-white border border-pale-oak rounded-lg p-2 w-100 text-ash-brown
     }
 
     .field__error {
@@ -143,5 +147,51 @@
 
     .feedback {
         @apply font-semibold text-xl leading-none text-feedback
+    }
+
+    /* Cartes épreuves */
+
+    .exams__section {
+        @apply flex flex-col gap-5
+    }
+
+    .exams__list {
+        @apply grid grid-cols-[repeat(3,1fr)] gap-5
+    }
+
+    .exams__card {
+        @apply font-semibold leading-none border-pale-oak border-2 rounded-lg overflow-hidden w-70 shadow-[2px_2px_4px_rgba(45,38,35,0.25)]
+    }
+
+    .exams__card__title {
+        @apply text-[20px] text-shadow-grey p-4 bg-white border-b-pale-oak border-b-2 truncate
+    }
+
+    .exams__card__details {
+        @apply flex flex-col gap-4 p-4 bg-white text-ash-brown
+    }
+
+    .exams__card__date, .exams__card__time {
+        @apply flex items-center gap-3 text-[20px]
+    }
+
+    .exams__card__status {
+        @apply text-[14px] px-2 py-1 rounded-full w-fit
+    }
+
+    .exam-status--upcoming {
+        @apply bg-icy-aqua
+    }
+
+    .exam-status--past {
+        @apply bg-tea-green
+    }
+
+    .exam-status--ongoing {
+        @apply bg-apricot-cream
+    }
+
+    .exam-status--draft {
+        @apply bg-soft-blush
     }
 }
