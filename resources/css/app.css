@@ -156,7 +156,7 @@
     }
 
     .exams__list {
-        @apply grid grid-cols-[repeat(3,1fr)] gap-5
+        @apply grid grid-cols-[1fr] md:grid-cols-[repeat(2,1fr)] lg:grid-cols-[repeat(3,1fr)] gap-5
     }
 
     .exams__card {

@@ -1,4 +1,6 @@
 <x-layout.layout page_title="{{ __('common.exams.page_title') }}" layout="app">
+    <h1 class="primary-title">{{ __('common.exams.page_title') }}</h1>
+
     <x-ui.exam-cards-list category="ongoing" :exams="$ongoingExams">
         {{ __('common.exams.cards.section_titles.ongoing') }}
         <x-slot:empty_exams>{{ __('common.exams.cards.empty_status.ongoing') }}</x-slot:empty_exams>
