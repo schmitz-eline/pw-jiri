@@ -46,7 +46,7 @@
     }
 
     .btn {
-        @apply font-semibold text-2xl px-3 py-2 rounded-sm w-fit cursor-pointer
+        @apply font-semibold text-2xl px-3 py-2 rounded-sm w-fit cursor-pointer flex gap-3
     }
 
     .btn--default {
@@ -129,7 +129,7 @@
         @apply flex flex-col gap-3
     }
 
-    .field__content label, .field__content input {
+    .field__content label, .field__content input, .search-form input {
         @apply font-semibold text-xl leading-none
     }
 
@@ -138,7 +138,15 @@
     }
 
     .field__content input {
-        @apply bg-white border border-pale-oak rounded-lg p-2 w-100 text-ash-brown
+        @apply bg-white border-2 border-pale-oak rounded-lg p-2 w-100 text-ash-brown
+    }
+
+    .search-form {
+        @apply bg-white border-2 border-pale-oak px-3 py-2 text-ash-brown rounded-full flex items-center gap-10
+    }
+
+    .search-form input {
+        @apply field-sizing-content w-50 focus-visible:outline-none
     }
 
     .field__error {
@@ -156,7 +164,7 @@
     }
 
     .exams__list {
-        @apply grid grid-cols-[repeat(3,1fr)] gap-5
+        @apply grid grid-cols-[1fr] md:grid-cols-[repeat(2,1fr)] lg:grid-cols-[repeat(3,1fr)] gap-5
     }
 
     .exams__card {

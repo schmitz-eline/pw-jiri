@@ -42,7 +42,15 @@ return [
     ],
 
     'exams' => [
-        'page_title' => 'Exams',
+        'page_titles' => [
+            'index' => 'Exams',
+            'create' => 'New exam',
+            'edit' => 'Details of the exam',
+        ],
+        'headings' => [
+            'index' => 'Exams',
+            'create' => 'Prepare a new exam',
+        ],
         'cards' => [
             'link_title' => 'See exam details',
             'empty_text' => 'No :empty_exams exams',
@@ -100,6 +108,7 @@ return [
         'send_reset_link' => 'Receive link',
         'reset_password' => 'Reset my password',
         'logout' => 'Log out',
+        'create_exam' => 'Prepare a new exam',
     ],
 
     'form' => [
@@ -111,6 +120,7 @@ return [
             'password_confirmation' => 'Confirm password',
             'new_password' => 'New password',
             'new_password_confirmation' => 'Confirm new password',
+            'search' => 'Search',
         ],
 
         'placeholders' => [
@@ -118,6 +128,7 @@ return [
             'last_name' => 'Doe',
             'email' => 'johndoe@gmail.com',
             'password' => 'Password1234',
+            'search' => 'Search',
         ]
     ],
 

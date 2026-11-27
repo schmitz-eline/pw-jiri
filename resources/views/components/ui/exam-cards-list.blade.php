@@ -3,13 +3,13 @@
 @if($exams->isNotEmpty())
     <section class="exams__section">
         <h2 class="secondary-title">{{ $slot }} ({{ $exams->count() }})</h2>
-        <ul class="exams__list">
+        <ol class="exams__list">
             @foreach($exams as $exam)
                 <li>
                     <x-ui.exam-card :exam="$exam" :category="$category"/>
                 </li>
             @endforeach
-        </ul>
+        </ol>
     </section>
 @else
     <p class="secondary-title">{{ __('common.exams.cards.empty_text', ['empty_exams' => $empty_exams]) }}</p>

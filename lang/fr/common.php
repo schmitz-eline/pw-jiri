@@ -42,7 +42,15 @@ return [
     ],
 
     'exams' => [
-        'page_title' => 'Épreuves',
+        'page_titles' => [
+            'index' => 'Épreuves',
+            'create' => 'Nouvelle épreuve',
+            'edit' => 'Détails de l’épreuve'
+        ],
+        'headings' => [
+            'index' => 'Épreuves',
+            'create' => 'Préparer une nouvelle épreuve',
+        ],
         'cards' => [
             'link_title' => 'Voir les détails de l’épreuve',
             'empty_text' => 'Aucune épreuve :empty_exams',
@@ -100,6 +108,7 @@ return [
         'send_reset_link' => 'Recevoir le lien',
         'reset_password' => 'Réinitialiser mon mot de passe',
         'logout' => 'Me déconnecter',
+        'create_exam' => 'Préparer une nouvelle épreuve',
     ],
 
     'form' => [
@@ -111,6 +120,7 @@ return [
             'password_confirmation' => 'Confirmer le mot de passe',
             'new_password' => 'Nouveau mot de passe',
             'new_password_confirmation' => 'Confirmer le nouveau mot de passe',
+            'search' => 'Rechercher',
         ],
 
         'placeholders' => [
@@ -118,6 +128,7 @@ return [
             'last_name' => 'Valjean',
             'email' => 'jeanvaljean@gmail.com',
             'password' => 'Motdepasse1234',
+            'search' => 'Rechercher',
         ]
     ],
 
