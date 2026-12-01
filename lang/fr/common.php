@@ -109,6 +109,11 @@ return [
         'reset_password' => 'Réinitialiser mon mot de passe',
         'logout' => 'Me déconnecter',
         'create_exam' => 'Préparer une nouvelle épreuve',
+        'back_to_exams' => 'Toutes les épreuves',
+        'save' => 'Enregistrer',
+        'delete' => 'Supprimer',
+        'confirm_delete' => 'Oui, supprimer',
+        'cancel' => 'Annuler',
     ],
 
     'form' => [
@@ -120,7 +125,11 @@ return [
             'password_confirmation' => 'Confirmer le mot de passe',
             'new_password' => 'Nouveau mot de passe',
             'new_password_confirmation' => 'Confirmer le nouveau mot de passe',
-            'search' => 'Rechercher',
+            'search_exam' => 'Rechercher une épreuve',
+            'exam_name' => 'Nom',
+            'exam_date' => 'Date',
+            'start_time' => 'Début',
+            'end_time' => 'Fin',
         ],
 
         'placeholders' => [
@@ -129,11 +138,19 @@ return [
             'email' => 'jeanvaljean@gmail.com',
             'password' => 'Motdepasse1234',
             'search' => 'Rechercher',
+            'exam_name' => 'Nouvelle épreuve',
         ]
     ],
 
     'link_titles' => [
         'back_welcome' => 'Retourner à la page de bienvenue',
         'back_dashboard' => 'Retourner au dashboard',
-    ]
+    ],
+
+    'modal_messages' => [
+        'exam_created' => 'Épreuve préparée avec succès.',
+        'exam_updated' => 'Épreuve mise à jour avec succès.',
+        'exam_deleted' => 'Épreuve supprimée avec succès.',
+        'delete_exam' => 'Voulez-vous vraiment supprimer cette épreuve ?',
+    ],
 ];

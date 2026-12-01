@@ -109,6 +109,11 @@ return [
         'reset_password' => 'Reset my password',
         'logout' => 'Log out',
         'create_exam' => 'Prepare a new exam',
+        'back_to_exams' => 'All exams',
+        'save' => 'Save',
+        'delete' => 'Delete',
+        'confirm_delete' => 'Yes, delete',
+        'cancel' => 'Cancel',
     ],
 
     'form' => [
@@ -120,7 +125,11 @@ return [
             'password_confirmation' => 'Confirm password',
             'new_password' => 'New password',
             'new_password_confirmation' => 'Confirm new password',
-            'search' => 'Search',
+            'search_exam' => 'Search for an exam',
+            'exam_name' => 'Name',
+            'exam_date' => 'Date',
+            'start_time' => 'Start time',
+            'end_time' => 'End time',
         ],
 
         'placeholders' => [
@@ -129,11 +138,19 @@ return [
             'email' => 'johndoe@gmail.com',
             'password' => 'Password1234',
             'search' => 'Search',
+            'exam_name' => 'New exam',
         ]
     ],
 
     'link_titles' => [
         'back_welcome' => 'Back to the welcome page',
         'back_dashboard' => 'Back to the dashboard',
-    ]
+    ],
+
+    'modal_messages' => [
+        'exam_created' => 'Exam prepared successfully.',
+        'exam_updated' => 'Exam updated successfully.',
+        'exam_deleted' => 'Exam deleted successfully.',
+        'delete_exam' => 'Are you sure you want to delete this exam?',
+    ],
 ];

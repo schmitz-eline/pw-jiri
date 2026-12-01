@@ -203,6 +203,10 @@ return [
         'email' => 'email address',
         'password' => 'password',
         'password_confirmation' => 'password confirmation',
+        'name' => 'exam name',
+        'date' => 'exam date',
+        'start_time' => 'start time',
+        'end_time' => 'end time',
     ],
 
 ];

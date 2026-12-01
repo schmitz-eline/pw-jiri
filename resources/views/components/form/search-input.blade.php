@@ -1,9 +1,11 @@
-<form action="#" method="GET" class="search-form">
-    <label for="search" class="sro">{{ __('common.form.labels.search') }}</label>
+@props(['id', 'name', 'label'])
+
+<form wire:submit.prevent class="search-form">
+    <label for="{{ $id }}" class="sro">{{ $label }}</label>
     <input
         type="search"
-        id="search"
-        name="search"
+        id="{{ $id }}"
+        name="{{ $name }}"
         wire:model.live="search"
         placeholder="{{ __('common.form.placeholders.search') }}"
     />
