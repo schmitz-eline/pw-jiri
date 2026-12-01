@@ -223,6 +223,10 @@ return [
         'email' => 'adresse email',
         'password' => 'mot de passe',
         'password_confirmation' => 'confirmation du mot de passe',
+        'name' => 'nom de l’épreuve',
+        'date' => 'date de l’épreuve',
+        'start_time' => 'heure de début',
+        'end_time' => 'heure de fin',
     ],
 
 ];

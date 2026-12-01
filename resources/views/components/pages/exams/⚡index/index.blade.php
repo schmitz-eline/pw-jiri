@@ -1,8 +1,9 @@
 <main class="app__main-content">
     <div class="flex items-center gap-10">
         <h1 class="primary-title">{{ __('common.exams.headings.index') }}</h1>
-        <x-form.search-input/>
+        <x-form.search-input id="search-exam" name="search_exam" label="{{ __('common.form.labels.search_exam') }}"/>
         <x-ui.btn-link
+            wire:navigate
             href="{{ route('exams.create') }}"
             class="bg-ash-brown text-linen"
         >

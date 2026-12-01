@@ -1,10 +1,42 @@
 <?php
 
+use App\Livewire\Forms\ExamForm;
 use App\Models\Exam;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
 new #[Title('common.exams.page_titles.edit')]
 class extends Component {
+
+    use AuthorizesRequests;
+
     public Exam $exam;
+    public ExamForm $form;
+
+    public function mount(Exam $exam): void
+    {
+        $this->authorize('update', $exam);
+        $this->form->setExam($exam);
+    }
+
+    public function save(): void
+    {
+        $this->form->update();
+        $this->dispatch(
+            'success-message',
+            message: __('common.modal_messages.exam_updated')
+        );
+    }
+
+    public function delete()
+    {
+        $this->authorize('delete', $this->form->exam);
+        $this->form->delete();
+        session()->flash(
+            'success-message',
+            ['message' => __('common.modal_messages.exam_deleted')]
+        );
+        return $this->redirect(route('exams.index'));
+    }
 };

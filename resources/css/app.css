@@ -46,15 +46,31 @@
     }
 
     .btn {
-        @apply font-semibold text-2xl px-3 py-2 rounded-sm w-fit cursor-pointer flex gap-3
+        @apply font-semibold text-2xl px-3 py-2 rounded-sm w-fit cursor-pointer flex gap-3 items-center
     }
 
     .btn--default {
         @apply text-linen bg-ash-brown
     }
 
-    ::placeholder {
+    .btn--delete, .btn--cancel {
+        @apply text-ash-brown border-2 border-ash-brown
+    }
+
+    .btn--delete {
+        @apply bg-soft-blush
+    }
+
+    .btn--cancel {
+        @apply bg-white
+    }
+
+    ::placeholder, input[type="date"]:invalid, input[type="time"]:invalid {
         @apply text-dusty-taupe
+    }
+
+    input:focus {
+        @apply outline-3 outline-icy-aqua
     }
 
     /* Auth */
@@ -79,10 +95,6 @@
         @apply font-semibold text-xl text-ash-brown cursor-pointer leading-none
     }
 
-    .auth__form {
-        @apply flex flex-col gap-10
-    }
-
     /* App */
 
     .app__body {
@@ -90,13 +102,13 @@
     }
 
     .app__main-content {
-        @apply p-10 flex flex-col gap-20
+        @apply p-10 flex flex-col gap-20 flex-1
     }
 
     /* Sidebar */
 
     .app__sidebar {
-        @apply flex flex-col bg-shadow-grey text-linen px-6 py-10 gap-20
+        @apply flex flex-col bg-shadow-grey text-linen px-6 py-10 gap-20 shrink-0
     }
 
     .sidebar__menu {
@@ -125,28 +137,53 @@
 
     /* Formulaires */
 
-    .field, .field__content {
+    .auth__form,
+    .crud-form {
+        @apply flex flex-col gap-10
+    }
+
+    .crud-form {
+        @apply flex-1
+    }
+
+    .field,
+    .field__content,
+    .crud-field__content {
         @apply flex flex-col gap-3
     }
 
-    .field__content label, .field__content input, .search-form input {
+    .field__content label,
+    .field__content input,
+    .crud-field__content label,
+    .crud-field__content input,
+    .search-form input {
         @apply font-semibold text-xl leading-none
     }
 
-    .field__content label {
+    .field__content label,
+    .crud-field__content label {
         @apply text-shadow-grey
     }
 
+    .field__content input,
+    .crud-field__content input {
+        @apply bg-white border-2 border-pale-oak rounded-lg p-2 text-ash-brown
+    }
+
     .field__content input {
-        @apply bg-white border-2 border-pale-oak rounded-lg p-2 w-100 text-ash-brown
+        @apply w-100
     }
 
     .search-form {
-        @apply bg-white border-2 border-pale-oak px-3 py-2 text-ash-brown rounded-full flex items-center gap-10
+        @apply relative inline-flex items-center
     }
 
     .search-form input {
-        @apply field-sizing-content w-50 focus-visible:outline-none
+        @apply field-sizing-content w-60 bg-white border-2 border-pale-oak px-3 py-2 text-ash-brown rounded-full
+    }
+
+    .search-form svg {
+        @apply absolute right-3 pointer-events-none
     }
 
     .field__error {
@@ -164,11 +201,11 @@
     }
 
     .exams__list {
-        @apply grid grid-cols-[1fr] md:grid-cols-[repeat(2,1fr)] lg:grid-cols-[repeat(3,1fr)] gap-5
+        @apply grid grid-cols-[repeat(auto-fill,280px)] gap-5
     }
 
     .exams__card {
-        @apply font-semibold leading-none border-pale-oak border-2 rounded-lg overflow-hidden w-70 shadow-[2px_2px_4px_rgba(45,38,35,0.25)]
+        @apply font-semibold leading-none border-pale-oak border-2 rounded-lg overflow-hidden w-full shadow-[2px_2px_4px_rgba(45,38,35,0.25)]
     }
 
     .exams__card__title {

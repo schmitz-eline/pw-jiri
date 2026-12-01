@@ -1,6 +1,6 @@
 @props(['exam', 'category'])
 
-<a href="{{ route('exams.edit', $exam) }}" title="{{ __('common.exams.cards.link_title') }}">
+<a href="{{ route('exams.edit', $exam) }}" wire:navigate title="{{ __('common.exams.cards.link_title') }}">
     <article class="exams__card">
         <h3 class="exams__card__title">{{ $exam->name }}</h3>
         <div class="exams__card__details">

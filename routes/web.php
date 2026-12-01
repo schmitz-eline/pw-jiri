@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Route;
 Route::view('/', 'auth.onboarding')->name('onboarding');
 
 Route::middleware('auth')->group(function () {
-    Route::view('/dashboard', 'dashboard')->name('dashboard');
+    Route::livewire('/dashboard', 'pages::dashboard')->name('dashboard');
 
     Route::livewire('/exams', 'pages::exams.index')->name('exams.index');
     Route::livewire('/exams/create', 'pages::exams.create')->name('exams.create');
