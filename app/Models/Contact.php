@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['user_id', 'first_name', 'last_name', 'email', 'phone', 'image'])]
+#[Fillable(['user_id', 'first_name', 'last_name', 'email', 'image'])]
 class Contact extends Model
 {
     use HasFactory, HasUuids;

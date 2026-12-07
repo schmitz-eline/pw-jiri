@@ -13,11 +13,10 @@ return new class extends Migration {
             $table->string('first_name', 100);
             $table->string('last_name', 100);
             $table->string('email');
-            $table->string('phone')->nullable();
             $table->string('image')->nullable();
             $table->timestamps();
 
-            $table->unique(['user_id', 'email', 'phone']);
+            $table->unique(['user_id', 'email']);
         });
     }
 

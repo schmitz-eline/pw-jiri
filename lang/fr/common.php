@@ -52,7 +52,7 @@ return [
             'create' => 'Préparer une nouvelle épreuve',
         ],
         'cards' => [
-            'link_title' => 'Voir les détails de l’épreuve',
+            'link_title' => 'Voir l’épreuve : :exam_name',
             'empty_text' => 'Aucune épreuve :empty_exams',
             'empty_status' => [
                 'ongoing' => 'en cours',
@@ -80,7 +80,30 @@ return [
     ],
 
     'contacts' => [
-        'page_title' => 'Contacts',
+        'page_titles' => [
+            'index' => 'Contacts',
+            'create' => 'Nouveau contact',
+            'edit' => 'Détails du contact'
+        ],
+        'headings' => [
+            'index' => 'Contacts',
+            'create' => 'Créer un nouveau contact',
+        ],
+        'table' => [
+            'caption' => 'Liste de contacts',
+            'columns' => [
+                'last_name' => 'Nom',
+                'first_name' => 'Prénom',
+                'email' => 'Adresse email',
+                'actions' => 'Actions',
+            ],
+            'aria_labels' => [
+                'email' => 'Envoyer un email à :full_name',
+                'show' => 'Voir le contact : :full_name',
+                'delete' => 'Supprimer :full_name',
+            ],
+            'empty_text' => 'Aucun contact',
+        ],
     ],
 
     'settings' => [
@@ -108,12 +131,21 @@ return [
         'send_reset_link' => 'Recevoir le lien',
         'reset_password' => 'Réinitialiser mon mot de passe',
         'logout' => 'Me déconnecter',
+
         'create_exam' => 'Préparer une nouvelle épreuve',
         'back_to_exams' => 'Toutes les épreuves',
+
+        'create_contact' => 'Créer un nouveau contact',
+        'back_to_contacts' => 'Tous les contacts',
+
         'save' => 'Enregistrer',
         'delete' => 'Supprimer',
         'confirm_delete' => 'Oui, supprimer',
         'cancel' => 'Annuler',
+
+        'chose_photo' => 'Choisir une photo',
+        'change_photo' => 'Changer la photo',
+        'delete_photo' => 'Supprimer la photo',
     ],
 
     'form' => [
@@ -125,11 +157,14 @@ return [
             'password_confirmation' => 'Confirmer le mot de passe',
             'new_password' => 'Nouveau mot de passe',
             'new_password_confirmation' => 'Confirmer le nouveau mot de passe',
+
             'search_exam' => 'Rechercher une épreuve',
             'exam_name' => 'Nom',
             'exam_date' => 'Date',
             'start_time' => 'Début',
             'end_time' => 'Fin',
+
+            'search_contact' => 'Rechercher un contact',
         ],
 
         'placeholders' => [
@@ -152,5 +187,10 @@ return [
         'exam_updated' => 'Épreuve mise à jour avec succès.',
         'exam_deleted' => 'Épreuve supprimée avec succès.',
         'delete_exam' => 'Voulez-vous vraiment supprimer cette épreuve ?',
+
+        'contact_created' => 'Contact créé avec succès.',
+        'contact_updated' => 'Contact mis à jour avec succès.',
+        'contact_deleted' => 'Contact supprimé avec succès.',
+        'delete_contact' => 'Voulez-vous vraiment supprimer ce contact ?',
     ],
 ];

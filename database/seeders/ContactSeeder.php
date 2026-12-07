@@ -9,66 +9,79 @@ class ContactSeeder extends Seeder
 {
     public function run(): void
     {
-        $contacts = [
+        $students = [
             [
                 'first_name' => 'Camille',
                 'last_name' => 'Bernard',
-                'email' => 'camille.bernard@student.hepl.be',
-                'phone' => '+32 488 85 41 84'
+                'email' => 'camille.bernard@student.hepl.be'
             ],
             [
                 'first_name' => 'Antoine',
                 'last_name' => 'Dubois',
-                'email' => 'antoine.dubois@student.hepl.be',
-                'phone' => '+32 470 97 59 10'
+                'email' => 'antoine.dubois@student.hepl.be'
             ],
             [
                 'first_name' => 'Nicolas',
                 'last_name' => 'Durand',
-                'email' => 'nicolas.durand@student.hepl.be',
-                'phone' => '+32 480 12 44 03'
+                'email' => 'nicolas.durand@student.hepl.be'
             ],
             [
                 'first_name' => 'Thomas',
                 'last_name' => 'Leroy',
-                'email' => 'thomas.leroy@student.hepl.be',
-                'phone' => '+32 496 21 04 69'
+                'email' => 'thomas.leroy@student.hepl.be'
             ],
             [
                 'first_name' => 'Lucas',
                 'last_name' => 'Martin',
-                'email' => 'lucas.martin@student.hepl.be',
-                'phone' => '+32 465 68 30 21'
+                'email' => 'lucas.martin@student.hepl.be'
             ],
             [
                 'first_name' => 'Julie',
                 'last_name' => 'Moreau',
-                'email' => 'julie.moreau@student.hepl.be',
-                'phone' => '+32 479 60 58 54'
+                'email' => 'julie.moreau@student.hepl.be'
             ],
             [
                 'first_name' => 'Chloé',
                 'last_name' => 'Petit',
-                'email' => 'chloe.petit@student.hepl.be',
-                'phone' => '+32 483 56 20 67'
+                'email' => 'chloe.petit@student.hepl.be'
             ],
             [
                 'first_name' => 'Sarah',
                 'last_name' => 'Richard',
-                'email' => 'sarah.richard@student.hepl.be',
-                'phone' => '+32 452 28 96 37',
+                'email' => 'sarah.richard@student.hepl.be'
             ],
             [
                 'first_name' => 'Maxime',
                 'last_name' => 'Robert',
-                'email' => 'maxime.robert@student.hepl.be',
-                'phone' => '+32 474 13 50 99'
+                'email' => 'maxime.robert@student.hepl.be'
             ],
             [
                 'first_name' => 'Manon',
                 'last_name' => 'Thomas',
-                'email' => 'manon.thomas@student.hepl.be',
-                'phone' => '+32 473 18 76 34'
+                'email' => 'manon.thomas@student.hepl.be'
+            ]
+        ];
+
+        $teachers = [
+            [
+                'first_name' => 'Myriam',
+                'last_name' => 'Dupont',
+                'email' => 'myriam.dupont@hepl.be'
+            ],
+            [
+                'first_name' => 'Dylan',
+                'last_name' => 'Jacquet',
+                'email' => 'dylan.jacquet@hepl.be'
+            ],
+            [
+                'first_name' => 'Daniel',
+                'last_name' => 'Schreurs',
+                'email' => 'daniel.schreurs@hepl.be'
+            ],
+            [
+                'first_name' => 'Dominique',
+                'last_name' => 'Vilain',
+                'email' => 'dominique.vilain@hepl.be'
             ]
         ];
 
@@ -81,12 +94,39 @@ class ContactSeeder extends Seeder
 
         foreach ($users as $user) {
             $counter = 0;
-            $mod = rand(1, count($contacts));
-            foreach ($contacts as $contact) {
+            $mod = rand(1, count($students));
+
+            foreach ($students as $student) {
                 if ($counter % $mod) {
-                    $user->contacts()->create($contact);
+                    $user->contacts()->create($student);
                 }
                 $counter++;
+            }
+
+            if ($user->is($users[0])) {
+                $user->contacts()->createMany([
+                    $teachers[1],
+                    $teachers[2],
+                    $teachers[3],
+                ]);
+            } elseif ($user->is($users[1])) {
+                $user->contacts()->createMany([
+                    $teachers[0],
+                    $teachers[2],
+                    $teachers[3],
+                ]);
+            } elseif ($user->is($users[2])) {
+                $user->contacts()->createMany([
+                    $teachers[0],
+                    $teachers[1],
+                    $teachers[3]
+                ]);
+            } elseif ($user->is($users[3])) {
+                $user->contacts()->createMany([
+                    $teachers[0],
+                    $teachers[1],
+                    $teachers[2]
+                ]);
             }
         }
     }

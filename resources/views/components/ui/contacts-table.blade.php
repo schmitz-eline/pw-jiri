@@ -1,0 +1,84 @@
+@props([
+    'contacts',
+    'sorts' => ['last_name' => 'asc', 'first_name' => 'asc']
+])
+
+@if($contacts->isNotEmpty())
+    <div class="table-container">
+        <table>
+            <caption class="sro">{{ __('common.contacts.table.caption') }}</caption>
+            <thead>
+            <tr>
+                <th
+                    scope="col"
+                    aria-sort="{{ $sorts['last_name'] === 'asc' ? 'ascending' : 'descending' }}"
+                >
+                    <button
+                        type="button"
+                        wire:click="sortBy('last_name')"
+                        class="flex items-center gap-2 cursor-pointer"
+                    >
+                        {{ __('common.contacts.table.columns.last_name') }}
+                        <span aria-hidden="true" class="text-ash-brown text-[14px]">{{ $sorts['last_name'] === 'asc' ? 'A→Z' : 'Z→A' }}</span>
+                    </button>
+                </th>
+                <th
+                    scope="col"
+                    aria-sort="{{ $sorts['first_name'] === 'asc' ? 'ascending' : 'descending' }}"
+                >
+                    <button
+                        type="button"
+                        wire:click="sortBy('first_name')"
+                        class="flex items-center gap-2 cursor-pointer"
+                    >
+                        {{ __('common.contacts.table.columns.first_name') }}
+                        <span aria-hidden="true" class="text-ash-brown text-[14px]">{{ $sorts['first_name'] === 'asc' ? 'A→Z' : 'Z→A' }}</span>
+                    </button>
+                </th>
+                <th scope="col">{{ __('common.contacts.table.columns.email') }}</th>
+                <th scope="col"><span class="sro">{{ __('common.contacts.table.columns.actions') }}</span></th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach($contacts as $contact)
+                <tr wire:key="contact-{{ $contact->id }}">
+                    <td>{{ $contact->last_name }}</td>
+                    <td>{{ $contact->first_name }}</td>
+                    <td>
+                        <a
+                            href="mailto:{{ $contact->email }}"
+                            title="{{ __('common.contacts.table.aria_labels.email', ['full_name' => strtoupper($contact->last_name) . ' ' . $contact->first_name]) }}"
+                            aria-label="{{ __('common.contacts.table.aria_labels.email', ['full_name' => $contact->last_name . ' ' . $contact->first_name]) }}"
+                            class="text-ash-brown underline"
+                        >
+                            {{ $contact->email }}
+                        </a>
+                    </td>
+                    <td class="actions">
+                        <a
+                            href="{{ route('contacts.edit', $contact) }}"
+                            wire:navigate
+                            title="{{ __('common.contacts.table.aria_labels.show', ['full_name' => strtoupper($contact->last_name) . ' ' . $contact->first_name]) }}"
+                            aria-label="{{ __('common.contacts.table.aria_labels.show', ['full_name' => $contact->last_name . ' ' . $contact->first_name]) }}"
+                            class="block"
+                        >
+                            <x-icons.show width="28" height="28" color="var(--color-ash-brown)" bg="var(--color-linen)"/>
+                        </a>
+
+                        <x-crud.delete-btn
+                            message="{{ __('common.modal_messages.delete_contact') }}"
+                            :action="'delete(\'' . $contact->id . '\')'"
+                            aria-label="{{ __('common.contacts.table.aria_labels.delete', ['full_name' => $contact->last_name . ' ' . $contact->first_name]) }}"
+                            title="{{ __('common.contacts.table.aria_labels.delete', ['full_name' => $contact->last_name . ' ' . $contact->first_name]) }}"
+                        >
+                            <x-icons.trash width="28" height="28" color="var(--color-ash-brown)" bg="var(--color-soft-blush)"/>
+                        </x-crud.delete-btn>
+                    </td>
+                </tr>
+            @endforeach
+            </tbody>
+        </table>
+    </div>
+@else
+    <p class="secondary-title">{{ __('common.contacts.table.empty_text') }}</p>
+@endif
