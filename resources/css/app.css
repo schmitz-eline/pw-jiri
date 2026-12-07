@@ -33,7 +33,7 @@
         @apply min-h-screen flex
     }
 
-    h1, h2, a, button, p, span {
+    h1, h2, a, button, p, span, table * {
         @apply leading-none
     }
 
@@ -46,7 +46,7 @@
     }
 
     .btn {
-        @apply font-semibold text-2xl px-3 py-2 rounded-sm w-fit cursor-pointer flex gap-3 items-center
+        @apply font-semibold text-xl px-3 py-2 rounded-sm w-fit cursor-pointer flex gap-3 items-center
     }
 
     .btn--default {
@@ -102,7 +102,7 @@
     }
 
     .app__main-content {
-        @apply p-10 flex flex-col gap-20 flex-1
+        @apply p-10 flex flex-col gap-20 flex-1 min-w-0
     }
 
     /* Sidebar */
@@ -147,6 +147,7 @@
     }
 
     .field,
+    .crud-field,
     .field__content,
     .crud-field__content {
         @apply flex flex-col gap-3
@@ -163,6 +164,10 @@
     .field__content label,
     .crud-field__content label {
         @apply text-shadow-grey
+    }
+
+    .crud-field__content .photo-label {
+        @apply text-linen text-xl
     }
 
     .field__content input,
@@ -187,7 +192,7 @@
     }
 
     .field__error {
-        @apply text-error text-xl
+        @apply text-error text-xl leading-[1.4]
     }
 
     .feedback {
@@ -209,7 +214,7 @@
     }
 
     .exams__card__title {
-        @apply text-[20px] text-shadow-grey p-4 bg-white border-b-pale-oak border-b-2 truncate
+        @apply text-xl text-shadow-grey p-4 bg-white border-b-pale-oak border-b-2 truncate
     }
 
     .exams__card__details {
@@ -217,7 +222,7 @@
     }
 
     .exams__card__date, .exams__card__time {
-        @apply flex items-center gap-3 text-[20px]
+        @apply flex items-center gap-3 text-xl
     }
 
     .exams__card__status {
@@ -238,5 +243,35 @@
 
     .exam-status--draft {
         @apply bg-soft-blush
+    }
+
+    /* Tableaux */
+
+    .table-container {
+        @apply overflow-x-auto border-2 border-dusty-taupe w-full
+    }
+
+    table {
+        @apply min-w-full
+    }
+
+    tbody tr {
+        @apply border-t-2 border-t-dusty-taupe
+    }
+
+    th, td {
+        @apply p-3 text-shadow-grey text-xl text-left font-semibold
+    }
+
+    th {
+        @apply bg-pale-oak
+    }
+
+    td {
+        @apply bg-white
+    }
+
+    td.actions {
+        @apply flex items-center gap-4
     }
 }

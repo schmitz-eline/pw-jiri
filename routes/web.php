@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ProjectController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,6 +13,10 @@ Route::middleware('auth')->group(function () {
     Route::livewire('/exams/{exam}/edit', 'pages::exams.edit')->name('exams.edit');
 
     Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
-    Route::get('/contacts', [ContactController::class, 'index'])->name('contacts.index');
+
+    Route::livewire('/contacts', 'pages::contacts.index')->name('contacts.index');
+    Route::livewire('/contacts/create', 'pages::contacts.create')->name('contacts.create');
+    Route::livewire('/contacts/{contact}/edit', 'pages::contacts.edit')->name('contacts.edit');
+
     Route::view('/settings', 'settings')->name('settings');
 });

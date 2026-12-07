@@ -207,6 +207,10 @@ return [
         'date' => 'exam date',
         'start_time' => 'start time',
         'end_time' => 'end time',
+        'contact_first_name' => 'first name',
+        'contact_last_name' => 'last name',
+        'contact_email' => 'email address',
+        'contact_photo' => 'photo',
     ],
 
 ];

@@ -52,7 +52,7 @@ return [
             'create' => 'Prepare a new exam',
         ],
         'cards' => [
-            'link_title' => 'See exam details',
+            'link_title' => 'View exam: :exam_name',
             'empty_text' => 'No :empty_exams exams',
             'empty_status' => [
                 'ongoing' => 'ongoing',
@@ -80,7 +80,30 @@ return [
     ],
 
     'contacts' => [
-        'page_title' => 'Contacts',
+        'page_titles' => [
+            'index' => 'Contacts',
+            'create' => 'New contact',
+            'edit' => 'Details of the contact'
+        ],
+        'headings' => [
+            'index' => 'Contacts',
+            'create' => 'Create a new contact',
+        ],
+        'table' => [
+            'caption' => 'List of contacts',
+            'columns' => [
+                'last_name' => 'Last name',
+                'first_name' => 'First name',
+                'email' => 'Email address',
+                'actions' => 'Actions',
+            ],
+            'aria_labels' => [
+                'email' => 'Send an email to :full_name',
+                'show' => 'View contact: :full_name',
+                'delete' => 'Delete :full_name',
+            ],
+            'empty_text' => 'No contacts',
+        ],
     ],
 
     'settings' => [
@@ -108,12 +131,21 @@ return [
         'send_reset_link' => 'Receive link',
         'reset_password' => 'Reset my password',
         'logout' => 'Log out',
+
         'create_exam' => 'Prepare a new exam',
         'back_to_exams' => 'All exams',
+
+        'create_contact' => 'Create a new contact',
+        'back_to_contacts' => 'All contacts',
+
         'save' => 'Save',
         'delete' => 'Delete',
         'confirm_delete' => 'Yes, delete',
         'cancel' => 'Cancel',
+
+        'chose_photo' => 'Choose a photo',
+        'change_photo' => 'Change photo',
+        'delete_photo' => 'Delete photo',
     ],
 
     'form' => [
@@ -125,11 +157,14 @@ return [
             'password_confirmation' => 'Confirm password',
             'new_password' => 'New password',
             'new_password_confirmation' => 'Confirm new password',
+
             'search_exam' => 'Search for an exam',
             'exam_name' => 'Name',
             'exam_date' => 'Date',
             'start_time' => 'Start time',
             'end_time' => 'End time',
+
+            'search_contact' => 'Search for a contact',
         ],
 
         'placeholders' => [
@@ -152,5 +187,10 @@ return [
         'exam_updated' => 'Exam updated successfully.',
         'exam_deleted' => 'Exam deleted successfully.',
         'delete_exam' => 'Are you sure you want to delete this exam?',
+
+        'contact_created' => 'Contact created successfully.',
+        'contact_updated' => 'Contact updated successfully.',
+        'contact_deleted' => 'Contact deleted successfully.',
+        'delete_contact' => 'Are you sure you want to delete this contact?',
     ],
 ];

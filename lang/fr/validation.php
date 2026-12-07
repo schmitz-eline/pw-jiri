@@ -227,6 +227,10 @@ return [
         'date' => 'date de l’épreuve',
         'start_time' => 'heure de début',
         'end_time' => 'heure de fin',
+        'contact_first_name' => 'prénom',
+        'contact_last_name' => 'nom',
+        'contact_email' => 'adresse email',
+        'contact_photo' => 'photo',
     ],
 
 ];

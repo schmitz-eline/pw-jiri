@@ -61,7 +61,10 @@
                 {{ __('common.actions.save') }}
             </x-form.submit-btn>
 
-            <x-crud.delete-btn message="{{ __('common.modal_messages.delete_exam') }}"/>
+            <x-crud.delete-btn
+                message="{{ __('common.modal_messages.delete_exam') }}"
+                action="delete"
+            />
         </div>
     </x-crud.form>
 
