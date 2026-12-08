@@ -1,3 +1,5 @@
+@php use Livewire\Features\SupportFileUploads\TemporaryUploadedFile; @endphp
+
 @props([
     'photo' => null,
     'current_photo' => null,
@@ -11,7 +13,9 @@
         @if($photo || $current_photo)
             <div class="relative w-fit">
                 <figure class="w-60 rounded-lg overflow-hidden">
-                    <img src="{{ $photo ? $photo->temporaryUrl() : Storage::url($current_photo) }}" alt="Photo"/>
+                    <img
+                        src="{{ $photo instanceof TemporaryUploadedFile ? $photo->temporaryUrl() : Storage::url($current_photo) }}"
+                        alt="Photo"/>
                 </figure>
 
                 <button
@@ -31,7 +35,8 @@
         <label for="{{ $id }}" class="photo-label btn btn--default">
             {{ ($photo || $current_photo) ? __('common.actions.change_photo') : __('common.actions.chose_photo') }}
         </label>
-        <input type="file" id="{{ $id }}" name="contact_photo" wire:model="{{ $wire_model }}" accept="image/*" class="sro"/>
+        <input type="file" id="{{ $id }}" name="contact_photo" wire:model="{{ $wire_model }}" accept="image/*"
+               class="sro"/>
     </div>
     @error($wire_model)
     <p class="field__error">{{ $message }}</p>

@@ -13,7 +13,9 @@ return [
     |
     */
 
-    'previous' => '&laquo; Précédent',
-    'next' => 'Suivant &raquo;',
+    'previous' => 'Précédent',
+    'next' => 'Suivant',
 
+    'info' => ':results :min à :max sur :total',
+    'go_to_page' => 'Aller à la page :page'
 ];

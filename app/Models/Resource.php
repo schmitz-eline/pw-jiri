@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
+
+#[Fillable(['name', 'url'])]
+class Resource extends Model
+{
+    use HasUuids;
+
+    public function resourceable(): MorphTo
+    {
+        return $this->morphTo();
+    }
+}

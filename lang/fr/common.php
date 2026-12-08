@@ -76,7 +76,20 @@ return [
     ],
 
     'projects' => [
-        'page_title' => 'Projets',
+        'page_titles' => [
+            'index' => 'Projets',
+            'create' => 'Nouveau projet',
+            'edit' => 'Détails du projet'
+        ],
+        'headings' => [
+            'index' => 'Projets',
+            'create' => 'Créer un nouveau projet',
+        ],
+        'cards' => [
+            'link_title' => 'Voir le projet : :project_name',
+            'resource_link_title' => 'Accéder à la ressource',
+            'empty_text' => 'Aucun projet',
+        ]
     ],
 
     'contacts' => [
@@ -104,6 +117,10 @@ return [
             ],
             'empty_text' => 'Aucun contact',
         ],
+    ],
+
+    'resources' => [
+        'section_title' => 'Ressources (:total)',
     ],
 
     'settings' => [
@@ -135,6 +152,9 @@ return [
         'create_exam' => 'Préparer une nouvelle épreuve',
         'back_to_exams' => 'Toutes les épreuves',
 
+        'create_project' => 'Créer un nouveau projet',
+        'back_to_projects' => 'Tous les projets',
+
         'create_contact' => 'Créer un nouveau contact',
         'back_to_contacts' => 'Tous les contacts',
 
@@ -146,6 +166,10 @@ return [
         'chose_photo' => 'Choisir une photo',
         'change_photo' => 'Changer la photo',
         'delete_photo' => 'Supprimer la photo',
+
+        'add' => 'Ajouter',
+        'add_resource' => 'Ajouter une ressource',
+        'remove_resource' => 'Retirer cette ressource',
     ],
 
     'form' => [
@@ -164,6 +188,13 @@ return [
             'start_time' => 'Début',
             'end_time' => 'Fin',
 
+            'search_project' => 'Rechercher un projet',
+            'project_name' => 'Nom du projet',
+            'project_desc' => 'Description',
+
+            'resource_name' => 'Nom',
+            'resource_url' => 'Lien',
+
             'search_contact' => 'Rechercher un contact',
         ],
 
@@ -174,6 +205,10 @@ return [
             'password' => 'Motdepasse1234',
             'search' => 'Rechercher',
             'exam_name' => 'Nouvelle épreuve',
+            'project_name' => 'Nouveau projet',
+            'project_desc' => 'Une courte description du projet.',
+            'resource_name' => 'Documentation',
+            'resource_url' => 'https://laravel.com/php/docs',
         ]
     ],
 
@@ -187,6 +222,11 @@ return [
         'exam_updated' => 'Épreuve mise à jour avec succès.',
         'exam_deleted' => 'Épreuve supprimée avec succès.',
         'delete_exam' => 'Voulez-vous vraiment supprimer cette épreuve ?',
+
+        'project_created' => 'Projet préparé avec succès.',
+        'project_updated' => 'Projet mis à jour avec succès.',
+        'project_deleted' => 'Projet supprimé avec succès.',
+        'delete_project' => 'Voulez-vous vraiment supprimer ce projet ?',
 
         'contact_created' => 'Contact créé avec succès.',
         'contact_updated' => 'Contact mis à jour avec succès.',

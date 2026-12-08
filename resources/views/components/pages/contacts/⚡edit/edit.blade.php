@@ -13,7 +13,6 @@
                     <x-crud.input-w-label
                         label="{{ __('common.form.labels.first_name') }}"
                         type="text"
-                        name="contact_first_name"
                         id="contact-first-name"
                         wire:model="form.contact_first_name"
                     />
@@ -26,7 +25,6 @@
                     <x-crud.input-w-label
                         label="{{ __('common.form.labels.last_name') }}"
                         type="text"
-                        name="contact_last_name"
                         id="contact-last-name"
                         wire:model="form.contact_last_name"
                     />
@@ -39,7 +37,6 @@
                     <x-crud.input-w-label
                         label="{{ __('common.form.labels.email') }}"
                         type="email"
-                        name="contact_email"
                         id="contact-email"
                         wire:model="form.contact_email"
                     />

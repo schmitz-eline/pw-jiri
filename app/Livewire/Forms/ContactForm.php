@@ -5,23 +5,24 @@ namespace App\Livewire\Forms;
 use App\Models\Contact;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Validate;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\Form;
 
 class ContactForm extends Form
 {
-    public ?Contact $contact;
+    public ?Contact $contact = null;
 
-    #[Validate('required|min:5')]
-    public $contact_first_name = '';
+    #[Validate('required|max:255')]
+    public string $contact_first_name = '';
 
-    #[Validate('required|min:5')]
-    public $contact_last_name = '';
+    #[Validate('required|max:255')]
+    public string $contact_last_name = '';
 
     #[Validate('required|email')]
-    public $contact_email = '';
+    public string $contact_email = '';
 
-    #[Validate('nullable|image|max:2048')]
-    public $contact_photo = null;
+    /** @var TemporaryUploadedFile|null */
+    public null|TemporaryUploadedFile $contact_photo = null;
 
     public ?string $current_photo = null;
     public bool $remove_photo = false;

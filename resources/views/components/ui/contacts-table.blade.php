@@ -1,6 +1,7 @@
 @props([
     'contacts',
-    'sorts' => ['last_name' => 'asc', 'first_name' => 'asc']
+    'column',
+    'order' => 'asc'
 ])
 
 @if($contacts->isNotEmpty())
@@ -11,7 +12,7 @@
             <tr>
                 <th
                     scope="col"
-                    aria-sort="{{ $sorts['last_name'] === 'asc' ? 'ascending' : 'descending' }}"
+                    aria-sort="{{ $column === 'last_name' ? (($order ?: 'asc') === 'asc' ? 'ascending' : 'descending') : 'none' }}"
                 >
                     <button
                         type="button"
@@ -19,12 +20,17 @@
                         class="flex items-center gap-2 cursor-pointer"
                     >
                         {{ __('common.contacts.table.columns.last_name') }}
-                        <span aria-hidden="true" class="text-ash-brown text-[14px]">{{ $sorts['last_name'] === 'asc' ? 'A→Z' : 'Z→A' }}</span>
+                        <span
+                            aria-hidden="true"
+                            class="{{ $column === 'last_name' ? 'bg-linen' : '' }} text-ash-brown text-[14px] p-1 rounded-lg"
+                        >
+                            {{ ($order ?: 'asc') === 'asc' ? 'A→Z' : 'Z→A' }}
+                        </span>
                     </button>
                 </th>
                 <th
                     scope="col"
-                    aria-sort="{{ $sorts['first_name'] === 'asc' ? 'ascending' : 'descending' }}"
+                    aria-sort="{{ $column === 'first_name' ? (($order ?: 'asc') === 'asc' ? 'ascending' : 'descending') : 'none' }}"
                 >
                     <button
                         type="button"
@@ -32,7 +38,12 @@
                         class="flex items-center gap-2 cursor-pointer"
                     >
                         {{ __('common.contacts.table.columns.first_name') }}
-                        <span aria-hidden="true" class="text-ash-brown text-[14px]">{{ $sorts['first_name'] === 'asc' ? 'A→Z' : 'Z→A' }}</span>
+                        <span
+                            aria-hidden="true"
+                            class="{{ $column === 'first_name' ? 'bg-linen' : '' }} text-ash-brown text-[14px] p-1 rounded-lg"
+                        >
+                            {{ ($order ?: 'asc') === 'asc' ? 'A→Z' : 'Z→A' }}
+                        </span>
                     </button>
                 </th>
                 <th scope="col">{{ __('common.contacts.table.columns.email') }}</th>
@@ -62,7 +73,8 @@
                             aria-label="{{ __('common.contacts.table.aria_labels.show', ['full_name' => $contact->last_name . ' ' . $contact->first_name]) }}"
                             class="block"
                         >
-                            <x-icons.show width="28" height="28" color="var(--color-ash-brown)" bg="var(--color-linen)"/>
+                            <x-icons.show width="28" height="28" color="var(--color-ash-brown)"
+                                          bg="var(--color-linen)"/>
                         </a>
 
                         <x-crud.delete-btn
@@ -71,7 +83,8 @@
                             aria-label="{{ __('common.contacts.table.aria_labels.delete', ['full_name' => $contact->last_name . ' ' . $contact->first_name]) }}"
                             title="{{ __('common.contacts.table.aria_labels.delete', ['full_name' => $contact->last_name . ' ' . $contact->first_name]) }}"
                         >
-                            <x-icons.trash width="28" height="28" color="var(--color-ash-brown)" bg="var(--color-soft-blush)"/>
+                            <x-icons.trash width="28" height="28" color="var(--color-ash-brown)"
+                                           bg="var(--color-soft-blush)"/>
                         </x-crud.delete-btn>
                     </td>
                 </tr>

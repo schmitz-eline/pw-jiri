@@ -18,13 +18,13 @@ class extends Component {
         $this->authorize('create', Exam::class);
     }
 
-    public function save()
+    public function save(): void
     {
         $exam = $this->form->store();
         session()->flash(
             'success-message',
             ['message' => __('common.modal_messages.exam_created')]
         );
-        return $this->redirect(route('exams.edit', $exam));
+        $this->redirectRoute('exams.edit', $exam);
     }
 };

@@ -8,6 +8,7 @@ use Livewire\Component;
 new #[Title('common.exams.page_titles.index')]
 class extends Component {
 
+    #[\Livewire\Attributes\Url(except: '')]
     public string $search = '';
 
     #[Computed]

@@ -1,7 +1,6 @@
 @props([
     'label',
     'type',
-    'name',
     'id',
     'required' => true,
 ])
@@ -14,7 +13,6 @@
     </label>
     <input
         type="{{ $type }}"
-        name="{{ $name }}"
         id="{{ $id }}"
         @required($required)
         {{ $attributes }}
