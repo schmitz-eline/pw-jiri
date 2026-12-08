@@ -16,12 +16,12 @@ class extends Component {
 
     public function mount(Exam $exam): void
     {
-        $this->authorize('update', $exam);
         $this->form->setExam($exam);
     }
 
     public function save(): void
     {
+        $this->authorize('update', $this->form->exam);
         $this->form->update();
         $this->dispatch(
             'success-message',
@@ -29,7 +29,7 @@ class extends Component {
         );
     }
 
-    public function delete()
+    public function delete(): void
     {
         $this->authorize('delete', $this->form->exam);
         $this->form->delete();
@@ -37,6 +37,6 @@ class extends Component {
             'success-message',
             ['message' => __('common.modal_messages.exam_deleted')]
         );
-        return $this->redirect(route('exams.index'));
+        $this->redirectRoute('exams.index');
     }
 };

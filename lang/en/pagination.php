@@ -13,7 +13,9 @@ return [
     |
     */
 
-    'previous' => '&laquo; Previous',
-    'next' => 'Next &raquo;',
+    'previous' => 'Previous',
+    'next' => 'Next',
 
+    'info' => ':results :min to :max of :total',
+    'go_to_page' => 'Go to page :page'
 ];

@@ -25,13 +25,13 @@ class extends Component {
         $this->form->removePhoto();
     }
 
-    public function save()
+    public function save(): void
     {
         $contact = $this->form->store();
         session()->flash(
             'success-message',
             ['message' => __('common.modal_messages.contact_created')]
         );
-        return $this->redirect(route('contacts.edit', $contact));
+        $this->redirectRoute('contacts.edit', $contact);
     }
 };

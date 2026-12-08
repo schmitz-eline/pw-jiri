@@ -1,39 +1,54 @@
 <?php
 
-use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Title;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 new #[Title('common.contacts.page_titles.index')]
 class extends Component {
 
-    use AuthorizesRequests;
+    use WithPagination;
 
+    #[\Livewire\Attributes\Url(except: '')]
     public string $search = '';
 
-    public array $sorts = [
-        'last_name' => 'asc',
-        'first_name' => 'asc'
-    ];
+    #[\Livewire\Attributes\Url(as: 'sort', except: '')]
+    public string $column = '';
 
-    public string $primary_sort = 'last_name';
+    #[\Livewire\Attributes\Url(as: 'order', except: '')]
+    public string $order = '';
+
+    public function updatedSearch(): void
+    {
+        $this->resetPage();
+    }
 
     public function sortBy(string $column): void
     {
-        if (!array_key_exists($column, $this->sorts)) {
-            return;
+        $this->resetPage();
+
+        if ($this->column === '') {
+            $this->column = 'last_name';
+            $this->order = 'asc';
         }
 
-        $this->sorts[$column] = $this->sorts[$column] === 'asc' ? 'desc' : 'asc';
-        $this->primary_sort = $column;
+        if ($this->column === $column) {
+            $this->order = $this->order === 'asc' ? 'desc' : 'asc';
+        } else {
+            $this->column = $column;
+            $this->order = 'asc';
+        }
     }
 
     #[Computed]
-    public function contacts(): Collection
+    public function contacts(): LengthAwarePaginator
     {
-        $secondary_sort = $this->primary_sort === 'last_name' ? 'first_name' : 'last_name';
+        $column = $this->column ?: 'last_name';
+        $order = $this->order ?: 'asc';
+
+        $secondary_sort = $column === 'last_name' ? 'first_name' : 'last_name';
 
         return auth()->user()->contacts()->where(function ($query) {
             $term = '%' . $this->search . '%';
@@ -43,9 +58,9 @@ class extends Component {
                 ->orWhereRaw("CONCAT(first_name, ' ', last_name) LIKE ?", [$term])
                 ->orWhereRaw("CONCAT(last_name, ' ', first_name) LIKE ?", [$term]);
         })->reorder()
-            ->orderBy($this->primary_sort, $this->sorts[$this->primary_sort])
-            ->orderBy($secondary_sort, $this->sorts[$secondary_sort])
-            ->get();
+            ->orderBy($column, $order)
+            ->orderBy($secondary_sort, $order)
+            ->paginate(10);
     }
 
     public function delete(string $id): void

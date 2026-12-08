@@ -69,7 +69,7 @@
         @apply text-dusty-taupe
     }
 
-    input:focus {
+    input:focus, textarea:focus {
         @apply outline-3 outline-icy-aqua
     }
 
@@ -157,6 +157,7 @@
     .field__content input,
     .crud-field__content label,
     .crud-field__content input,
+    .crud-field__content textarea,
     .search-form input {
         @apply font-semibold text-xl leading-none
     }
@@ -171,12 +172,17 @@
     }
 
     .field__content input,
-    .crud-field__content input {
+    .crud-field__content input,
+    .crud-field__content textarea {
         @apply bg-white border-2 border-pale-oak rounded-lg p-2 text-ash-brown
     }
 
     .field__content input {
         @apply w-100
+    }
+
+    .crud-field__content textarea {
+        @apply block w-full leading-[1.4]
     }
 
     .search-form {
@@ -199,26 +205,68 @@
         @apply font-semibold text-xl leading-none text-feedback
     }
 
-    /* Cartes épreuves */
+    /* Cartes */
 
-    .exams__section {
+    .exams__section,
+    .resources__section {
         @apply flex flex-col gap-5
     }
 
-    .exams__list {
+    .exams__list,
+    .projects__list {
         @apply grid grid-cols-[repeat(auto-fill,280px)] gap-5
     }
 
-    .exams__card {
-        @apply font-semibold leading-none border-pale-oak border-2 rounded-lg overflow-hidden w-full shadow-[2px_2px_4px_rgba(45,38,35,0.25)]
+    .resources__list {
+        @apply flex flex-col gap-5
     }
 
-    .exams__card__title {
-        @apply text-xl text-shadow-grey p-4 bg-white border-b-pale-oak border-b-2 truncate
+    .exams__card,
+    .projects__card,
+    .resources__card {
+        @apply font-semibold leading-none bg-white border-pale-oak border-2 rounded-lg overflow-hidden w-full shadow-[2px_2px_4px_rgba(45,38,35,0.25)]
+    }
+
+    .projects__card {
+        @apply flex flex-col min-w-0 h-full
+    }
+
+    .resources__card {
+        @apply flex flex-col p-4 gap-8
+    }
+
+    .resources__card input[type="url"] {
+        @apply truncate
+    }
+
+    .exams__card__title,
+    .projects__card__title {
+        @apply text-xl text-shadow-grey p-4 border-b-pale-oak border-b-2 truncate
+    }
+
+    .exams__card__details,
+    .projects__card__details {
+        @apply flex flex-col text-xl text-ash-brown p-4
     }
 
     .exams__card__details {
-        @apply flex flex-col gap-4 p-4 bg-white text-ash-brown
+        @apply gap-4
+    }
+
+    .projects__card__details {
+        @apply gap-8
+    }
+
+    .projects__card__desc {
+        @apply leading-[1.4]
+    }
+
+    .projects__card__resources {
+        @apply z-1 flex flex-col gap-4
+    }
+
+    .projects__card__resources a {
+        @apply flex items-center gap-3 underline
     }
 
     .exams__card__date, .exams__card__time {
@@ -273,5 +321,36 @@
 
     td.actions {
         @apply flex items-center gap-4
+    }
+
+    /* Pagination */
+
+    .pagination {
+        @apply flex items-center justify-between text-shadow-grey text-xl leading-none font-semibold
+    }
+
+    .pagination__actions {
+        @apply flex items-center gap-4
+    }
+
+    .pagination__btn,
+    .pagination__page {
+        @apply flex items-center justify-center border-2 border-pale-oak rounded-full w-10 min-h-10 cursor-pointer
+    }
+
+    .pagination__btn {
+        @apply bg-pale-oak
+    }
+
+    .pagination__page {
+        @apply bg-white
+    }
+
+    .pagination__btn--disabled {
+        @apply bg-dusty-taupe border-dusty-taupe cursor-not-allowed
+    }
+
+    .pagination__page--current {
+        @apply bg-icy-aqua
     }
 }

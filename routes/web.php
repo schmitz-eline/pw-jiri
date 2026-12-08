@@ -12,7 +12,9 @@ Route::middleware('auth')->group(function () {
     Route::livewire('/exams/create', 'pages::exams.create')->name('exams.create');
     Route::livewire('/exams/{exam}/edit', 'pages::exams.edit')->name('exams.edit');
 
-    Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
+    Route::livewire('/projects', 'pages::projects.index')->name('projects.index');
+    Route::livewire('/projects/create', 'pages::projects.create')->name('projects.create');
+    Route::livewire('/projects/{project}/edit', 'pages::projects.edit')->name('projects.edit');
 
     Route::livewire('/contacts', 'pages::contacts.index')->name('contacts.index');
     Route::livewire('/contacts/create', 'pages::contacts.create')->name('contacts.create');

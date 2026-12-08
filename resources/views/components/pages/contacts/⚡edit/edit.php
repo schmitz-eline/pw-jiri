@@ -18,7 +18,6 @@ class extends Component {
 
     public function mount(Contact $contact): void
     {
-        $this->authorize('update', $contact);
         $this->form->setContact($contact);
     }
 
@@ -29,6 +28,7 @@ class extends Component {
 
     public function save(): void
     {
+        $this->authorize('update', $this->form->contact);
         $this->form->update();
         $this->dispatch(
             'success-message',
@@ -36,7 +36,7 @@ class extends Component {
         );
     }
 
-    public function delete()
+    public function delete(): void
     {
         $this->authorize('delete', $this->form->contact);
         $this->form->delete();
@@ -44,6 +44,6 @@ class extends Component {
             'success-message',
             ['message' => __('common.modal_messages.contact_deleted')]
         );
-        return $this->redirect(route('contacts.index'));
+        $this->redirectRoute('contacts.index');
     }
 };

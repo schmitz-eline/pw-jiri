@@ -8,19 +8,19 @@ use Livewire\Form;
 
 class ExamForm extends Form
 {
-    public ?Exam $exam;
+    public ?Exam $exam = null;
 
-    #[Validate('required|min:5')]
-    public $exam_name = '';
+    #[Validate('required|min:5|max:255')]
+    public string $exam_name = '';
 
     #[Validate('required|date')]
-    public $exam_date = '';
+    public string $exam_date = '';
 
     #[Validate('required')]
-    public $start_time = '';
+    public string $start_time = '';
 
     #[Validate('required|after:start_time')]
-    public $end_time = '';
+    public string $end_time = '';
 
     public function setExam(Exam $exam): void
     {

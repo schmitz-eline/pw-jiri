@@ -15,20 +15,46 @@ class ProjectSeeder extends Seeder
         $dominique = User::whereEmail('dominique.vilain@hepl.be')->first();
 
         $dwProjects = ['Portfolio', 'Projet Client', 'Reproduction'];
-        foreach ($dwProjects as $project) {
-            $myriam->projects()->create(['name' => $project]);
-            $dylan->projects()->create(['name' => $project]);
+        foreach ($dwProjects as $projectName) {
+            $projectMyriam = $myriam->projects()->create([
+                'name' => $projectName,
+                'desc' => fake()->paragraph(5)
+            ]);
+            $projectDylan = $dylan->projects()->create([
+                'name' => $projectName,
+                'desc' => fake()->paragraph(5)
+            ]);
+
+            foreach ([$projectMyriam, $projectDylan] as $project) {
+                $project->resources()->create([
+                    'name' => 'Consignes',
+                    'url' => fake()->url()
+                ]);
+            }
         }
 
         $pwProjects = ['Jiri', 'Refuge animalier'];
-        foreach ($pwProjects as $project) {
-            $dominique->projects()->create(['name' => $project]);
+        foreach ($pwProjects as $projectName) {
+            $project = $dominique->projects()->create([
+                'name' => $projectName,
+                'desc' => fake()->paragraph(5)
+            ]);
+            $project->resources()->create([
+                'name' => 'Cahier des charges',
+                'url' => fake()->url()
+            ]);
         }
 
         $pfeProjects = ['Projet de fin d’études'];
-        foreach ($pfeProjects as $project) {
-            $dominique->projects()->create(['name' => $project]);
-            $daniel->projects()->create(['name' => $project]);
+        foreach ($pfeProjects as $projectName) {
+            $dominique->projects()->create([
+                'name' => $projectName,
+                'desc' => fake()->paragraph(5)
+            ]);
+            $daniel->projects()->create([
+                'name' => $projectName,
+                'desc' => fake()->paragraph(5)
+            ]);
         }
     }
 }

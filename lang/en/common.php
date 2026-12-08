@@ -76,7 +76,20 @@ return [
     ],
 
     'projects' => [
-        'page_title' => 'Projects',
+        'page_titles' => [
+            'index' => 'Projects',
+            'create' => 'New project',
+            'edit' => 'Details of the project'
+        ],
+        'headings' => [
+            'index' => 'Projects',
+            'create' => 'Create a new project',
+        ],
+        'cards' => [
+            'link_title' => 'View project: :project_name',
+            'resource_link_title' => 'Access resource',
+            'empty_text' => 'No projects',
+        ]
     ],
 
     'contacts' => [
@@ -104,6 +117,10 @@ return [
             ],
             'empty_text' => 'No contacts',
         ],
+    ],
+
+    'resources' => [
+        'section_title' => 'Resources (:total)',
     ],
 
     'settings' => [
@@ -135,6 +152,9 @@ return [
         'create_exam' => 'Prepare a new exam',
         'back_to_exams' => 'All exams',
 
+        'create_project' => 'Create a new project',
+        'back_to_projects' => 'All projects',
+
         'create_contact' => 'Create a new contact',
         'back_to_contacts' => 'All contacts',
 
@@ -146,6 +166,10 @@ return [
         'chose_photo' => 'Choose a photo',
         'change_photo' => 'Change photo',
         'delete_photo' => 'Delete photo',
+
+        'add' => 'Ajouter',
+        'add_resource' => 'Add resource',
+        'remove_resource' => 'Remove this resource',
     ],
 
     'form' => [
@@ -164,6 +188,13 @@ return [
             'start_time' => 'Start time',
             'end_time' => 'End time',
 
+            'search_project' => 'Search for a project',
+            'project_name' => 'Project name',
+            'project_desc' => 'Description',
+
+            'resource_name' => 'Name',
+            'resource_url' => 'Link',
+
             'search_contact' => 'Search for a contact',
         ],
 
@@ -174,6 +205,10 @@ return [
             'password' => 'Password1234',
             'search' => 'Search',
             'exam_name' => 'New exam',
+            'project_name' => 'New project',
+            'project_desc' => 'A short description of the project.',
+            'resource_name' => 'Documentation',
+            'resource_url' => 'https://laravel.com/php/docs',
         ]
     ],
 
@@ -187,6 +222,11 @@ return [
         'exam_updated' => 'Exam updated successfully.',
         'exam_deleted' => 'Exam deleted successfully.',
         'delete_exam' => 'Are you sure you want to delete this exam?',
+
+        'project_created' => 'Project prepared successfully.',
+        'project_updated' => 'Project updated successfully.',
+        'project_deleted' => 'Project deleted successfully.',
+        'delete_project' => 'Are you sure you want to delete this project?',
 
         'contact_created' => 'Contact created successfully.',
         'contact_updated' => 'Contact updated successfully.',

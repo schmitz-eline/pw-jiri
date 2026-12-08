@@ -6,7 +6,6 @@
             <x-crud.input-w-label
                 label="{{ __('common.form.labels.exam_name') }}"
                 type="text"
-                name="exam_name"
                 id="exam-name"
                 placeholder="{{ __('common.form.placeholders.exam_name') }}"
                 wire:model="form.exam_name"
@@ -21,7 +20,6 @@
                 <x-crud.input-w-label
                     label="{{ __('common.form.labels.exam_date') }}"
                     type="date"
-                    name="exam_date"
                     id="exam-date"
                     wire:model="form.exam_date"
                 />
@@ -34,7 +32,6 @@
                 <x-crud.input-w-label
                     label="{{ __('common.form.labels.start_time') }}"
                     type="time"
-                    name="start_time"
                     id="start-time"
                     wire:model="form.start_time"
                 />
@@ -47,7 +44,6 @@
                 <x-crud.input-w-label
                     label="{{ __('common.form.labels.end_time') }}"
                     type="time"
-                    name="end_time"
                     id="end-time"
                     wire:model="form.end_time"
                 />
