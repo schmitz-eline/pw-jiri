@@ -80,8 +80,8 @@
                         <x-crud.delete-btn
                             message="{{ __('common.modal_messages.delete_contact') }}"
                             :action="'delete(\'' . $contact->id . '\')'"
+                            title="{{ __('common.contacts.table.aria_labels.delete', ['full_name' => strtoupper($contact->last_name) . ' ' . $contact->first_name]) }}"
                             aria-label="{{ __('common.contacts.table.aria_labels.delete', ['full_name' => $contact->last_name . ' ' . $contact->first_name]) }}"
-                            title="{{ __('common.contacts.table.aria_labels.delete', ['full_name' => $contact->last_name . ' ' . $contact->first_name]) }}"
                         >
                             <x-icons.trash width="28" height="28" color="var(--color-ash-brown)"
                                            bg="var(--color-soft-blush)"/>

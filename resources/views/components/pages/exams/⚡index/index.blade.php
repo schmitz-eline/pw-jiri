@@ -3,9 +3,9 @@
         <h1 class="primary-title">{{ __('common.exams.headings.index') }}</h1>
         <x-form.search-input id="search-exam" name="search_exam" label="{{ __('common.form.labels.search_exam') }}"/>
         <x-ui.btn-link
-            wire:navigate
-            href="{{ route('exams.create') }}"
-            class="bg-ash-brown text-linen"
+                wire:navigate
+                href="{{ route('exams.create') }}"
+                class="bg-ash-brown text-linen"
         >
             <x-icons.more width="20" height="20" color="var(--color-linen)"/>
             {{ __('common.actions.create_exam') }}
