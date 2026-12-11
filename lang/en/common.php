@@ -73,6 +73,17 @@ return [
                 'past' => 'Finished',
             ],
         ],
+        'students' => [
+            'section_title' => 'Students',
+            'empty_text' => 'No students',
+            'empty_search_text' => 'No student found',
+        ],
+        'evaluators' => [
+            'section_title' => 'Evaluators',
+            'empty_text' => 'No evaluators',
+            'empty_search_text' => 'No evaluator found',
+        ],
+        'create_contact' => 'Create the contact',
     ],
 
     'projects' => [
@@ -170,6 +181,7 @@ return [
         'add' => 'Ajouter',
         'add_resource' => 'Add resource',
         'remove_resource' => 'Remove this resource',
+        'remove_contact' => 'Remove this contact',
     ],
 
     'form' => [
@@ -203,7 +215,10 @@ return [
             'last_name' => 'Doe',
             'email' => 'johndoe@gmail.com',
             'password' => 'Password1234',
-            'search' => 'Search',
+            'search_exam' => 'Name of an exam…',
+            'search_project' => 'Name of a project…',
+            'search_contact' => 'Last name or first name…',
+            'search_participant' => 'Last name, first name or email address…',
             'exam_name' => 'New exam',
             'project_name' => 'New project',
             'project_desc' => 'A short description of the project.',

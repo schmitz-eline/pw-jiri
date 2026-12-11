@@ -1,5 +1,6 @@
 <?php
 
+use App\Livewire\Concerns\HasParticipants;
 use App\Livewire\Forms\ExamForm;
 use App\Models\Exam;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
@@ -9,14 +10,19 @@ use Livewire\Component;
 new #[Title('common.exams.page_titles.edit')]
 class extends Component {
 
-    use AuthorizesRequests;
+    use AuthorizesRequests, HasParticipants;
 
     public Exam $exam;
     public ExamForm $form;
 
     public function mount(Exam $exam): void
     {
-        $this->form->setExam($exam);
+        $this->form->setExam(
+            $exam->load([
+                'students',
+                'evaluators'
+            ])
+        );
     }
 
     public function save(): void
