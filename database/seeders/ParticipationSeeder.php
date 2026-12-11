@@ -1,7 +1,9 @@
 <?php
 
-namespace App\Models;
+namespace Database\Seeders;
 
+use App\Models\Exam;
+use App\Models\Participation;
 use Illuminate\Database\Seeder;
 
 class ParticipationSeeder extends Seeder
