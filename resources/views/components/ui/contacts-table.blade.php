@@ -7,7 +7,7 @@
 @if($contacts->isNotEmpty())
     <div class="table-container">
         <table>
-            <caption class="sro">{{ __('common.contacts.table.caption') }}</caption>
+            <caption class="sr-only">{{ __('common.contacts.table.caption') }}</caption>
             <thead>
             <tr>
                 <th
@@ -47,7 +47,7 @@
                     </button>
                 </th>
                 <th scope="col">{{ __('common.contacts.table.columns.email') }}</th>
-                <th scope="col"><span class="sro">{{ __('common.contacts.table.columns.actions') }}</span></th>
+                <th scope="col"><span class="sr-only">{{ __('common.contacts.table.columns.actions') }}</span></th>
             </tr>
             </thead>
             <tbody>
