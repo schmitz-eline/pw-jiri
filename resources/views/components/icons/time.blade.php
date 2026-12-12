@@ -1,6 +1,6 @@
 @props(['width', 'height', 'color'])
 
-<svg width="{{ $width }}" height="{{ $height }}" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="{{ $width }}" height="{{ $height }}" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" {{ $attributes }}>
     <path
         d="M8 2.85645C8.47294 2.85682 8.85625 3.24088 8.85645 3.71387V7.46973L11.2402 8.66211C11.6631 8.87393 11.8354 9.38837 11.624 9.81152C11.4124 10.2347 10.8969 10.4066 10.4736 10.1953L7.61621 8.7666C7.32623 8.62145 7.14284 8.32426 7.14258 8V3.71387C7.14277 3.24074 7.52687 2.8566 8 2.85645Z"
         fill="{{ $color }}"/>
