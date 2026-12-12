@@ -13,8 +13,8 @@ return [
     |
     */
 
-    'previous' => 'Précédent',
-    'next' => 'Suivant',
+    'previous' => 'Aller à la page précédente',
+    'next' => 'Aller à la page suivante',
 
     'info' => ':results :min à :max sur :total',
     'go_to_page' => 'Aller à la page :page'

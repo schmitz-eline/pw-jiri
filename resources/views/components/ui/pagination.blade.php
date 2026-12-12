@@ -2,6 +2,13 @@
     'results',
 ])
 
+@php
+    $current_page = $paginator->currentPage();
+    $last_page = $paginator->lastPage();
+    $start_page = floor(($current_page - 1) / 5) * 5 + 1;
+    $end_page = min($start_page + 4, $last_page);
+@endphp
+
 @if($paginator->hasPages())
     <div role="navigation" aria-label="Pagination" class="pagination">
         <p class="pagination__info">
@@ -14,45 +21,54 @@
         </p>
 
         <div class="pagination__actions">
-            @if($paginator->onFirstPage())
-                <span
-                    aria-disabled="true"
-                    aria-hidden="true"
-                    aria-label="{{ __('pagination.previous') }}"
-                    class="pagination__btn pagination__btn--disabled"
-                >
-                    ←
-                </span>
-            @else
+            @if(!$paginator->onFirstPage())
                 <a
                     href="{{ $paginator->previousPageUrl() }}"
                     rel="prev"
                     aria-label="{{ __('pagination.previous') }}"
                     class="pagination__btn"
                 >
-                    ←
+                    <x-icons.back width="40" height="40" color="var(--color-ash-brown)"/>
                 </a>
             @endif
 
-            @foreach($elements as $element)
-                @foreach($element as $page => $url)
-                    @if ($page == $paginator->currentPage())
-                        <span
-                            aria-current="page"
-                            class="pagination__page pagination__page--current"
-                        >
+            @if($start_page > 1)
+                <a href="{{ $paginator->url(1) }}"
+                   aria-label="{{ __('pagination.go_to_page', ['page' => 1]) }}"
+                   class="pagination__page"
+                >
+                    1
+                </a>
+                <span class="text-ash-brown" aria-hidden="true">…</span>
+            @endif
+
+            @for($page = $start_page; $page <= $end_page; $page++)
+                @if ($page == $current_page)
+                    <span
+                        aria-current="page"
+                        class="pagination__page pagination__page--current"
+                    >
                         {{ $page }}
                     </span>
-                    @else
-                        <a href="{{ $url }}"
-                           aria-label="{{ __('pagination.go_to_page', ['page' => $page]) }}"
-                           class="pagination__page"
-                        >
-                            {{ $page }}
-                        </a>
-                    @endif
-                @endforeach
-            @endforeach
+                @else
+                    <a href="{{ $paginator->url($page) }}"
+                       aria-label="{{ __('pagination.go_to_page', ['page' => $page]) }}"
+                       class="pagination__page"
+                    >
+                        {{ $page }}
+                    </a>
+                @endif
+            @endfor
+
+            @if($end_page < $last_page)
+                <span class="text-ash-brown" aria-hidden="true">…</span>
+                <a href="{{ $paginator->url($last_page) }}"
+                   aria-label="{{ __('pagination.go_to_page', ['page' => $last_page]) }}"
+                   class="pagination__page"
+                >
+                    {{ $last_page }}
+                </a>
+            @endif
 
             @if($paginator->hasMorePages())
                 <a
@@ -61,17 +77,8 @@
                     aria-label="{{ __('pagination.next') }}"
                     class="pagination__btn"
                 >
-                    →
+                    <x-icons.next width="40" height="40" color="var(--color-ash-brown)"/>
                 </a>
-            @else
-                <span
-                    aria-disabled="true"
-                    aria-hidden="true"
-                    aria-label="{{ __('pagination.next') }}"
-                    class="pagination__btn pagination__btn--disabled"
-                >
-                    →
-                </span>
             @endif
         </div>
     </div>

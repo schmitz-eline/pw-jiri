@@ -103,6 +103,14 @@ class ContactSeeder extends Seeder
                 $counter++;
             }
 
+            $user->contacts()->createMany(
+                collect()->times(rand(20, 100), fn() => [
+                    'first_name' => fake()->firstName(),
+                    'last_name' => fake()->lastName(),
+                    'email' => fake()->unique()->safeEmail(),
+                ])->toArray()
+            );
+
             if ($user->is($users[0])) {
                 $user->contacts()->createMany([
                     $teachers[1],

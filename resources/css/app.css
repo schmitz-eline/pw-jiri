@@ -412,24 +412,15 @@
         @apply flex items-center gap-4
     }
 
-    .pagination__btn,
-    .pagination__page {
-        @apply flex items-center justify-center border-2 border-pale-oak rounded-full w-10 min-h-10 cursor-pointer
-    }
-
     .pagination__btn {
-        @apply bg-pale-oak
+        @apply cursor-pointer
     }
 
     .pagination__page {
-        @apply bg-white
-    }
-
-    .pagination__btn--disabled {
-        @apply bg-dusty-taupe border-dusty-taupe cursor-not-allowed
+        @apply flex items-center justify-center bg-linen border-2 border-dusty-taupe rounded-full w-10 min-h-10 cursor-pointer
     }
 
     .pagination__page--current {
-        @apply bg-icy-aqua
+        @apply bg-white
     }
 }
