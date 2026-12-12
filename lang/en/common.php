@@ -73,17 +73,18 @@ return [
                 'past' => 'Finished',
             ],
         ],
-        'students' => [
-            'section_title' => 'Students',
-            'empty_text' => 'No students',
-            'empty_search_text' => 'No student found',
+        'participants' => [
+            'students' => 'Students',
+            'evaluators' => 'Evaluators',
+            'lead_teacher' => 'Lead teacher',
+            'empty_text' => 'No contacts found based on your search.',
         ],
-        'evaluators' => [
-            'section_title' => 'Evaluators',
-            'empty_text' => 'No evaluators',
-            'empty_search_text' => 'No evaluator found',
+        'actions' => [
+            'create_contact' => 'Create the contact',
+            'show_contact' => 'View contact: :full_name',
+            'remove_contact' => 'Remove :full_name from the list of :role',
+            'add_participant' => 'Add :full_name to :role',
         ],
-        'create_contact' => 'Create the contact',
     ],
 
     'projects' => [

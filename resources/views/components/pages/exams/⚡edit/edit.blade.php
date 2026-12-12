@@ -52,21 +52,19 @@
             </div>
         </div>
 
-        <div class="flex flex-col gap-10 mt-10">
-            <x-crud.participant-picker
-                :section_title="__('common.exams.students.section_title')"
-                :selected_contacts="$form->students"
-                label="{{ __('common.form.labels.search_contact') }}"
-                participant_role="student"
-            />
+        <x-crud.participant-picker
+            section_title="{{ __('common.exams.participants.students') }}"
+            :selected_contacts="$form->students"
+            label="{{ __('common.form.labels.search_contact') }}"
+            participant_role="student"
+        />
 
-            <x-crud.participant-picker
-                :section_title="__('common.exams.evaluators.section_title')"
-                :selected_contacts="$form->evaluators"
-                label="{{ __('common.form.labels.search_contact') }}"
-                participant_role="evaluator"
-            />
-        </div>
+        <x-crud.participant-picker
+            section_title="{{ __('common.exams.participants.evaluators') }}"
+            :selected_contacts="$form->evaluators"
+            label="{{ __('common.form.labels.search_contact') }}"
+            participant_role="evaluator"
+        />
 
         <div class="flex gap-5 items-center self-end w-fit mt-auto">
             <x-form.submit-btn class="btn--default border-2 border-ash-brown">

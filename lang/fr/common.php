@@ -73,17 +73,18 @@ return [
                 'past' => 'Terminée',
             ],
         ],
-        'students' => [
-            'section_title' => 'Étudiants',
-            'empty_text' => 'Aucun étudiant',
-            'empty_search_text' => 'Aucun étudiant trouvé',
+        'participants' => [
+            'students' => 'Étudiants',
+            'evaluators' => 'Évaluateurs',
+            'lead_teacher' => 'Professeur responsable',
+            'empty_text' => 'Aucun contact ne correspond à votre recherche.',
         ],
-        'evaluators' => [
-            'section_title' => 'Évaluateurs',
-            'empty_text' => 'Aucun évaluateur',
-            'empty_search_text' => 'Aucun évaluateur trouvé',
+        'actions' => [
+            'create_contact' => 'Créer le contact',
+            'show_contact' => 'Voir le contact : :full_name',
+            'remove_contact' => 'Retirer :full_name de la liste d’:role',
+            'add_participant' => 'Ajouter :full_name aux :role',
         ],
-        'create_contact' => 'Créer le contact',
     ],
 
     'projects' => [
