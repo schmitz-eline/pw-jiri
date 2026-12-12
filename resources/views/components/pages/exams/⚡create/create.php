@@ -1,5 +1,6 @@
 <?php
 
+use App\Livewire\Concerns\HasParticipants;
 use App\Livewire\Forms\ExamForm;
 use App\Models\Exam;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
@@ -9,7 +10,7 @@ use Livewire\Component;
 new #[Title('common.exams.page_titles.create')]
 class extends Component {
 
-    use AuthorizesRequests;
+    use AuthorizesRequests, HasParticipants;
 
     public ExamForm $form;
 

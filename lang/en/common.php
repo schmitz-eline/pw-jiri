@@ -73,6 +73,19 @@ return [
                 'past' => 'Finished',
             ],
         ],
+        'participants' => [
+            'students' => 'Students',
+            'evaluators' => 'Evaluators',
+            'lead_teacher' => 'Lead teacher',
+            'empty_text' => 'No contacts found based on your search.',
+        ],
+        'actions' => [
+            'create_contact' => 'Create the contact',
+            'show_contact' => 'View contact: :full_name',
+            'remove_contact' => 'Remove :full_name from the list of :role',
+            'add_participant' => 'Add :full_name to :role',
+        ],
+        'aria_results' => 'result(s)',
     ],
 
     'projects' => [
@@ -170,6 +183,7 @@ return [
         'add' => 'Ajouter',
         'add_resource' => 'Add resource',
         'remove_resource' => 'Remove this resource',
+        'remove_contact' => 'Remove this contact',
     ],
 
     'form' => [
@@ -203,7 +217,10 @@ return [
             'last_name' => 'Doe',
             'email' => 'johndoe@gmail.com',
             'password' => 'Password1234',
-            'search' => 'Search',
+            'search_exam' => 'Name of an exam…',
+            'search_project' => 'Name of a project…',
+            'search_contact' => 'Last name or first name…',
+            'search_participant' => 'Last name, first name or email address…',
             'exam_name' => 'New exam',
             'project_name' => 'New project',
             'project_desc' => 'A short description of the project.',

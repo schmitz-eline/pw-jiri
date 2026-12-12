@@ -18,6 +18,7 @@
             id="{{ $id }}"
             placeholder="{{ $placeholder }}"
             value="{{ $type !== 'password' ? old($name) : '' }}"
+            autocomplete="off"
             @required($required)
         >
     </div>

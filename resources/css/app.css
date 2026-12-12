@@ -25,10 +25,6 @@
 
     /* Général */
 
-    .sro {
-        @apply absolute -left-249.75 top-auto w-px h-px overflow-hidden
-    }
-
     body {
         @apply min-h-screen flex
     }
@@ -158,7 +154,8 @@
     .crud-field__content label,
     .crud-field__content input,
     .crud-field__content textarea,
-    .search-form input {
+    .search-form input,
+    .participant-picker__search input {
         @apply font-semibold text-xl leading-none
     }
 
@@ -173,27 +170,36 @@
 
     .field__content input,
     .crud-field__content input,
-    .crud-field__content textarea {
+    .crud-field__content textarea,
+    .participant-picker__search input {
         @apply bg-white border-2 border-pale-oak rounded-lg p-2 text-ash-brown
     }
 
-    .field__content input {
+    .field__content input,
+    .participant-picker__search input {
         @apply w-100
+    }
+
+    .search-form input {
+        @apply w-70
     }
 
     .crud-field__content textarea {
         @apply block w-full leading-[1.4]
     }
 
-    .search-form {
+    .search-form,
+    .participant-picker__search-field {
         @apply relative inline-flex items-center
     }
 
-    .search-form input {
-        @apply field-sizing-content w-60 bg-white border-2 border-pale-oak px-3 py-2 text-ash-brown rounded-full
+    .search-form input,
+    .participant-picker__search input {
+        @apply field-sizing-content bg-white border-2 border-pale-oak px-3 py-2 text-ash-brown rounded-full
     }
 
-    .search-form svg {
+    .search-form svg,
+    .participant-picker__search-field svg {
         @apply absolute right-3 pointer-events-none
     }
 
@@ -208,8 +214,19 @@
     /* Cartes */
 
     .exams__section,
-    .resources__section {
+    .resources__section,
+    .participant-picker__section {
         @apply flex flex-col gap-5
+    }
+
+    .resources__section,
+    .participant-picker__section {
+        @apply mt-10
+    }
+
+    .resources__section,
+    .participant-picker__section + .participant-picker__section {
+        @apply mb-10
     }
 
     .exams__list,
@@ -223,8 +240,70 @@
 
     .exams__card,
     .projects__card,
+    .resources__card,
+    .participant-picker__card {
+        @apply font-semibold leading-none border-2 rounded-lg shadow-[2px_2px_4px_rgba(45,38,35,0.25)]
+    }
+
+    .exams__card,
+    .projects__card,
     .resources__card {
-        @apply font-semibold leading-none bg-white border-pale-oak border-2 rounded-lg overflow-hidden w-full shadow-[2px_2px_4px_rgba(45,38,35,0.25)]
+        @apply overflow-hidden
+    }
+
+    .exams__card,
+    .projects__card,
+    .resources__card,
+    .participant-picker__card {
+        @apply bg-white border-pale-oak
+    }
+
+    .exams__card,
+    .projects__card,
+    .resources__card {
+        @apply w-full
+    }
+
+    .participant-picker__list {
+        @apply flex flex-wrap items-stretch gap-2
+    }
+
+    .participant-picker__card {
+        @apply flex items-center gap-2 px-2 py-1 w-fit text-[14px] text-shadow-grey
+    }
+
+    .participant-picker__lead-teacher {
+        @apply flex items-center p-2 w-fit text-[14px] font-semibold leading-none text-ash-brown bg-pale-oak rounded-lg
+    }
+
+    .participant-picker__search,
+    .participant-picker__search-empty {
+        @apply flex flex-col
+    }
+
+    .participant-picker__search {
+        @apply relative gap-5
+    }
+
+    .participant-picker__search-results {
+        @apply absolute top-full bg-white border-2 border-pale-oak divide-y-2 divide-pale-oak rounded-lg shadow-[2px_2px_4px_rgba(45,38,35,0.25)] z-10 overflow-hidden
+    }
+
+    .participant-picker__search-results .search-result {
+        @apply flex items-center justify-between gap-2 p-2 text-ash-brown text-xl font-semibold leading-none w-full cursor-pointer focus:outline-none
+    }
+
+    .participant-picker__search-results .search-result:hover,
+    .participant-picker__search-results .search-result--active {
+        @apply bg-linen
+    }
+
+    .participant-picker__search-empty {
+        @apply gap-2
+    }
+
+    .participant-picker__search-empty-text {
+        @apply text-xl text-ash-brown font-semibold leading-[1.4] max-w-100
     }
 
     .projects__card {

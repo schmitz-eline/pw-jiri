@@ -1,0 +1,24 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void
+    {
+        Schema::create('contact_exam', function (Blueprint $table) {
+            $table->foreignUuid('contact_id')->constrained('contacts')->onDelete('cascade');
+            $table->foreignUuid('exam_id')->constrained('exams')->onDelete('cascade');
+            $table->string('role');
+            $table->timestamps();
+
+            $table->primary(['contact_id', 'exam_id']);
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('contact_exam');
+    }
+};

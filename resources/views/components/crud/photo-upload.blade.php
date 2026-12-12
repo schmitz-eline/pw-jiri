@@ -36,7 +36,7 @@
             {{ ($photo || $current_photo) ? __('common.actions.change_photo') : __('common.actions.chose_photo') }}
         </label>
         <input type="file" id="{{ $id }}" name="contact_photo" wire:model="{{ $wire_model }}" accept="image/*"
-               class="sro"/>
+               class="sr-only"/>
     </div>
     @error($wire_model)
     <p class="field__error">{{ $message }}</p>

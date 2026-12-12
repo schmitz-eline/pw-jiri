@@ -2,7 +2,9 @@
 
 namespace App\Livewire\Forms;
 
+use App\Models\Contact;
 use App\Models\Exam;
+use App\Models\Participation;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
 
@@ -22,6 +24,18 @@ class ExamForm extends Form
     #[Validate('required|after:start_time')]
     public string $end_time = '';
 
+    #[Validate([
+        'students' => 'array',
+        'students.*.id' => 'exists:contacts,id'
+    ])]
+    public array $students = [];
+
+    #[Validate([
+        'evaluators' => 'array',
+        'evaluators.*.id' => 'exists:contacts,id'
+    ])]
+    public array $evaluators = [];
+
     public function setExam(Exam $exam): void
     {
         $this->exam = $exam;
@@ -30,13 +44,27 @@ class ExamForm extends Form
         $this->exam_date = $exam->date->format('Y-m-d');
         $this->start_time = $exam->start_time->format('H:i');
         $this->end_time = $exam->end_time->format('H:i');
+
+        $this->students = $exam->students
+            ->map(fn (Contact $contact) => [
+                'id' => $contact->id,
+                'full_name' => strtoupper($contact->last_name) . ' ' . $contact->first_name,
+                'email' => $contact->email
+            ])->toArray();
+
+        $this->evaluators = $exam->evaluators
+            ->map(fn (Contact $contact) => [
+                'id' => $contact->id,
+                'full_name' => strtoupper($contact->last_name) . ' ' . $contact->first_name,
+                'email' => $contact->email
+            ])->toArray();
     }
 
     public function store(): Exam
     {
         $this->validate();
 
-        return auth()->user()->exams()->create(
+        $exam = auth()->user()->exams()->create(
             [
                 'name' => $this->exam_name,
                 'date' => $this->exam_date,
@@ -44,6 +72,22 @@ class ExamForm extends Form
                 'end_time' => $this->end_time
             ]
         );
+
+        foreach ($this->students as $student) {
+            $exam->participants()->attach(
+                $student['id'],
+                ['role' => Participation::ROLE_STUDENT]
+            );
+        }
+
+        foreach ($this->evaluators as $evaluator) {
+            $exam->participants()->attach(
+                $evaluator['id'],
+                ['role' => Participation::ROLE_EVALUATOR]
+            );
+        }
+
+        return $exam;
     }
 
     public function update(): void
@@ -58,6 +102,18 @@ class ExamForm extends Form
                 'end_time' => $this->end_time
             ]
         );
+
+        $participants = [];
+
+        foreach ($this->students as $student) {
+            $participants[$student['id']] = ['role' => Participation::ROLE_STUDENT];
+        }
+
+        foreach ($this->evaluators as $evaluator) {
+            $participants[$evaluator['id']] = ['role' => Participation::ROLE_EVALUATOR];
+        }
+
+        $this->exam->participants()->sync($participants);
     }
 
     public function delete(): void

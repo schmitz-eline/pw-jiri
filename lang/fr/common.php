@@ -73,6 +73,19 @@ return [
                 'past' => 'Terminée',
             ],
         ],
+        'participants' => [
+            'students' => 'Étudiants',
+            'evaluators' => 'Évaluateurs',
+            'lead_teacher' => 'Professeur responsable',
+            'empty_text' => 'Aucun contact ne correspond à votre recherche.',
+        ],
+        'actions' => [
+            'create_contact' => 'Créer le contact',
+            'show_contact' => 'Voir le contact : :full_name',
+            'remove_contact' => 'Retirer :full_name de la liste d’:role',
+            'add_participant' => 'Ajouter :full_name aux :role',
+        ],
+        'aria_results' => 'résultat(s)',
     ],
 
     'projects' => [
@@ -170,6 +183,7 @@ return [
         'add' => 'Ajouter',
         'add_resource' => 'Ajouter une ressource',
         'remove_resource' => 'Retirer cette ressource',
+        'remove_contact' => 'Retirer ce contact',
     ],
 
     'form' => [
@@ -203,7 +217,10 @@ return [
             'last_name' => 'Valjean',
             'email' => 'jeanvaljean@gmail.com',
             'password' => 'Motdepasse1234',
-            'search' => 'Rechercher',
+            'search_exam' => 'Nom d’une épreuve…',
+            'search_project' => 'Nom d’un projet…',
+            'search_contact' => 'Nom ou prénom…',
+            'search_participant' => 'Nom, prénom ou adresse email…',
             'exam_name' => 'Nouvelle épreuve',
             'project_name' => 'Nouveau projet',
             'project_desc' => 'Une courte description du projet.',

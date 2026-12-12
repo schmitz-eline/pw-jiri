@@ -1,7 +1,11 @@
 <main class="app__main-content">
     <div class="flex items-center gap-10">
         <h1 class="primary-title">{{ __('common.contacts.headings.index') }} ({{ $this->contacts->total() }})</h1>
-        <x-form.search-input id="search-contact" name="search_contact" label="{{ __('common.form.labels.search_contact') }}"/>
+        <x-form.search-input
+            label="{{ __('common.form.labels.search_contact') }}"
+            entity="contact"
+            placeholder="{{ __('common.form.placeholders.search_contact') }}"
+        />
         <x-ui.btn-link
             wire:navigate
             href="{{ route('contacts.create') }}"

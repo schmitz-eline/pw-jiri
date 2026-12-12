@@ -7,5 +7,5 @@
     @else
         {{ __('common.actions.add') }}
     @endif
-    <x-icons.add width="24" height="24" color="var(--color-ash-brown)"/>
+    <x-icons.add-bg width="24" height="24" color="var(--color-ash-brown)"/>
 </button>

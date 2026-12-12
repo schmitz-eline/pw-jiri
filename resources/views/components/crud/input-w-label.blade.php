@@ -15,6 +15,7 @@
         type="{{ $type }}"
         id="{{ $id }}"
         @required($required)
+        autocomplete="off"
         {{ $attributes }}
     >
 
@@ -25,11 +26,11 @@
         >
             @switch($type)
                 @case('date')
-                    <x-icons.date width="20" height="20" color="var(--color-ash-brown)"/>
+                    <x-icons.date width="20" height="20" color="var(--color-ash-brown)" aria-hidden="true"/>
                     @break
 
                 @case('time')
-                    <x-icons.time width="20" height="20" color="var(--color-ash-brown)"/>
+                    <x-icons.time width="20" height="20" color="var(--color-ash-brown)" aria-hidden="true"/>
                     @break
             @endswitch
         </span>
