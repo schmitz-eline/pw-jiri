@@ -290,11 +290,12 @@
     }
 
     .participant-picker__search-results .search-result {
-        @apply flex items-center justify-between gap-2 p-2 text-ash-brown text-xl font-semibold leading-none w-full cursor-pointer
+        @apply flex items-center justify-between gap-2 p-2 text-ash-brown text-xl font-semibold leading-none w-full cursor-pointer focus:outline-none
     }
 
+    .participant-picker__search-results .search-result:hover,
     .participant-picker__search-results .search-result--active {
-        @apply bg-linen focus:outline-none
+        @apply bg-linen
     }
 
     .participant-picker__search-empty {

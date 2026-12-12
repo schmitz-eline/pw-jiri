@@ -20,37 +20,41 @@
 <section
     class="participant-picker__section"
     x-data="{
-        currentIndex: 0,
+        highlightedIndex: null,
         isOpen: false,
         focusResult() {
             const buttons = this.$refs.results?.querySelectorAll('.search-result');
-            buttons?.[this.currentIndex]?.focus();
+            buttons?.[this.highlightedIndex]?.focus();
         }
     }"
     @keydown.arrow-down.prevent="
-        currentIndex = Math.min(
-            currentIndex + 1,
-            {{ max($available_contacts->count() - 1, 0) }}
-        );
+        highlightedIndex = highlightedIndex === null
+            ? 0
+            : Math.min(
+                highlightedIndex + 1,
+                {{ max($available_contacts->count() - 1, 0) }}
+            );
         focusResult();
     "
     @keydown.arrow-up.prevent="
-        currentIndex = Math.max(
-            currentIndex - 1,
-            0
-        );
+        highlightedIndex = highlightedIndex === null
+            ? 0
+            : Math.max(
+                highlightedIndex - 1,
+                0
+            );
         focusResult();
     "
     @keydown.escape.window="
-        currentIndex = 0;
+        highlightedIndex = null;
         isOpen = false;
         $nextTick(() => {
             $refs.search.focus();
         });
     "
 >
-    <div class="flex gap-10">
-        <h2 class="secondary-title">
+    <div class="flex gap-10 items-center">
+        <h2 class="secondary-title" aria-live="polite">
             {{ $section_title }}
             ({{ $participant_role === 'student' ? count($selected_contacts) : count($selected_contacts)+1 }})
         </h2>
@@ -58,7 +62,7 @@
         <div
             class="participant-picker__search"
             @click.outside="
-                currentIndex = 0;
+                highlightedIndex = null;
                 isOpen = false;
             "
         >
@@ -68,21 +72,25 @@
                     type="search"
                     id="{{ $id }}"
                     class="bg-white"
-                    wire:model.live.debounce.300ms="{{ $search_model }}"
                     placeholder="{{ __('common.form.placeholders.search_participant') }}"
+                    wire:model.live.debounce.300ms="{{ $search_model }}"
+                    role="combobox"
+                    :aria-expanded="isOpen"
+                    aria-autocomplete="list"
+                    aria-controls="{{ $id }}-results"
                     x-ref="search"
                     @input="
-                        currentIndex = 0;
+                        highlightedIndex = null;
                         isOpen = true;
                     "
                     @keydown.enter.prevent="
                         const buttons = $refs.results?.querySelectorAll('.search-result');
-                        buttons?.[currentIndex]?.click();
+                        buttons?.[highlightedIndex]?.click();
                     "
-                    @keydown.escape.prevent="{
-                        currentIndex = 0;
+                    @keydown.escape.prevent="
+                        highlightedIndex = null;
                         isOpen = false;
-                    }"
+                    "
                 />
                 <x-icons.search width="20" height="20" color="var(--color-dusty-taupe)"/>
             </div>
@@ -91,11 +99,13 @@
                 @if($available_contacts->isNotEmpty())
                     <ul
                         class="participant-picker__search-results"
+                        id="{{ $id }}-results"
+                        role="listbox"
                         x-ref="results"
                         x-show="isOpen"
                     >
                         @foreach($available_contacts as $index => $contact)
-                            <li>
+                            <li role="option">
                                 <button
                                     type="button"
                                     wire:click="{{ $add_method }}('{{ $contact->id }}')"
@@ -103,9 +113,11 @@
                                     title="{{ __('common.exams.actions.add_participant', ['full_name' => strtoupper($contact['last_name']) . ' ' . $contact['first_name'], 'role' => mb_strtolower($role)]) }}"
                                     class="search-result"
                                     :class="{
-                                        'search-result--active': currentIndex === {{ $index }}
+                                        'search-result--active': highlightedIndex === {{ $index }}
                                     }"
-                                    @mouseenter="currentIndex = {{ $index }}"
+                                    :tabindex="highlightedIndex === {{ $index }} ? 0 : -1"
+                                    :aria-selected="highlightedIndex === {{ $index }}"
+                                    @mouseenter="highlightedIndex = {{ $index }}"
                                 >
                                     {{ strtoupper($contact->last_name) }} {{ $contact->first_name }}
                                     <x-icons.add-circle width="24" height="24" color="var(--color-feedback)"/>
@@ -130,6 +142,10 @@
                         </button>
                     </div>
                 @endif
+
+                <div class="sr-only" aria-live="polite">
+                    {{ $available_contacts->count() }} {{ __('common.exams.aria_results') }}
+                </div>
             @endif
         </div>
     </div>

@@ -85,6 +85,7 @@ return [
             'remove_contact' => 'Retirer :full_name de la liste d’:role',
             'add_participant' => 'Ajouter :full_name aux :role',
         ],
+        'aria_results' => 'résultat(s)',
     ],
 
     'projects' => [
