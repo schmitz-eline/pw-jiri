@@ -26,11 +26,11 @@
         >
             @switch($type)
                 @case('date')
-                    <x-icons.date width="20" height="20" color="var(--color-ash-brown)" aria-hidden="true"/>
+                    <x-icons.date width="20" height="20" color="var(--color-ash-brown)"/>
                     @break
 
                 @case('time')
-                    <x-icons.time width="20" height="20" color="var(--color-ash-brown)" aria-hidden="true"/>
+                    <x-icons.time width="20" height="20" color="var(--color-ash-brown)"/>
                     @break
             @endswitch
         </span>
