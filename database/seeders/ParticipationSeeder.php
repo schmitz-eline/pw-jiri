@@ -14,11 +14,11 @@ class ParticipationSeeder extends Seeder
 
         foreach ($exams as $exam) {
             foreach ($exam->user->contacts as $contact) {
-                $role = str_ends_with($contact->email, '@student.hepl.be')
-                    ? Participation::ROLE_STUDENT
-                    : Participation::ROLE_EVALUATOR;
-
-                $exam->participants()->attach($contact->id, ['role' => $role]);
+                if (str_ends_with($contact->email, '@student.hepl.be')) {
+                    $exam->participants()->attach($contact->id, ['role' => Participation::ROLE_STUDENT]);
+                } elseif (str_ends_with($contact->email, '@hepl.be')) {
+                    $exam->participants()->attach($contact->id, ['role' => Participation::ROLE_EVALUATOR]);
+                }
             }
         }
     }

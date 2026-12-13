@@ -48,14 +48,14 @@ class ExamForm extends Form
         $this->students = $exam->students
             ->map(fn (Contact $contact) => [
                 'id' => $contact->id,
-                'full_name' => strtoupper($contact->last_name) . ' ' . $contact->first_name,
+                'full_name' => mb_strtoupper($contact->last_name) . ' ' . $contact->first_name,
                 'email' => $contact->email
             ])->toArray();
 
         $this->evaluators = $exam->evaluators
             ->map(fn (Contact $contact) => [
                 'id' => $contact->id,
-                'full_name' => strtoupper($contact->last_name) . ' ' . $contact->first_name,
+                'full_name' => mb_strtoupper($contact->last_name) . ' ' . $contact->first_name,
                 'email' => $contact->email
             ])->toArray();
     }
