@@ -53,7 +53,7 @@
         });
     "
 >
-    <div class="flex gap-10 items-center">
+    <div class="grid grid-cols-[auto_1fr] gap-x-10 gap-y-5 items-center">
         <h2 class="secondary-title" aria-live="polite">
             {{ $section_title }}
             ({{ $participant_role === 'student' ? count($selected_contacts) : count($selected_contacts)+1 }})
@@ -66,40 +66,40 @@
                 isOpen = false;
             "
         >
-            <div class="participant-picker__search-field">
-                <label for="{{ $id }}" class="sr-only">{{ $label }}</label>
-                <input
-                    type="search"
-                    id="{{ $id }}"
-                    class="bg-white"
-                    placeholder="{{ __('common.form.placeholders.search_participant') }}"
-                    wire:model.live.debounce.300ms="{{ $search_model }}"
-                    enterkeyhint="search"
-                    role="combobox"
-                    autocomplete="off"
-                    aria-autocomplete="list"
-                    aria-haspopup="listbox"
-                    :aria-expanded="isOpen"
-                    aria-controls="{{ $id }}-results"
-                    x-ref="search"
-                    @input="
+            <div class="relative w-fit">
+                <div class="participant-picker__search-field">
+                    <label for="{{ $id }}" class="sr-only">{{ $label }}</label>
+                    <input
+                        type="search"
+                        id="{{ $id }}"
+                        class="bg-white"
+                        placeholder="{{ __('common.form.placeholders.search_contact') }}"
+                        wire:model.live.debounce.300ms="{{ $search_model }}"
+                        enterkeyhint="search"
+                        role="combobox"
+                        autocomplete="off"
+                        aria-autocomplete="list"
+                        aria-haspopup="listbox"
+                        :aria-expanded="isOpen"
+                        aria-controls="{{ $id }}-results"
+                        x-ref="search"
+                        @input="
                         highlightedIndex = null;
                         isOpen = true;
                     "
-                    @keydown.enter.prevent="
+                        @keydown.enter.prevent="
                         const buttons = $refs.results?.querySelectorAll('.search-result');
                         buttons?.[highlightedIndex]?.click();
                     "
-                    @keydown.escape.prevent="
+                        @keydown.escape.prevent="
                         highlightedIndex = null;
                         isOpen = false;
                     "
-                />
-                <x-icons.search width="20" height="20" color="var(--color-dusty-taupe)"/>
-            </div>
+                    />
+                    <x-icons.search width="20" height="20" color="var(--color-dusty-taupe)"/>
+                </div>
 
-            @if(strlen(trim($this->{$search_model})) >= 2)
-                @if($available_contacts->isNotEmpty())
+                @if(strlen(trim($this->{$search_model})) >= 2 && $available_contacts->isNotEmpty())
                     <ul
                         class="participant-picker__search-results"
                         id="{{ $id }}-results"
@@ -112,8 +112,8 @@
                                 <button
                                     type="button"
                                     wire:click="{{ $add_method }}('{{ $contact->id }}')"
-                                    aria-label="{{ __('common.exams.actions.add_participant', ['full_name' => strtoupper($contact['last_name']) . ' ' . $contact['first_name'], 'role' => mb_strtolower($role)]) }}"
-                                    title="{{ __('common.exams.actions.add_participant', ['full_name' => strtoupper($contact['last_name']) . ' ' . $contact['first_name'], 'role' => mb_strtolower($role)]) }}"
+                                    aria-label="{{ __('common.exams.actions.add_participant', ['full_name' => mb_strtoupper($contact['last_name']) . ' ' . $contact['first_name'], 'role' => mb_strtolower($role)]) }}"
+                                    title="{{ __('common.exams.actions.add_participant', ['full_name' => mb_strtoupper($contact['last_name']) . ' ' . $contact['first_name'], 'role' => mb_strtolower($role)]) }}"
                                     class="search-result"
                                     :class="{
                                         'search-result--active': highlightedIndex === {{ $index }}
@@ -122,29 +122,31 @@
                                     :aria-selected="highlightedIndex === {{ $index }}"
                                     @mouseenter="highlightedIndex = {{ $index }}"
                                 >
-                                    {{ strtoupper($contact->last_name) }} {{ $contact->first_name }}
+                                    {{ mb_strtoupper($contact->last_name) }} {{ $contact->first_name }}
                                     <x-icons.add-circle width="24" height="24" color="var(--color-feedback)"/>
                                 </button>
                             </li>
                         @endforeach
                     </ul>
-                @else
-                    <div
-                        class="participant-picker__search-empty"
-                        x-show="isOpen"
-                    >
-                        <p class="participant-picker__search-empty-text">
-                            {{ __('common.exams.participants.empty_text') }}
-                        </p>
-                        <button
-                            type="button"
-                            class="btn btn--default"
-                            @click="$dispatch('open-contact-drawer')"
-                        >
-                            {{ __('common.exams.actions.create_contact') }}
-                        </button>
-                    </div>
                 @endif
+            </div>
+
+            @if(strlen(trim($this->{$search_model})) >= 2 && $available_contacts->isEmpty())
+                <div
+                    class="participant-picker__search-empty"
+                    x-show="isOpen"
+                >
+                    <p class="participant-picker__search-empty-text">
+                        {{ __('common.exams.participants.empty_text') }}
+                    </p>
+                    <button
+                        type="button"
+                        class="btn btn--default"
+                        @click="$dispatch('open-contact-drawer')"
+                    >
+                        {{ __('common.exams.actions.create_contact') }}
+                    </button>
+                </div>
 
                 <div class="sr-only" aria-live="polite">
                     {{ $available_contacts->count() }} {{ __('common.exams.aria_results') }}
@@ -157,7 +159,7 @@
         <ul class="participant-picker__list">
             @if($participant_role === 'evaluator')
                 <li class="participant-picker__lead-teacher">
-                    {{ strtoupper(auth()->user()->last_name) }} {{ auth()->user()->first_name }}
+                    {{ mb_strtoupper(auth()->user()->last_name) }} {{ auth()->user()->first_name }}
                     ({{ __('common.exams.participants.lead_teacher') }})
                 </li>
             @endif
@@ -188,7 +190,7 @@
         @if($participant_role === 'evaluator')
             <ul class="participant-picker__list">
                 <li class="participant-picker__lead-teacher">
-                    {{ strtoupper(auth()->user()->last_name) }} {{ auth()->user()->first_name }}
+                    {{ mb_strtoupper(auth()->user()->last_name) }} {{ auth()->user()->first_name }}
                     ({{ __('common.exams.participants.lead_teacher') }})
                 </li>
             </ul>
