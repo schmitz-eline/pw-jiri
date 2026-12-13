@@ -24,10 +24,12 @@ trait HasParticipants
             ->where(function ($query) use ($term) {
             $query->where('first_name', 'like', $term)
                 ->orWhere('last_name', 'like', $term)
+                ->orWhere('email', 'like', $term)
                 ->orWhereRaw("CONCAT(first_name, ' ', last_name) LIKE ?", [$term])
                 ->orWhereRaw("CONCAT(last_name, ' ', first_name) LIKE ?", [$term]);
         })->orderBy('last_name')
             ->orderBy('first_name')
+            ->orderBy('email')
             ->limit(10)
             ->get();
     }
@@ -86,7 +88,7 @@ trait HasParticipants
 
         $this->form->{$target}[] = [
             'id' => $contact->id,
-            'full_name' => mb_strtoupper($contact->last_name) . ' ' . $contact->first_name,
+            'full_name' => strtoupper($contact->last_name) . ' ' . $contact->first_name,
             'email' => $contact->email,
         ];
 
