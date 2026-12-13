@@ -220,6 +220,7 @@ return [
             'search_exam' => 'Name of an exam…',
             'search_project' => 'Name of a project…',
             'search_contact' => 'Last name or first name…',
+            'search_participant' => 'Last name, first name or email address…',
             'exam_name' => 'New exam',
             'project_name' => 'New project',
             'project_desc' => 'A short description of the project.',

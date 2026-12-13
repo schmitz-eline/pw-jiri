@@ -220,6 +220,7 @@ return [
             'search_exam' => 'Nom d’une épreuve…',
             'search_project' => 'Nom d’un projet…',
             'search_contact' => 'Nom ou prénom…',
+            'search_participant' => 'Nom, prénom ou adresse email…',
             'exam_name' => 'Nouvelle épreuve',
             'project_name' => 'Nouveau projet',
             'project_desc' => 'Une courte description du projet.',
