@@ -66,7 +66,7 @@
                 isOpen = false;
             "
         >
-            <div class="relative w-fit">
+            <div class="relative">
                 <div class="participant-picker__search-field">
                     <label for="{{ $id }}" class="sr-only">{{ $label }}</label>
                     <input
@@ -112,8 +112,8 @@
                                 <button
                                     type="button"
                                     wire:click="{{ $add_method }}('{{ $contact->id }}')"
-                                    aria-label="{{ __('common.exams.actions.add_participant', ['full_name' => mb_strtoupper($contact['last_name']) . ' ' . $contact['first_name'], 'role' => mb_strtolower($role)]) }}"
-                                    title="{{ __('common.exams.actions.add_participant', ['full_name' => mb_strtoupper($contact['last_name']) . ' ' . $contact['first_name'], 'role' => mb_strtolower($role)]) }}"
+                                    aria-label="{{ __('common.exams.actions.add_participant', ['full_name' => mb_strtoupper($contact['last_name'], 'UTF-8') . ' ' . $contact['first_name'], 'role' => mb_strtolower($role, 'UTF-8')]) }}"
+                                    title="{{ __('common.exams.actions.add_participant', ['full_name' => mb_strtoupper($contact['last_name'], 'UTF-8') . ' ' . $contact['first_name'], 'role' => mb_strtolower($role, 'UTF-8')]) }}"
                                     class="search-result"
                                     :class="{
                                         'search-result--active': highlightedIndex === {{ $index }}
@@ -122,7 +122,7 @@
                                     :aria-selected="highlightedIndex === {{ $index }}"
                                     @mouseenter="highlightedIndex = {{ $index }}"
                                 >
-                                    {{ mb_strtoupper($contact->last_name) }} {{ $contact->first_name }}
+                                    {{ mb_strtoupper($contact->last_name, 'UTF-8') }} {{ $contact->first_name }}
                                     <x-icons.add-circle width="24" height="24" color="var(--color-feedback)"/>
                                 </button>
                             </li>
@@ -148,7 +148,7 @@
                     </button>
                 </div>
 
-                <div class="sr-only" aria-live="polite">
+                <div class="sr-only" aria-live="polite" aria-atomic="true">
                     {{ $available_contacts->count() }} {{ __('common.exams.aria_results') }}
                 </div>
             @endif
@@ -159,7 +159,7 @@
         <ul class="participant-picker__list">
             @if($participant_role === 'evaluator')
                 <li class="participant-picker__lead-teacher">
-                    {{ mb_strtoupper(auth()->user()->last_name) }} {{ auth()->user()->first_name }}
+                    {{ mb_strtoupper(auth()->user()->last_name, 'UTF-8') }} {{ auth()->user()->first_name }}
                     ({{ __('common.exams.participants.lead_teacher') }})
                 </li>
             @endif
@@ -177,8 +177,8 @@
                     <button
                         type="button"
                         wire:click="{{ $remove_method }}('{{ $contact['id'] }}')"
-                        aria-label="{{ __('common.exams.actions.remove_contact', ['full_name' => $contact['full_name'], 'role' => mb_strtolower($role)]) }}"
-                        title="{{ __('common.exams.actions.remove_contact', ['full_name' => $contact['full_name'], 'role' => mb_strtolower($role)]) }}"
+                        aria-label="{{ __('common.exams.actions.remove_contact', ['full_name' => $contact['full_name'], 'role' => mb_strtolower($role, 'UTF-8')]) }}"
+                        title="{{ __('common.exams.actions.remove_contact', ['full_name' => $contact['full_name'], 'role' => mb_strtolower($role, 'UTF-8')]) }}"
                         class="cursor-pointer w-fit"
                     >
                         <x-icons.close width="20" height="20" color="var(--color-error)"/>
@@ -190,7 +190,7 @@
         @if($participant_role === 'evaluator')
             <ul class="participant-picker__list">
                 <li class="participant-picker__lead-teacher">
-                    {{ mb_strtoupper(auth()->user()->last_name) }} {{ auth()->user()->first_name }}
+                    {{ mb_strtoupper(auth()->user()->last_name, 'UTF-8') }} {{ auth()->user()->first_name }}
                     ({{ __('common.exams.participants.lead_teacher') }})
                 </li>
             </ul>

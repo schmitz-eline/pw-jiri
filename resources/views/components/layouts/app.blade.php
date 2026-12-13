@@ -11,7 +11,7 @@
         @livewireStyles
     </head>
     <body class="app__body">
-    <x-ui.modals.success-message/>
+    <x-crud.success-message/>
     <x-sidebar.sidebar/>
     {{ $slot }}
     @livewireScripts

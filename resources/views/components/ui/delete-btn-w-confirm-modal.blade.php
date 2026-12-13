@@ -30,12 +30,22 @@
         aria-modal="true"
         aria-labelledby="confirm-delete"
         @keydown.escape.window="open = false"
-        @click.outside="open = false"
         class="fixed inset-0 z-50 flex items-center justify-center"
     >
-        <div @click="open = false" class="absolute inset-0 bg-shadow-grey/50"></div>
+        <div
+            @click="open = false"
+            x-transition.opacity
+            class="absolute inset-0 bg-shadow-grey/50"
+        ></div>
+
         <div
             @click.stop
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 scale-95"
+            x-transition:enter-end="opacity-100 scale-100"
+            x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="opacity-100 scale-100"
+            x-transition:leave-end="opacity-0 scale-95"
             class="relative font-semibold text-2xl p-5 rounded-sm w-fit flex flex-col gap-10 items-end bg-linen"
         >
             <h2
