@@ -37,7 +37,7 @@
             @enderror
         </div>
 
-        <x-crud.resource-cards-list
+        <x-ui.cards.resource-cards-list
             :resources="$form->resources"
         />
 

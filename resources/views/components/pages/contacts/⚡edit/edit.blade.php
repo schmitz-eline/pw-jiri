@@ -52,7 +52,7 @@
                 {{ __('common.actions.save') }}
             </x-form.submit-btn>
 
-            <x-crud.delete-btn
+            <x-ui.delete-btn-w-confirm-modal
                 message="{{ __('common.modal_messages.delete_contact') }}"
                 action="delete"
             />

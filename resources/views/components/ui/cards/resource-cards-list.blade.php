@@ -14,7 +14,7 @@
         <ol class="resources__list">
             @foreach($resources as $index => $resource)
                 <li>
-                    <x-crud.resource-card
+                    <x-ui.cards.resource-card
                         :idx="$index"
                         :resource="$resource"
                     />

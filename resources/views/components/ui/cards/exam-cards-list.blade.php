@@ -6,7 +6,7 @@
         <ol class="exams__list">
             @foreach($exams as $exam)
                 <li>
-                    <x-ui.exam-card :exam="$exam" :category="$category"/>
+                    <x-ui.cards.exam-card :exam="$exam" :category="$category"/>
                 </li>
             @endforeach
         </ol>

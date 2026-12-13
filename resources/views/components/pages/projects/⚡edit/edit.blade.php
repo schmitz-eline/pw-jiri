@@ -35,7 +35,7 @@
             @enderror
         </div>
 
-        <x-crud.resource-cards-list
+        <x-ui.cards.resource-cards-list
             :resources="$form->resources"
         />
 
@@ -44,7 +44,7 @@
                 {{ __('common.actions.save') }}
             </x-form.submit-btn>
 
-            <x-crud.delete-btn
+            <x-ui.delete-btn-w-confirm-modal
                 message="{{ __('common.modal_messages.delete_project') }}"
                 action="delete"
             />
