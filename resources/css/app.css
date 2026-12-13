@@ -175,12 +175,12 @@
         @apply bg-white border-2 border-pale-oak rounded-lg p-2 text-ash-brown
     }
 
-    .field__content input,
-    .participant-picker__search input {
+    .field__content input {
         @apply w-100
     }
 
-    .search-form input {
+    .search-form input,
+    .participant-picker__search input {
         @apply w-70
     }
 
@@ -282,11 +282,11 @@
     }
 
     .participant-picker__search {
-        @apply relative gap-5
+        @apply contents
     }
 
     .participant-picker__search-results {
-        @apply absolute top-full bg-white border-2 border-pale-oak divide-y-2 divide-pale-oak rounded-lg shadow-[2px_2px_4px_rgba(45,38,35,0.25)] z-10 overflow-hidden
+        @apply absolute top-full left-0 bg-white border-2 border-pale-oak divide-y-2 divide-pale-oak rounded-lg shadow-[2px_2px_4px_rgba(45,38,35,0.25)] z-10 overflow-hidden
     }
 
     .participant-picker__search-results .search-result {
@@ -299,11 +299,11 @@
     }
 
     .participant-picker__search-empty {
-        @apply gap-2
+        @apply w-100 flex flex-col gap-2 col-start-2
     }
 
     .participant-picker__search-empty-text {
-        @apply text-xl text-ash-brown font-semibold leading-[1.4] max-w-100
+        @apply text-xl text-ash-brown font-semibold leading-[1.4]
     }
 
     .projects__card {

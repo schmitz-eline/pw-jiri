@@ -1,5 +1,5 @@
 <main class="app__main-content relative">
-    <h1 class="primary-title">{{ strtoupper($contact->last_name) . ' ' . $contact->first_name }}</h1>
+    <h1 class="primary-title">{{ mb_strtoupper($contact->last_name) . ' ' . $contact->first_name }}</h1>
 
     <x-crud.form wire_submit="save">
         <div class="flex gap-10">
