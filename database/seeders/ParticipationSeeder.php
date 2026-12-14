@@ -10,16 +10,32 @@ class ParticipationSeeder extends Seeder
 {
     public function run(): void
     {
-        $exams = Exam::with('user.contacts')->get();
+        Exam::with('user.contacts')->get()->each(function (Exam $exam) {
 
-        foreach ($exams as $exam) {
-            foreach ($exam->user->contacts as $contact) {
-                if (str_ends_with($contact->email, '@student.hepl.be')) {
-                    $exam->participants()->attach($contact->id, ['role' => Participation::ROLE_STUDENT]);
-                } elseif (str_ends_with($contact->email, '@hepl.be')) {
-                    $exam->participants()->attach($contact->id, ['role' => Participation::ROLE_EVALUATOR]);
-                }
+            $contacts = $exam->user
+                ->contacts
+                ->shuffle();
+
+            $students = $contacts->take(
+                rand(2, min(8, $contacts->count()))
+            );
+
+            $remaining = $contacts->diff($students);
+            $evaluators = $remaining->take(rand(1, min(3, max(1, $remaining->count()))));
+
+            foreach ($students as $student) {
+                $exam->participants()->attach(
+                    $student->id,
+                    ['role' => Participation::ROLE_STUDENT]
+                );
             }
-        }
+
+            foreach ($evaluators as $evaluator) {
+                $exam->participants()->attach(
+                    $evaluator->id,
+                    ['role' => Participation::ROLE_EVALUATOR]
+                );
+            }
+        });
     }
 }

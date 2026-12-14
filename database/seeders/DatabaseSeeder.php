@@ -18,10 +18,11 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
 
             ContactSeeder::class,
-            ExamSeeder::class,
             ProjectSeeder::class,
+            ExamSeeder::class,
 
-            ParticipationSeeder::class
+            ParticipationSeeder::class,
+            AssignmentSeeder::class
         ]);
     }
 }

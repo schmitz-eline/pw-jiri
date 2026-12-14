@@ -34,7 +34,7 @@ class ContactForm extends Form
         $this->contact_first_name = $contact->first_name;
         $this->contact_last_name = $contact->last_name;
         $this->contact_email = $contact->email;
-        $this->current_photo = $contact->image;
+        $this->current_photo = $contact->photo;
     }
 
     public function removePhoto(): void
@@ -56,7 +56,7 @@ class ContactForm extends Form
             'first_name' => $this->contact_first_name,
             'last_name' => $this->contact_last_name,
             'email' => $this->contact_email,
-            'image' => $photoPath,
+            'photo' => $photoPath,
         ]);
     }
 
@@ -67,13 +67,13 @@ class ContactForm extends Form
         $photoPath = $this->current_photo;
 
         if ($this->contact_photo) {
-            if ($this->contact?->image) {
-                Storage::disk('public')->delete($this->contact->image);
+            if ($this->contact?->photo) {
+                Storage::disk('public')->delete($this->contact->photo);
             }
             $photoPath = $this->contact_photo->store('contacts', 'public');
         } elseif ($this->remove_photo) {
-            if ($this->contact?->image) {
-                Storage::disk('public')->delete($this->contact->image);
+            if ($this->contact?->photo) {
+                Storage::disk('public')->delete($this->contact->photo);
             }
             $photoPath = null;
         }
@@ -82,14 +82,14 @@ class ContactForm extends Form
             'first_name' => $this->contact_first_name,
             'last_name' => $this->contact_last_name,
             'email' => $this->contact_email,
-            'image' => $photoPath,
+            'photo' => $photoPath,
         ]);
     }
 
     public function delete(): void
     {
-        if ($this->contact?->image) {
-            Storage::disk('public')->delete($this->contact->image);
+        if ($this->contact?->photo) {
+            Storage::disk('public')->delete($this->contact->photo);
         }
 
         $this->contact->delete();
