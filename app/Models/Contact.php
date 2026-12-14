@@ -20,20 +20,10 @@ class Contact extends Model
 
     public function exams(): BelongsToMany
     {
-        return $this->belongsToMany(Exam::class, 'contact_exam')
+        return $this->belongsToMany(Exam::class, 'participations')
             ->using(Participation::class)
             ->as('participation')
             ->withPivot('role')
             ->withTimestamps();
-    }
-
-    public function studentExams(): BelongsToMany
-    {
-        return $this->exams()->wherePivot('role', Participation::ROLE_STUDENT);
-    }
-
-    public function evaluatorExams(): BelongsToMany
-    {
-        return $this->exams()->wherePivot('role', Participation::ROLE_EVALUATOR);
     }
 }

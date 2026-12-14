@@ -26,7 +26,7 @@ class Exam extends Model
 
     public function participants(): BelongsToMany
     {
-        return $this->belongsToMany(Contact::class, 'contact_exam')
+        return $this->belongsToMany(Contact::class, 'participations')
             ->using(Participation::class)
             ->as('participation')
             ->withPivot('role')
