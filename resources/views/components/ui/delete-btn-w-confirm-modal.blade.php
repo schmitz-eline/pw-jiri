@@ -34,16 +34,18 @@
     >
         <div
             @click="open = false"
-            x-transition.opacity
+            x-show="open"
+            x-transition.opacity.duration.200ms
             class="absolute inset-0 bg-shadow-grey/50"
         ></div>
 
         <div
             @click.stop
-            x-transition:enter="transition ease-out duration-200"
+            x-show="open"
+            x-transition:enter="transition ease-out duration-300"
             x-transition:enter-start="opacity-0 scale-95"
             x-transition:enter-end="opacity-100 scale-100"
-            x-transition:leave="transition ease-in duration-150"
+            x-transition:leave="transition ease-in duration-300"
             x-transition:leave-start="opacity-100 scale-100"
             x-transition:leave-end="opacity-0 scale-95"
             class="relative font-semibold text-2xl p-5 rounded-sm w-fit flex flex-col gap-10 items-end bg-linen"
@@ -54,7 +56,7 @@
             >
                 {{ $message }}
             </h2>
-            <div class="flex items-center gap-5">
+            <div class="flex items-center gap-4">
                 <button
                     type="button"
                     class="btn btn--cancel"

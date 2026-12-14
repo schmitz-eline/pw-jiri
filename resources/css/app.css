@@ -69,6 +69,10 @@
         @apply outline-3 outline-icy-aqua
     }
 
+    [x-cloak] {
+        display: none !important;
+    }
+
     /* Auth */
 
     .auth__body {

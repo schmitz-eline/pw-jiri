@@ -7,9 +7,9 @@
             placeholder="{{ __('common.form.placeholders.search_exam') }}"
         />
         <x-ui.btn-link
-                wire:navigate
-                href="{{ route('exams.create') }}"
-                class="bg-ash-brown text-linen"
+            wire:navigate
+            href="{{ route('exams.create') }}"
+            class="bg-ash-brown text-linen"
         >
             <x-icons.more width="20" height="20" color="var(--color-linen)"/>
             {{ __('common.actions.create_exam') }}

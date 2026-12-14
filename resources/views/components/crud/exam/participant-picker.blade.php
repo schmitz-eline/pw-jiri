@@ -21,7 +21,7 @@
     class="participant-picker__section"
     x-data="{
         highlightedIndex: null,
-        isOpen: false,
+        open: false,
         focusResult() {
             const buttons = this.$refs.results?.querySelectorAll('.search-result');
             buttons?.[this.highlightedIndex]?.focus();
@@ -47,7 +47,7 @@
     "
     @keydown.escape.window="
         highlightedIndex = null;
-        isOpen = false;
+        open = false;
         $nextTick(() => {
             $refs.search.focus();
         });
@@ -63,7 +63,7 @@
             class="participant-picker__search"
             @click.outside="
                 highlightedIndex = null;
-                isOpen = false;
+                open = false;
             "
         >
             <div class="relative">
@@ -80,21 +80,21 @@
                         autocomplete="off"
                         aria-autocomplete="list"
                         aria-haspopup="listbox"
-                        :aria-expanded="isOpen"
+                        :aria-expanded="open"
                         aria-controls="{{ $id }}-results"
                         x-ref="search"
                         @input="
-                        highlightedIndex = null;
-                        isOpen = true;
-                    "
+                            highlightedIndex = null;
+                            open = true;
+                        "
                         @keydown.enter.prevent="
-                        const buttons = $refs.results?.querySelectorAll('.search-result');
-                        buttons?.[highlightedIndex]?.click();
-                    "
+                            const buttons = $refs.results?.querySelectorAll('.search-result');
+                            buttons?.[highlightedIndex]?.click();
+                        "
                         @keydown.escape.prevent="
-                        highlightedIndex = null;
-                        isOpen = false;
-                    "
+                            highlightedIndex = null;
+                            open = false;
+                        "
                     />
                     <x-icons.search width="20" height="20" color="var(--color-dusty-taupe)"/>
                 </div>
@@ -105,15 +105,15 @@
                         id="{{ $id }}-results"
                         role="listbox"
                         x-ref="results"
-                        x-show="isOpen"
+                        x-show="open"
                     >
                         @foreach($available_contacts as $index => $contact)
                             <li role="option">
                                 <button
                                     type="button"
                                     wire:click="{{ $add_method }}('{{ $contact->id }}')"
-                                    aria-label="{{ __('common.exams.actions.add_participant', ['full_name' => mb_strtoupper($contact['last_name'], 'UTF-8') . ' ' . $contact['first_name'], 'role' => mb_strtolower($role, 'UTF-8')]) }}"
-                                    title="{{ __('common.exams.actions.add_participant', ['full_name' => mb_strtoupper($contact['last_name'], 'UTF-8') . ' ' . $contact['first_name'], 'role' => mb_strtolower($role, 'UTF-8')]) }}"
+                                    aria-label="{{ __('common.exams.actions.add_participant', ['full_name' => mb_strtoupper($contact['last_name'], 'UTF-8') . ' participant-picker.blade.php' . $contact['first_name'], 'role' => mb_strtolower($role, 'UTF-8')]) }}"
+                                    title="{{ __('common.exams.actions.add_participant', ['full_name' => mb_strtoupper($contact['last_name'], 'UTF-8') . ' participant-picker.blade.php' . $contact['first_name'], 'role' => mb_strtolower($role, 'UTF-8')]) }}"
                                     class="search-result"
                                     :class="{
                                         'search-result--active': highlightedIndex === {{ $index }}
@@ -134,7 +134,7 @@
             @if(strlen(trim($this->{$search_model})) >= 2 && $available_contacts->isEmpty())
                 <div
                     class="participant-picker__search-empty"
-                    x-show="isOpen"
+                    x-show="open"
                 >
                     <p class="participant-picker__search-empty-text">
                         {{ __('common.exams.participants.empty_text') }}
@@ -142,7 +142,16 @@
                     <button
                         type="button"
                         class="btn btn--default"
-                        @click="$dispatch('open-contact-drawer')"
+                        @click="
+                            $wire.openContactDrawer(
+                                '{{ $participant_role }}',
+                                @js($this->{$search_model})
+                            );
+                            $dispatch(
+                                'open-contact-drawer',
+                                { role: '{{ $participant_role }}' }
+                            );
+                        "
                     >
                         {{ __('common.exams.actions.create_contact') }}
                     </button>

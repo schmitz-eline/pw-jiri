@@ -4,7 +4,7 @@
     <ol class="projects__list">
         @foreach($projects as $project)
             <li>
-               <x-ui.cards.project-card :project="$project"/>
+                <x-ui.cards.project-card :project="$project"/>
             </li>
         @endforeach
     </ol>

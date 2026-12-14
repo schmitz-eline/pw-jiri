@@ -17,7 +17,9 @@
                 <x-icons.time width="16" height="16" color="var(--color-ash-brown)"></x-icons.time>
                 <span>{{ $exam->start_time->format('H\hi') }} - {{ $exam->end_time->format('H\hi') }}</span>
             </p>
-            <span class="exams__card__status exam-status--{{ $category }}">{{ __('common.exams.cards.badges.' . $category) }}</span>
+            <span class="exams__card__status exam-status--{{ $category }}">
+                {{ __('common.exams.cards.badges.' . $category) }}
+            </span>
         </div>
     </article>
 </a>
