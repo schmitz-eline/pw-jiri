@@ -79,6 +79,10 @@ return [
             'lead_teacher' => 'Professeur responsable',
             'empty_text' => 'Aucun contact ne correspond à votre recherche.',
         ],
+        'assignments' => [
+            'assignments' => 'Projet(s) à réaliser',
+            'empty_text' => 'Aucun projet ne correspond à votre recherche.',
+        ],
         'actions' => [
             'create_contact' => 'Créer le contact',
             'show_contact' => 'Voir le contact : :full_name',
@@ -86,6 +90,9 @@ return [
             'add_participant' => 'Ajouter :full_name aux :role',
 
             'create_project' => 'Créer le projet',
+            'show_project' => 'Voir le projet « :name »',
+            'remove_project' => 'Retirer le projet « :name » de la liste de devoirs',
+            'add_assignment' => 'Ajouter le projet « :name » aux devoirs',
         ],
         'aria_results' => 'résultat(s)',
     ],
@@ -244,7 +251,7 @@ return [
         'exam_deleted' => 'Épreuve supprimée avec succès.',
         'delete_exam' => 'Voulez-vous vraiment supprimer cette épreuve ?',
 
-        'project_created' => 'Projet préparé avec succès.',
+        'project_created' => 'Projet créé avec succès.',
         'project_updated' => 'Projet mis à jour avec succès.',
         'project_deleted' => 'Projet supprimé avec succès.',
         'delete_project' => 'Voulez-vous vraiment supprimer ce projet ?',

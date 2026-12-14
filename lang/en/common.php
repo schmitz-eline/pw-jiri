@@ -79,6 +79,10 @@ return [
             'lead_teacher' => 'Lead teacher',
             'empty_text' => 'No contacts found based on your search.',
         ],
+        'assignments' => [
+            'assignments' => 'Assignments',
+            'empty_text' => 'No projects found based on your search.',
+        ],
         'actions' => [
             'create_contact' => 'Create the contact',
             'show_contact' => 'View contact: :full_name',
@@ -86,6 +90,9 @@ return [
             'add_participant' => 'Add :full_name to :role',
 
             'create_project' => 'Create the projet',
+            'show_project' => 'View project “:name”',
+            'remove_project' => 'Remove project “:name” from the list of assignments',
+            'add_assignment' => 'Add project “:name” to assignments',
         ],
         'aria_results' => 'result(s)',
     ],
@@ -244,7 +251,7 @@ return [
         'exam_deleted' => 'Exam deleted successfully.',
         'delete_exam' => 'Are you sure you want to delete this exam?',
 
-        'project_created' => 'Project prepared successfully.',
+        'project_created' => 'Project created successfully.',
         'project_updated' => 'Project updated successfully.',
         'project_deleted' => 'Project deleted successfully.',
         'delete_project' => 'Are you sure you want to delete this project?',

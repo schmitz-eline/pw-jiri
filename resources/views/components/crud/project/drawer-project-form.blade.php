@@ -1,11 +1,11 @@
-<x-crud.form wire_submit="save">
+<x-crud.form wire_submit="saveProject">
     <div class="crud-field">
         <x-crud.input-w-label
             label="{{ __('common.form.labels.project_name') }}"
             type="text"
             id="project-name"
             placeholder="{{ __('common.form.placeholders.project_name') }}"
-            wire:model="form.project_name"
+            wire:model="projectForm.project_name"
         />
         @error('form.project_name')
         <p class="field__error">{{ $message }}</p>
@@ -19,7 +19,7 @@
                     <textarea
                         id="project-desc"
                         rows="10"
-                        wire:model="form.project_desc"
+                        wire:model="projectForm.project_desc"
                         placeholder="{{ __('common.form.placeholders.project_desc') }}"
                     ></textarea>
                 <x-icons.textarea-resize

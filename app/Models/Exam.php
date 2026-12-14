@@ -42,4 +42,12 @@ class Exam extends Model
     {
         return $this->participants()->wherePivot('role', Participation::ROLE_EVALUATOR);
     }
+
+    public function assignments(): BelongsToMany
+    {
+        return $this->belongsToMany(Project::class, 'assignments')
+            ->using(Assignment::class)
+            ->as('assignment')
+            ->withTimestamps();
+    }
 }

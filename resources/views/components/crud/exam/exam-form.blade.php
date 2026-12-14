@@ -66,6 +66,12 @@
         participant_role="evaluator"
     />
 
+    <x-crud.exam.assignment-picker
+        section_title="{{ __('common.exams.assignments.assignments') }}"
+        :selected_projects="$form->assignments"
+        label="{{ __('common.form.labels.search_project') }}"
+    />
+
     @if($action === 'create')
         <x-form.submit-btn class="btn--default self-end mt-auto">
             {{ __('common.actions.save') }}

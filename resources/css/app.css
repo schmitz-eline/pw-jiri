@@ -159,7 +159,8 @@
     .crud-field__content input,
     .crud-field__content textarea,
     .search-form input,
-    .participant-picker__search input {
+    .participant-picker__search input,
+    .assignment-picker__search input {
         @apply font-semibold text-xl leading-none
     }
 
@@ -175,7 +176,8 @@
     .field__content input,
     .crud-field__content input,
     .crud-field__content textarea,
-    .participant-picker__search input {
+    .participant-picker__search input,
+    .assignment-picker__search input {
         @apply bg-white border-2 border-pale-oak rounded-lg p-2 text-ash-brown
     }
 
@@ -184,7 +186,8 @@
     }
 
     .search-form input,
-    .participant-picker__search input {
+    .participant-picker__search input,
+    .assignment-picker__search input {
         @apply w-70
     }
 
@@ -193,17 +196,20 @@
     }
 
     .search-form,
-    .participant-picker__search-field {
+    .participant-picker__search-field,
+    .assignment-picker__search-field {
         @apply relative inline-flex items-center
     }
 
     .search-form input,
-    .participant-picker__search input {
+    .participant-picker__search input,
+    .assignment-picker__search input {
         @apply field-sizing-content bg-white border-2 border-pale-oak px-3 py-2 text-ash-brown rounded-full
     }
 
     .search-form svg,
-    .participant-picker__search-field svg {
+    .participant-picker__search-field svg,
+    .assignment-picker__search-field svg {
         @apply absolute right-3 pointer-events-none
     }
 
@@ -219,17 +225,19 @@
 
     .exams__section,
     .resources__section,
-    .participant-picker__section {
+    .participant-picker__section,
+    .assignment-picker__section {
         @apply flex flex-col gap-5
     }
 
     .resources__section,
-    .participant-picker__section {
+    .participant-picker__section,
+    .assignment-picker__section {
         @apply mt-10
     }
 
     .resources__section,
-    .participant-picker__section + .participant-picker__section {
+    .assignment-picker__section {
         @apply mb-10
     }
 
@@ -245,7 +253,8 @@
     .exams__card,
     .projects__card,
     .resources__card,
-    .participant-picker__card {
+    .participant-picker__card,
+    .assignment-picker__card {
         @apply font-semibold leading-none border-2 rounded-lg shadow-[2px_2px_4px_rgba(45,38,35,0.25)]
     }
 
@@ -258,7 +267,8 @@
     .exams__card,
     .projects__card,
     .resources__card,
-    .participant-picker__card {
+    .participant-picker__card,
+    .assignment-picker__card {
         @apply bg-white border-pale-oak
     }
 
@@ -268,11 +278,13 @@
         @apply w-full
     }
 
-    .participant-picker__list {
+    .participant-picker__list,
+    .assignment-picker__list {
         @apply flex flex-wrap items-stretch gap-2
     }
 
-    .participant-picker__card {
+    .participant-picker__card,
+    .assignment-picker__card {
         @apply flex items-center gap-2 px-2 py-1 w-fit text-[14px] text-shadow-grey
     }
 
@@ -281,32 +293,41 @@
     }
 
     .participant-picker__search,
-    .participant-picker__search-empty {
+    .assignment-picker__search,
+    .participant-picker__search-empty,
+    .assignment-picker__search-empty {
         @apply flex flex-col
     }
 
-    .participant-picker__search {
+    .participant-picker__search,
+    .assignment-picker__search {
         @apply contents
     }
 
-    .participant-picker__search-results {
+    .participant-picker__search-results,
+    .assignment-picker__search-results {
         @apply absolute top-full left-0 bg-white border-2 border-pale-oak divide-y-2 divide-pale-oak rounded-lg shadow-[2px_2px_4px_rgba(45,38,35,0.25)] z-10 overflow-hidden
     }
 
-    .participant-picker__search-results .search-result {
+    .participant-picker__search-results .search-result,
+    .assignment-picker__search-results .search-result {
         @apply flex items-center justify-between gap-2 p-2 text-ash-brown text-xl font-semibold leading-none w-full cursor-pointer focus:outline-none
     }
 
     .participant-picker__search-results .search-result:hover,
-    .participant-picker__search-results .search-result--active {
+    .assignment-picker__search-results .search-result:hover,
+    .participant-picker__search-results .search-result--active,
+    .assignment-picker__search-results .search-result--active {
         @apply bg-linen
     }
 
-    .participant-picker__search-empty {
+    .participant-picker__search-empty,
+    .assignment-picker__search-empty {
         @apply w-100 flex flex-col gap-2 col-start-2
     }
 
-    .participant-picker__search-empty-text {
+    .participant-picker__search-empty-text,
+    .assignment-picker__search-empty-text {
         @apply text-xl text-ash-brown font-semibold leading-[1.4]
     }
 

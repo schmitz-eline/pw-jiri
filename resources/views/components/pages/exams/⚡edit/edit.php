@@ -1,8 +1,10 @@
 <?php
 
+use App\Livewire\Concerns\HasAssignments;
 use App\Livewire\Concerns\HasParticipants;
 use App\Livewire\Forms\ContactForm;
 use App\Livewire\Forms\ExamForm;
+use App\Livewire\Forms\ProjectForm;
 use App\Models\Exam;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Attributes\Title;
@@ -11,11 +13,12 @@ use Livewire\Component;
 new #[Title('common.exams.page_titles.edit')]
 class extends Component {
 
-    use AuthorizesRequests, HasParticipants;
+    use AuthorizesRequests, HasParticipants, HasAssignments;
 
     public Exam $exam;
     public ExamForm $form;
     public ContactForm $contactForm;
+    public ProjectForm $projectForm;
 
     public string $contact_role = '';
 
@@ -24,7 +27,8 @@ class extends Component {
         $this->form->setExam(
             $exam->load([
                 'students',
-                'evaluators'
+                'evaluators',
+                'assignments'
             ])
         );
     }
@@ -45,6 +49,11 @@ class extends Component {
         $this->contactForm->contact_first_name = $search;
     }
 
+    public function openProjectDrawer(string $search): void
+    {
+        $this->projectForm->project_name = $search;
+    }
+
     public function saveContact(): void
     {
         $contact = $this->contactForm->store();
@@ -62,6 +71,17 @@ class extends Component {
             message: __('common.modal_messages.contact_created')
         );
 
+        $this->dispatch('close-drawer');
+    }
+
+    public function saveProject(): void
+    {
+        $project = $this->projectForm->store();
+        $this->addProject($project->id);
+        $this->dispatch(
+            'success',
+            message: __('common.modal_messages.project_created')
+        );
         $this->dispatch('close-drawer');
     }
 
