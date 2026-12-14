@@ -84,6 +84,8 @@ return [
             'show_contact' => 'Voir le contact : :full_name',
             'remove_contact' => 'Retirer :full_name de la liste d’:role',
             'add_participant' => 'Ajouter :full_name aux :role',
+
+            'create_project' => 'Créer le projet',
         ],
         'aria_results' => 'résultat(s)',
     ],
@@ -184,6 +186,8 @@ return [
         'add_resource' => 'Ajouter une ressource',
         'remove_resource' => 'Retirer cette ressource',
         'remove_contact' => 'Retirer ce contact',
+
+        'close_drawer' => 'Fermer le formulaire de création',
     ],
 
     'form' => [
