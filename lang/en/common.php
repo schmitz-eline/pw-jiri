@@ -84,6 +84,8 @@ return [
             'show_contact' => 'View contact: :full_name',
             'remove_contact' => 'Remove :full_name from the list of :role',
             'add_participant' => 'Add :full_name to :role',
+
+            'create_project' => 'Create the projet',
         ],
         'aria_results' => 'result(s)',
     ],
@@ -184,6 +186,8 @@ return [
         'add_resource' => 'Add resource',
         'remove_resource' => 'Remove this resource',
         'remove_contact' => 'Remove this contact',
+
+        'close_drawer' => 'Close creation form',
     ],
 
     'form' => [

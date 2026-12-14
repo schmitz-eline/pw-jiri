@@ -58,7 +58,7 @@
                     <td>
                         <a
                             href="mailto:{{ $contact->email }}"
-                            title="{{ __('common.contacts.table.aria_labels.email', ['full_name' => mb_strtoupper($contact->last_name) . ' ' . $contact->first_name]) }}"
+                            title="{{ __('common.contacts.table.aria_labels.email', ['full_name' => mb_strtoupper($contact->last_name, 'UTF-8') . ' ' . $contact->first_name]) }}"
                             aria-label="{{ __('common.contacts.table.aria_labels.email', ['full_name' => $contact->last_name . ' ' . $contact->first_name]) }}"
                             class="text-ash-brown underline"
                         >
@@ -69,7 +69,7 @@
                         <a
                             href="{{ route('contacts.edit', $contact) }}"
                             wire:navigate
-                            title="{{ __('common.contacts.table.aria_labels.show', ['full_name' => mb_strtoupper($contact->last_name) . ' ' . $contact->first_name]) }}"
+                            title="{{ __('common.contacts.table.aria_labels.show', ['full_name' => mb_strtoupper($contact->last_name,'UTF-8') . ' ' . $contact->first_name]) }}"
                             aria-label="{{ __('common.contacts.table.aria_labels.show', ['full_name' => $contact->last_name . ' ' . $contact->first_name]) }}"
                             class="block"
                         >
@@ -77,15 +77,15 @@
                                           bg="var(--color-linen)"/>
                         </a>
 
-                        <x-crud.delete-btn
+                        <x-ui.delete-btn-w-confirm-modal
                             message="{{ __('common.modal_messages.delete_contact') }}"
                             :action="'delete(\'' . $contact->id . '\')'"
-                            title="{{ __('common.contacts.table.aria_labels.delete', ['full_name' => mb_strtoupper($contact->last_name) . ' ' . $contact->first_name]) }}"
+                            title="{{ __('common.contacts.table.aria_labels.delete', ['full_name' => mb_strtoupper($contact->last_name, 'UTF-8') . ' ' . $contact->first_name]) }}"
                             aria-label="{{ __('common.contacts.table.aria_labels.delete', ['full_name' => $contact->last_name . ' ' . $contact->first_name]) }}"
                         >
                             <x-icons.trash width="28" height="28" color="var(--color-ash-brown)"
                                            bg="var(--color-soft-blush)"/>
-                        </x-crud.delete-btn>
+                        </x-ui.delete-btn-w-confirm-modal>
                     </td>
                 </tr>
             @endforeach

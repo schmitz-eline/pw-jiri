@@ -104,10 +104,10 @@ class ContactSeeder extends Seeder
             }
 
             $user->contacts()->createMany(
-                collect()->times(rand(20, 100), fn() => [
-                    'first_name' => fake()->firstName(),
-                    'last_name' => fake()->lastName(),
-                    'email' => fake()->unique()->safeEmail(),
+                collect()->times(rand(40, 100), fn() => [
+                    'first_name' => fake('fr_BE')->firstName(),
+                    'last_name' => fake('fr_BE')->lastName(),
+                    'email' => fake('fr_BE')->unique()->safeEmail(),
                 ])->toArray()
             );
 

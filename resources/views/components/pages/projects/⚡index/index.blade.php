@@ -16,5 +16,5 @@
         </x-ui.btn-link>
     </div>
 
-    <x-ui.project-cards-list :projects="$this->projects"/>
+    <x-ui.cards.project-cards-list :projects="$this->projects"/>
 </main>

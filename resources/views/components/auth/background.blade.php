@@ -1,5 +1,4 @@
-<svg width="1440" height="1024" viewBox="0 0 1440 1024" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" class="auth__bg"
->
+<svg width="1440" height="1024" viewBox="0 0 1440 1024" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" class="auth__bg" aria-hidden="true">
     <g clip-path="url(#clip0_186_5639)">
         <rect width="1440" height="1024" fill="var(--color-ash-brown)"/>
         <path
