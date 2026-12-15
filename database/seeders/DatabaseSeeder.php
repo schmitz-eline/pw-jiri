@@ -14,12 +14,15 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call(UserSeeder::class);
+        $this->call([
+            UserSeeder::class,
 
-        $this->call(ContactSeeder::class);
-        $this->call(ExamSeeder::class);
-        $this->call(ProjectSeeder::class);
+            ContactSeeder::class,
+            ProjectSeeder::class,
+            ExamSeeder::class,
 
-        $this->call(ParticipationSeeder::class);
+            ParticipationSeeder::class,
+            AssignmentSeeder::class
+        ]);
     }
 }

@@ -74,10 +74,14 @@ return [
             ],
         ],
         'participants' => [
-            'students' => 'Students',
-            'evaluators' => 'Evaluators',
+            'student'   => '{0} Student|{1} Student|[2,*] Students',
+            'evaluator' => '{0} Evaluator|{1} Evaluator|[2,*] Evaluators',
             'lead_teacher' => 'Lead teacher',
             'empty_text' => 'No contacts found based on your search.',
+        ],
+        'assignments' => [
+            'assignment' => '{0} Assignment|{1} Assignment|[2,*] Assignments',
+            'empty_text' => 'No projects found based on your search.',
         ],
         'actions' => [
             'create_contact' => 'Create the contact',
@@ -86,6 +90,9 @@ return [
             'add_participant' => 'Add :full_name to :role',
 
             'create_project' => 'Create the projet',
+            'show_project' => 'View project “:name”',
+            'remove_project' => 'Remove project “:name” from the list of assignments',
+            'add_assignment' => 'Add project “:name” to assignments',
         ],
         'aria_results' => 'result(s)',
     ],
@@ -104,7 +111,13 @@ return [
             'link_title' => 'View project: :project_name',
             'resource_link_title' => 'Access resource',
             'empty_text' => 'No projects',
-        ]
+            'exams_count' => '{0} Exam|{1} Exam|[2,*] Exams',
+        ],
+        'assignment' => [
+            'section_title' => 'Assignment to exams',
+            'no_assignment' => 'No exam uses this project as an assignment',
+            'show_assignment' => 'View project “:project_name” usage in exam “:exam_name”',
+        ],
     ],
 
     'contacts' => [
@@ -123,6 +136,7 @@ return [
                 'last_name' => 'Last name',
                 'first_name' => 'First name',
                 'email' => 'Email address',
+                'participation' => 'Participation',
                 'actions' => 'Actions',
             ],
             'aria_labels' => [
@@ -131,6 +145,14 @@ return [
                 'delete' => 'Delete :full_name',
             ],
             'empty_text' => 'No contacts',
+        ],
+        'participation' => [
+            'student'   => 'student',
+            'evaluator' => 'evaluator',
+            'none' => 'None',
+            'no_participation' => 'No participation in exams',
+            'section_title' => 'Participation in exams',
+            'show_participation' => 'View :contact_name’s participation in exam “:exam_name”',
         ],
     ],
 
@@ -244,7 +266,7 @@ return [
         'exam_deleted' => 'Exam deleted successfully.',
         'delete_exam' => 'Are you sure you want to delete this exam?',
 
-        'project_created' => 'Project prepared successfully.',
+        'project_created' => 'Project created successfully.',
         'project_updated' => 'Project updated successfully.',
         'project_deleted' => 'Project deleted successfully.',
         'delete_project' => 'Are you sure you want to delete this project?',

@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Resource;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -9,52 +10,27 @@ class ProjectSeeder extends Seeder
 {
     public function run(): void
     {
-        $myriam = User::whereEmail('myriam.dupont@hepl.be')->first();
-        $dylan = User::whereEmail('dylan.jacquet@hepl.be')->first();
-        $daniel = User::whereEmail('daniel.schreurs@hepl.be')->first();
-        $dominique = User::whereEmail('dominique.vilain@hepl.be')->first();
+        $projects = [
+            'Portfolio' => 'Création d’un portfolio personnel.',
+            'Projet Client' => 'Développement d’un site complet pour un client réel.',
+            'Reproduction' => 'Reproduction complète d’un site existant, avec comme sujet son objet fétiche.',
+            'Refuge animalier' => 'Développement d’une application web en Laravel.',
+            'Jiri' => 'Développement d’une application web en Laravel.',
+            'Projet de fin d’études' => 'Projet de fin d’études réalisé en autonomie.',
+            'Application mobile' => 'Développement d’une application mobile Flutter.'
+        ];
 
-        $dwProjects = ['Portfolio', 'Projet Client', 'Reproduction'];
-        foreach ($dwProjects as $projectName) {
-            $projectMyriam = $myriam->projects()->create([
-                'name' => $projectName,
-                'desc' => fake()->paragraph(5)
-            ]);
-            $projectDylan = $dylan->projects()->create([
-                'name' => $projectName,
-                'desc' => fake()->paragraph(5)
-            ]);
-
-            foreach ([$projectMyriam, $projectDylan] as $project) {
-                $project->resources()->create([
-                    'name' => 'Consignes',
-                    'url' => fake()->url()
+        User::all()->each(function (User $user) use ($projects) {
+            foreach ($projects as $name => $desc) {
+                $project = $user->projects()->create([
+                    'name' => $name,
+                    'desc' => $desc
                 ]);
+                Resource::factory()
+                    ->count(rand(0, 4))
+                    ->for($project, 'resourceable')
+                    ->create();
             }
-        }
-
-        $pwProjects = ['Jiri', 'Refuge animalier'];
-        foreach ($pwProjects as $projectName) {
-            $project = $dominique->projects()->create([
-                'name' => $projectName,
-                'desc' => fake()->paragraph(5)
-            ]);
-            $project->resources()->create([
-                'name' => 'Cahier des charges',
-                'url' => fake()->url()
-            ]);
-        }
-
-        $pfeProjects = ['Projet de fin d’études'];
-        foreach ($pfeProjects as $projectName) {
-            $dominique->projects()->create([
-                'name' => $projectName,
-                'desc' => fake()->paragraph(5)
-            ]);
-            $daniel->projects()->create([
-                'name' => $projectName,
-                'desc' => fake()->paragraph(5)
-            ]);
-        }
+        });
     }
 }

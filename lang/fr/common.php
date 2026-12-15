@@ -74,10 +74,14 @@ return [
             ],
         ],
         'participants' => [
-            'students' => 'Étudiants',
-            'evaluators' => 'Évaluateurs',
+            'student'   => '{0} Étudiant|{1} Étudiant|[2,*] Étudiants',
+            'evaluator' => '{0} Évaluateur|{1} Évaluateur|[2,*] Évaluateurs',
             'lead_teacher' => 'Professeur responsable',
             'empty_text' => 'Aucun contact ne correspond à votre recherche.',
+        ],
+        'assignments' => [
+            'assignment' => '{0} Projet à évaluer|{1} Projet à évaluer|[2,*] Projets à évaluer',
+            'empty_text' => 'Aucun projet ne correspond à votre recherche.',
         ],
         'actions' => [
             'create_contact' => 'Créer le contact',
@@ -86,6 +90,9 @@ return [
             'add_participant' => 'Ajouter :full_name aux :role',
 
             'create_project' => 'Créer le projet',
+            'show_project' => 'Voir le projet « :name »',
+            'remove_project' => 'Retirer le projet « :name » de la liste de devoirs',
+            'add_assignment' => 'Ajouter le projet « :name » aux devoirs',
         ],
         'aria_results' => 'résultat(s)',
     ],
@@ -104,7 +111,13 @@ return [
             'link_title' => 'Voir le projet : :project_name',
             'resource_link_title' => 'Accéder à la ressource',
             'empty_text' => 'Aucun projet',
-        ]
+            'exams_count' => '{0} Épreuve|{1} Épreuve|[2,*] Épreuves',
+        ],
+        'assignment' => [
+            'section_title' => 'Affectation aux épreuves',
+            'no_assignment' => 'Aucune épreuve n’utilise ce projet comme devoir',
+            'show_assignment' => 'Voir l’affectation du projet « :project_name » à l’épreuve « :exam_name »',
+        ],
     ],
 
     'contacts' => [
@@ -123,6 +136,7 @@ return [
                 'last_name' => 'Nom',
                 'first_name' => 'Prénom',
                 'email' => 'Adresse email',
+                'participation' => 'Participation',
                 'actions' => 'Actions',
             ],
             'aria_labels' => [
@@ -131,6 +145,14 @@ return [
                 'delete' => 'Supprimer :full_name',
             ],
             'empty_text' => 'Aucun contact',
+        ],
+        'participation' => [
+            'student' => 'étudiant·e',
+            'evaluator' => 'évaluateur·ice',
+            'none' => 'Aucune',
+            'no_participation' => 'Aucune participation à des épreuves',
+            'section_title' => 'Participation aux épreuves',
+            'show_participation' => 'Voir la participation de :contact_name à l’épreuve « :exam_name »',
         ],
     ],
 
@@ -244,7 +266,7 @@ return [
         'exam_deleted' => 'Épreuve supprimée avec succès.',
         'delete_exam' => 'Voulez-vous vraiment supprimer cette épreuve ?',
 
-        'project_created' => 'Projet préparé avec succès.',
+        'project_created' => 'Projet créé avec succès.',
         'project_updated' => 'Projet mis à jour avec succès.',
         'project_deleted' => 'Projet supprimé avec succès.',
         'delete_project' => 'Voulez-vous vraiment supprimer ce projet ?',

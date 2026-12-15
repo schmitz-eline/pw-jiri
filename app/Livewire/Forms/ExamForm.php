@@ -5,6 +5,7 @@ namespace App\Livewire\Forms;
 use App\Models\Contact;
 use App\Models\Exam;
 use App\Models\Participation;
+use App\Models\Project;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
 
@@ -36,6 +37,12 @@ class ExamForm extends Form
     ])]
     public array $evaluators = [];
 
+    #[Validate([
+        'assignments' => 'array',
+        'assignments.*.id' => 'exists:projects,id'
+    ])]
+    public array $assignments = [];
+
     public function setExam(Exam $exam): void
     {
         $this->exam = $exam;
@@ -46,17 +53,24 @@ class ExamForm extends Form
         $this->end_time = $exam->end_time->format('H:i');
 
         $this->students = $exam->students
-            ->map(fn (Contact $contact) => [
+            ->map(fn(Contact $contact) => [
                 'id' => $contact->id,
-                'full_name' => mb_strtoupper($contact->last_name , 'UTF-8') . ' ' . $contact->first_name,
+                'full_name' => mb_strtoupper($contact->last_name, 'UTF-8') . ' ' . $contact->first_name,
                 'email' => $contact->email
             ])->toArray();
 
         $this->evaluators = $exam->evaluators
-            ->map(fn (Contact $contact) => [
+            ->map(fn(Contact $contact) => [
                 'id' => $contact->id,
                 'full_name' => mb_strtoupper($contact->last_name, 'UTF-8') . ' ' . $contact->first_name,
                 'email' => $contact->email
+            ])->toArray();
+
+        $this->assignments = $exam->assignments
+            ->map(fn(Project $project) => [
+                'id' => $project->id,
+                'name' => $project->name,
+                'desc' => $project->desc
             ])->toArray();
     }
 
@@ -87,6 +101,10 @@ class ExamForm extends Form
             );
         }
 
+        $exam->assignments()->sync(
+            collect($this->assignments)->pluck('id')->toArray()
+        );
+
         return $exam;
     }
 
@@ -114,6 +132,10 @@ class ExamForm extends Form
         }
 
         $this->exam->participants()->sync($participants);
+
+        $this->exam->assignments()->sync(
+            collect($this->assignments)->pluck('id')->toArray()
+        );
     }
 
     public function delete(): void

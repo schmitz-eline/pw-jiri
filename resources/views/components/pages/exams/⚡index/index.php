@@ -14,24 +14,36 @@ class extends Component {
     #[Computed]
     public function pastExams(): Collection
     {
-        return auth()->user()->pastExams()->where('name', 'like', '%' . $this->search . '%')->get();
+        return auth()->user()->pastExams()
+            ->withCount(['students', 'evaluators', 'assignments'])
+            ->where('name', 'like', '%' . $this->search . '%')
+            ->get();
     }
 
     #[Computed]
     public function upcomingExams(): Collection
     {
-        return auth()->user()->upcomingExams()->where('name', 'like', '%' . $this->search . '%')->get();
+        return auth()->user()->upcomingExams()
+            ->withCount(['students', 'evaluators', 'assignments'])
+            ->where('name', 'like', '%' . $this->search . '%')
+            ->get();
     }
 
     #[Computed]
     public function ongoingExams(): Collection
     {
-        return auth()->user()->ongoingExams()->where('name', 'like', '%' . $this->search . '%')->get();
+        return auth()->user()->ongoingExams()
+            ->withCount(['students', 'evaluators', 'assignments'])
+            ->where('name', 'like', '%' . $this->search . '%')
+            ->get();
     }
 
     #[Computed]
     public function draftExams(): Collection
     {
-        return auth()->user()->draftExams()->where('name', 'like', '%' . $this->search . '%')->get();
+        return auth()->user()->draftExams()
+            ->withCount(['students', 'evaluators', 'assignments'])
+            ->where('name', 'like', '%' . $this->search . '%')
+            ->get();
     }
 };

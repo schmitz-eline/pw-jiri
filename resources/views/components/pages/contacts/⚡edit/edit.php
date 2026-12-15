@@ -18,6 +18,10 @@ class extends Component {
 
     public function mount(Contact $contact): void
     {
+        $this->contact = $contact->load([
+            'exams' => fn ($query) => $query->orderByDesc('date')
+        ]);
+
         $this->form->setContact($contact);
     }
 

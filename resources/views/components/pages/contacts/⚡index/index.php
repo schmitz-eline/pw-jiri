@@ -14,11 +14,11 @@ class extends Component {
     #[\Livewire\Attributes\Url(except: '')]
     public string $search = '';
 
-    #[\Livewire\Attributes\Url(as: 'sort', except: '')]
-    public string $column = '';
+    #[\Livewire\Attributes\Url(as: 'sort')]
+    public string $column = 'last_name';
 
-    #[\Livewire\Attributes\Url(as: 'order', except: '')]
-    public string $order = '';
+    #[\Livewire\Attributes\Url(as: 'order')]
+    public string $order = 'asc';
 
     public function updatedSearch(): void
     {
@@ -28,11 +28,6 @@ class extends Component {
     public function sortBy(string $column): void
     {
         $this->resetPage();
-
-        if ($this->column === '') {
-            $this->column = 'last_name';
-            $this->order = 'asc';
-        }
 
         if ($this->column === $column) {
             $this->order = $this->order === 'asc' ? 'desc' : 'asc';
@@ -45,12 +40,11 @@ class extends Component {
     #[Computed]
     public function contacts(): LengthAwarePaginator
     {
-        $column = $this->column ?: 'last_name';
-        $order = $this->order ?: 'asc';
+        $secondary_sort = $this->column === 'last_name' ? 'first_name' : 'last_name';
 
-        $secondary_sort = $column === 'last_name' ? 'first_name' : 'last_name';
-
-        return auth()->user()->contacts()->where(function ($query) {
+        return auth()->user()->contacts()
+            ->with('exams')
+            ->where(function ($query) {
             $term = '%' . $this->search . '%';
 
             $query->where('first_name', 'like', $term)
@@ -58,8 +52,8 @@ class extends Component {
                 ->orWhereRaw("CONCAT(first_name, ' ', last_name) LIKE ?", [$term])
                 ->orWhereRaw("CONCAT(last_name, ' ', first_name) LIKE ?", [$term]);
         })->reorder()
-            ->orderBy($column, $order)
-            ->orderBy($secondary_sort, $order)
+            ->orderBy($this->column, $this->order)
+            ->orderBy($secondary_sort, $this->order)
             ->paginate(10);
     }
 

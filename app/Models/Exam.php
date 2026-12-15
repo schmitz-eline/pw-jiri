@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -11,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 #[Fillable(['user_id', 'name', 'date', 'start_time', 'end_time'])]
 class Exam extends Model
 {
-    use HasUuids;
+    use HasUuids, HasFactory;
 
     protected $casts = [
         'date' => 'date',
@@ -26,7 +27,7 @@ class Exam extends Model
 
     public function participants(): BelongsToMany
     {
-        return $this->belongsToMany(Contact::class, 'contact_exam')
+        return $this->belongsToMany(Contact::class, 'participations')
             ->using(Participation::class)
             ->as('participation')
             ->withPivot('role')
@@ -41,5 +42,13 @@ class Exam extends Model
     public function evaluators(): BelongsToMany
     {
         return $this->participants()->wherePivot('role', Participation::ROLE_EVALUATOR);
+    }
+
+    public function assignments(): BelongsToMany
+    {
+        return $this->belongsToMany(Project::class, 'assignments')
+            ->using(Assignment::class)
+            ->as('assignment')
+            ->withTimestamps();
     }
 }

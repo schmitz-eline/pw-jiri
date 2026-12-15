@@ -7,18 +7,17 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::create('contact_exam', function (Blueprint $table) {
-            $table->foreignUuid('contact_id')->constrained('contacts')->onDelete('cascade');
+        Schema::create('assignments', function (Blueprint $table) {
             $table->foreignUuid('exam_id')->constrained('exams')->onDelete('cascade');
-            $table->string('role');
+            $table->foreignUuid('project_id')->constrained('projects')->onDelete('cascade');
             $table->timestamps();
 
-            $table->primary(['contact_id', 'exam_id']);
+            $table->primary(['exam_id', 'project_id']);
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('contact_exam');
+        Schema::dropIfExists('assignments');
     }
 };

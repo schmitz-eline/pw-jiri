@@ -1,6 +1,6 @@
 @props(['project'])
 
-<div class="relative h-full">
+<div class="relative h-full projects__card">
     <a
         href="{{ route('projects.edit', $project) }}"
         wire:navigate
@@ -9,7 +9,7 @@
         class="absolute inset-0 z-0"
     ></a>
 
-    <article class="projects__card">
+    <article>
         <h2 class="projects__card__title">{{ $project->name }}</h2>
         <div class="projects__card__details">
             @if(!is_null($project->desc))
@@ -37,7 +37,7 @@
             @endif
             <p class="flex items-center gap-3">
                 <x-icons.date width="16" height="16" color="var(--color-ash-brown)"/>
-                Nombre d’examens
+                {{ $project->exams_count }} {{ mb_strtolower(trans_choice('common.projects.cards.exams_count', $project->exams_count), 'UTF-8') }}
             </p>
         </div>
     </article>
