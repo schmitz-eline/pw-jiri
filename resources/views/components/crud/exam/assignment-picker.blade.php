@@ -159,8 +159,8 @@
             @foreach($selected_projects as $project)
                 <li class="assignment-picker__card">
                     <a
-                        {{-- TODO: Changer la route --}}
-                        href="{{ route('projects.edit', $project['id']) }}"
+                        {{-- TODO: route qui pointe vers le devoir à réaliser pour cette épreuve --}}
+                        href="#"
                         wire:navigate
                         title="{{ __('common.exams.actions.show_project', ['name' => $project['name']]) }}"
                         aria-label="{{ __('common.exams.actions.show_project', ['name' => $project['name']]) }}"

@@ -16,6 +16,10 @@ class extends Component {
 
     public function mount(Project $project): void
     {
+        $this->project = $project->load([
+            'exams' => fn ($query) => $query->orderByDesc('date')
+        ]);
+
         $this->form->setProject($project);
     }
 

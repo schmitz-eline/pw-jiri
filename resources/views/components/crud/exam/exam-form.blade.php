@@ -53,21 +53,21 @@
     </div>
 
     <x-crud.exam.participant-picker
-        section_title="{{ __('common.exams.participants.students') }}"
+        section_title="{{ trans_choice('common.exams.participants.student', count($form->students)) }}"
         :selected_contacts="$form->students"
         label="{{ __('common.form.labels.search_contact') }}"
         participant_role="student"
     />
 
     <x-crud.exam.participant-picker
-        section_title="{{ __('common.exams.participants.evaluators') }}"
+        section_title="{{ trans_choice('common.exams.participants.evaluator', count($form->evaluators) + 1) }}"
         :selected_contacts="$form->evaluators"
         label="{{ __('common.form.labels.search_contact') }}"
         participant_role="evaluator"
     />
 
     <x-crud.exam.assignment-picker
-        section_title="{{ __('common.exams.assignments.assignments') }}"
+        section_title="{{ trans_choice('common.exams.assignments.assignment', count($form->assignments)) }}"
         :selected_projects="$form->assignments"
         label="{{ __('common.form.labels.search_project') }}"
     />

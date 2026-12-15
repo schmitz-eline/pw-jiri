@@ -1,3 +1,5 @@
+@php use App\Models\Participation; @endphp
+
 @props([
     'contacts',
     'column',
@@ -7,6 +9,13 @@
 @if($contacts->isNotEmpty())
     <div class="table-container">
         <table>
+            <colgroup>
+                <col style="width: 15%">
+                <col style="width: 15%">
+                <col style="width: 40%">
+                <col style="width: 15%">
+                <col style="width: 15%">
+            </colgroup>
             <caption class="sr-only">{{ __('common.contacts.table.caption') }}</caption>
             <thead>
             <tr>
@@ -47,6 +56,7 @@
                     </button>
                 </th>
                 <th scope="col">{{ __('common.contacts.table.columns.email') }}</th>
+                <th scope="col">{{ __('common.contacts.table.columns.participation') }}</th>
                 <th scope="col"><span class="sr-only">{{ __('common.contacts.table.columns.actions') }}</span></th>
             </tr>
             </thead>
@@ -65,6 +75,21 @@
                             {{ $contact->email }}
                         </a>
                     </td>
+                    <td class="participation">
+                        @php
+                            $student_count = $contact->exams->where('participation.role', Participation::ROLE_STUDENT)->count();
+                            $evaluator_count = $contact->exams->where('participation.role', Participation::ROLE_EVALUATOR)->count();
+                        @endphp
+                        @if($student_count && $evaluator_count)
+                            {{ $student_count }}× {{ __('common.contacts.participation.student') }}, {{ $evaluator_count }}× {{ __('common.contacts.participation.evaluator') }}
+                        @elseif($student_count)
+                            {{ $student_count }}× {{ __('common.contacts.participation.student') }}
+                        @elseif($evaluator_count)
+                            {{ $evaluator_count }}× {{ __('common.contacts.participation.evaluator') }}
+                        @else
+                            {{ __('common.contacts.participation.none') }}
+                        @endif
+                    </td>
                     <td class="actions">
                         <a
                             href="{{ route('contacts.edit', $contact) }}"
@@ -73,8 +98,7 @@
                             aria-label="{{ __('common.contacts.table.aria_labels.show', ['full_name' => $contact->last_name . ' ' . $contact->first_name]) }}"
                             class="block"
                         >
-                            <x-icons.show width="28" height="28" color="var(--color-ash-brown)"
-                                          bg="var(--color-linen)"/>
+                            <x-icons.show width="28" height="28" color="var(--color-ash-brown)" bg="var(--color-linen)"/>
                         </a>
 
                         <x-ui.delete-btn-w-confirm-modal
@@ -83,8 +107,7 @@
                             title="{{ __('common.contacts.table.aria_labels.delete', ['full_name' => mb_strtoupper($contact->last_name, 'UTF-8') . ' ' . $contact->first_name]) }}"
                             aria-label="{{ __('common.contacts.table.aria_labels.delete', ['full_name' => $contact->last_name . ' ' . $contact->first_name]) }}"
                         >
-                            <x-icons.trash width="28" height="28" color="var(--color-ash-brown)"
-                                           bg="var(--color-soft-blush)"/>
+                            <x-icons.trash width="28" height="28" color="var(--color-ash-brown)" bg="var(--color-soft-blush)"/>
                         </x-ui.delete-btn-w-confirm-modal>
                     </td>
                 </tr>

@@ -14,6 +14,10 @@ class extends Component {
     #[Computed]
     public function projects(): Collection
     {
-        return auth()->user()->projects()->with('resources')->where('name', 'like', '%' . $this->search . '%')->get();
+        return auth()->user()->projects()
+            ->with('resources')
+            ->withCount(['exams'])
+            ->where('name', 'like', '%' . $this->search . '%')
+            ->get();
     }
 };

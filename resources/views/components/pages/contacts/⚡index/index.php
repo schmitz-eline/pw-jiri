@@ -42,7 +42,9 @@ class extends Component {
     {
         $secondary_sort = $this->column === 'last_name' ? 'first_name' : 'last_name';
 
-        return auth()->user()->contacts()->where(function ($query) {
+        return auth()->user()->contacts()
+            ->with('exams')
+            ->where(function ($query) {
             $term = '%' . $this->search . '%';
 
             $query->where('first_name', 'like', $term)

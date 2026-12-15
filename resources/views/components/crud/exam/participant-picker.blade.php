@@ -175,8 +175,8 @@
             @foreach($selected_contacts as $contact)
                 <li class="participant-picker__card">
                     <a
-                        {{-- TODO: Changer la route → pour les students, ne pas mettre le edit du contact mais la vue pour la participation de ce contact à cette épreuve --}}
-                        href="{{ route('contacts.edit', $contact['id']) }}"
+                        {{-- TODO: route qui pointe vers la participation de ce contact à cette épreuve --}}
+                        href="#"
                         wire:navigate
                         title="{{ __('common.exams.actions.show_contact', ['full_name' => $contact['full_name']]) }}"
                         aria-label="{{ __('common.exams.actions.show_contact', ['full_name' => $contact['full_name']]) }}"

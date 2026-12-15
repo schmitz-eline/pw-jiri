@@ -65,7 +65,7 @@
         @apply text-dusty-taupe
     }
 
-    input:focus, textarea:focus {
+    :focus-visible, input:focus {
         @apply outline-3 outline-icy-aqua
     }
 
@@ -243,7 +243,7 @@
 
     .exams__list,
     .projects__list {
-        @apply grid grid-cols-[repeat(auto-fill,280px)] gap-5
+        @apply grid grid-cols-[repeat(auto-fill,340px)] gap-5
     }
 
     .resources__list {
@@ -251,29 +251,37 @@
     }
 
     .exams__card,
-    .projects__card,
+    .projects__card article,
     .resources__card,
     .participant-picker__card,
     .assignment-picker__card {
-        @apply font-semibold leading-none border-2 rounded-lg shadow-[2px_2px_4px_rgba(45,38,35,0.25)]
+        @apply rounded-lg shadow-[2px_2px_4px_rgba(45,38,35,0.25)] border-pale-oak border-2
     }
 
-    .exams__card,
-    .projects__card,
-    .resources__card {
-        @apply overflow-hidden
+    .exams__card {
+        @apply block overflow-hidden
     }
 
-    .exams__card,
-    .projects__card,
+    .projects__card {
+        @apply overflow-visible
+    }
+
+    .projects__card > a {
+        @apply block rounded-lg
+    }
+
+    .projects__card article {
+        @apply overflow-hidden min-h-full
+    }
+
+    .exams__card article,
+    .projects__card article,
     .resources__card,
     .participant-picker__card,
     .assignment-picker__card {
-        @apply bg-white border-pale-oak
+        @apply font-semibold leading-none bg-white
     }
 
-    .exams__card,
-    .projects__card,
     .resources__card {
         @apply w-full
     }
@@ -373,12 +381,12 @@
         @apply flex items-center gap-3 underline
     }
 
-    .exams__card__date, .exams__card__time {
+    .exams__card__date, .exams__card__time, .exams__card__participants, .exams__card__assignments {
         @apply flex items-center gap-3 text-xl
     }
 
     .exams__card__status {
-        @apply text-[14px] px-2 py-1 rounded-full w-fit
+        @apply text-[14px] font-normal uppercase px-2 py-1 rounded-full w-fit
     }
 
     .exam-status--upcoming {
@@ -420,11 +428,11 @@
     }
 
     td {
-        @apply bg-white
+        @apply bg-white truncate
     }
 
     td.actions {
-        @apply flex items-center gap-4
+        @apply flex items-center justify-end gap-4
     }
 
     /* Pagination */
