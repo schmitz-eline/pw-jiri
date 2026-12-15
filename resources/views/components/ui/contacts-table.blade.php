@@ -12,7 +12,7 @@
             <tr>
                 <th
                     scope="col"
-                    aria-sort="{{ $column === 'last_name' ? (($order ?: 'asc') === 'asc' ? 'ascending' : 'descending') : 'none' }}"
+                    aria-sort="{{ $column === 'last_name' ? ($order === 'asc' ? 'ascending' : 'descending') : 'none' }}"
                 >
                     <button
                         type="button"
@@ -24,13 +24,13 @@
                             aria-hidden="true"
                             class="{{ $column === 'last_name' ? 'bg-linen' : '' }} text-ash-brown text-[14px] p-1 rounded-lg"
                         >
-                            {{ ($order ?: 'asc') === 'asc' ? 'A→Z' : 'Z→A' }}
+                            {{ $order === 'asc' ? 'A→Z' : 'Z→A' }}
                         </span>
                     </button>
                 </th>
                 <th
                     scope="col"
-                    aria-sort="{{ $column === 'first_name' ? (($order ?: 'asc') === 'asc' ? 'ascending' : 'descending') : 'none' }}"
+                    aria-sort="{{ $column === 'first_name' ? ($order === 'asc' ? 'ascending' : 'descending') : 'none' }}"
                 >
                     <button
                         type="button"
@@ -42,7 +42,7 @@
                             aria-hidden="true"
                             class="{{ $column === 'first_name' ? 'bg-linen' : '' }} text-ash-brown text-[14px] p-1 rounded-lg"
                         >
-                            {{ ($order ?: 'asc') === 'asc' ? 'A→Z' : 'Z→A' }}
+                            {{ $order === 'asc' ? 'A→Z' : 'Z→A' }}
                         </span>
                     </button>
                 </th>
