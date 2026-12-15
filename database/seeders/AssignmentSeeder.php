@@ -11,17 +11,33 @@ class AssignmentSeeder extends Seeder
     {
         Exam::with('user.projects')->get()->each(function (Exam $exam) {
 
-            $projects = $exam->user
-                ->projects
-                ->shuffle();
+            $projects = $exam->user->projects;
 
-            $selectedProjects = $projects->take(
-                rand(1, max(1, $projects->count()))
-            );
+            if (str_contains($exam->name, 'DW')) {
+                $projects = $projects->whereIn('name', [
+                    'Portfolio',
+                    'Projet Client',
+                    'Reproduction',
+                ]);
+            } elseif (str_contains($exam->name, 'PW')) {
+                $projects = $projects->whereIn('name', [
+                    'Refuge animalier',
+                    'Jiri',
+                ]);
+            } elseif (str_contains($exam->name, 'PFE')) {
+                $projects = $projects->where('name', 'Projet de fin d’études');
+            } elseif (str_contains($exam->name, 'DAM')) {
+                $projects = $projects->where(
+                    'name',
+                    'Application mobile'
+                );
+            }
 
-            $exam->assignments()->attach(
-                $selectedProjects->pluck('id')
-            );
+            if ($projects->isNotEmpty()) {
+                $exam->assignments()->attach(
+                    $projects->pluck('id')
+                );
+            }
         });
     }
 }

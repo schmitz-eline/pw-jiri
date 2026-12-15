@@ -15,19 +15,31 @@ class ExamFactory extends Factory
 
     public function definition(): array
     {
-        $date = fake()->dateTimeBetween('-2 years', '+2 years');
+        $examType = fake()->randomElement([
+            ['name' => 'Examen de PW janvier', 'month' => 1],
+            ['name' => 'Examen de PW juin', 'month' => 6],
+            ['name' => 'Défense de PFE janvier', 'month' => 1],
+            ['name' => 'Défense de PFE juin', 'month' => 6],
+            ['name' => 'Jury de DW juin', 'month' => 6],
+            ['name' => 'Jury de DW septembre', 'month' => 9],
+            ['name' => 'Examen de DAM janvier', 'month' => 1],
+            ['name' => 'Examen de DAM septembre', 'month' => 9]
+        ]);
+
+        $year = fake()->numberBetween(
+            now()->year - 2,
+            now()->year + 2
+        );
+
+        $date = fake()->dateTimeBetween(
+            "{$year}-{$examType['month']}-01",
+            "{$year}-{$examType['month']}-28"
+        );
 
         return [
             'user_id' => User::factory(),
 
-            'name' => fake('fr_BE')->randomElement([
-                    'Examen de PW janvier',
-                    'Examen de PW juin',
-                    'Défense de PFE juin',
-                    'Défense de PFE janvier',
-                    'Jury de DW juin',
-                    'Jury de DW septembre'
-                ]) . ' ' . $date->format('Y'),
+            'name' => "{$examType['name']} $year",
             'date' => $date->format('Y-m-d'),
             'start_time' => '08:30',
             'end_time' => '17:30',

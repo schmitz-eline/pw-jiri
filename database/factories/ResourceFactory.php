@@ -21,7 +21,6 @@ class ResourceFactory extends Factory
                 'Dépôt GitHub',
                 'Documentation',
                 'Présentation',
-                'Repository starter',
                 'Énoncé',
             ]),
 
