@@ -2,12 +2,15 @@
 
 namespace App\Livewire\Forms;
 
+use App\Livewire\Concerns\InteractsWithResources;
 use App\Models\Project;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
 
 class ProjectForm extends Form
 {
+    use InteractsWithResources;
+
     public ?Project $project = null;
 
     #[Validate('required|min:5|max:255')]
@@ -16,15 +19,9 @@ class ProjectForm extends Form
     #[Validate('nullable')]
     public string $project_desc = '';
 
-    public array $resources = [];
-
     public function rules(): array
     {
-        return [
-            'resources' => ['array'],
-            'resources.*.name' => ['required', 'string', 'min:3', 'max:255'],
-            'resources.*.url' => ['required', 'url', 'max:2048'],
-        ];
+        return $this->resourceRules();
     }
 
     public function setProject(Project $project): void
@@ -34,12 +31,7 @@ class ProjectForm extends Form
         $this->project_name = $project->name;
         $this->project_desc = $project->desc ?? '';
 
-        $this->resources = $project->resources
-            ->map(fn($resource) => [
-                'name' => $resource->name,
-                'url' => $resource->url
-            ])
-            ->toArray();
+        $this->fillResourcesFrom($project);
     }
 
     public function store(): Project
@@ -51,12 +43,7 @@ class ProjectForm extends Form
             'desc' => $this->project_desc
         ]);
 
-        foreach ($this->resources as $resource) {
-            $project->resources()->create([
-                'name' => $resource['name'],
-                'url' => $resource['url']
-            ]);
-        }
+        $this->syncResources($project);
 
         return $project;
     }
@@ -70,19 +57,12 @@ class ProjectForm extends Form
             'desc' => $this->project_desc
         ]);
 
-        $this->project->resources()->delete();
-
-        foreach ($this->resources as $resource) {
-            $this->project->resources()->create([
-                'name' => $resource['name'],
-                'url' => $resource['url']
-            ]);
-        }
+        $this->syncResources($this->project);
     }
 
     public function delete(): void
     {
-        $this->project->resources()->delete();
+        $this->deleteResources($this->project);
         $this->project->delete();
     }
 }

@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
-#[Fillable(['name', 'url'])]
+#[Fillable(['id', 'name', 'type', 'url'])]
 class Resource extends Model
 {
     use HasUuids, HasFactory;

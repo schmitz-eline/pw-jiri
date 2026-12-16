@@ -109,7 +109,6 @@ return [
         ],
         'cards' => [
             'link_title' => 'Voir le projet : :project_name',
-            'resource_link_title' => 'Accéder à la ressource',
             'empty_text' => 'Aucun projet',
             'exams_count' => '{0} Épreuve|{1} Épreuve|[2,*] Épreuves',
         ],
@@ -158,6 +157,9 @@ return [
 
     'resources' => [
         'section_title' => 'Ressources (:total)',
+        'url_link_title' => 'Accéder à l’URL',
+        'file_link_title' => 'Accéder au fichier',
+        'current_file' => 'Fichier actuel :',
     ],
 
     'settings' => [
@@ -229,11 +231,13 @@ return [
             'end_time' => 'Fin',
 
             'search_project' => 'Rechercher un projet',
-            'project_name' => 'Nom du projet',
+            'project_name' => 'Nom',
             'project_desc' => 'Description',
 
-            'resource_name' => 'Nom',
-            'resource_url' => 'Lien',
+            'resource_name' => 'Label',
+            'resource_type' => 'Type',
+            'resource_url' => 'URL',
+            'resource_file' => 'Fichier',
 
             'search_contact' => 'Rechercher un contact',
         ],
@@ -276,4 +280,6 @@ return [
         'contact_deleted' => 'Contact supprimé avec succès.',
         'delete_contact' => 'Voulez-vous vraiment supprimer ce contact ?',
     ],
+
+    'loading' => 'Chargement…',
 ];

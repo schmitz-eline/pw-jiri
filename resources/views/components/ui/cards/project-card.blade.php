@@ -25,8 +25,8 @@
                                 href="{{ $resource->url }}"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                title="{{ __('common.projects.cards.resource_link_title') }}"
-                                aria-label="{{ __('common.projects.cards.resource_link_title') }}"
+                                title="{{ __('common.resources.url_link_title') }}"
+                                aria-label="{{ __('common.resources.url_link_title') }}"
                             >
                                 <x-icons.link width="16" height="16" color="var(--color-ash-brown)"/>
                                 {{ $resource->name }}

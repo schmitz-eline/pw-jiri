@@ -10,6 +10,7 @@ return new class extends Migration {
         Schema::create('resources', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->string('name');
+            $table->string('type')->default('link');
             $table->string('url');
 
             $table->uuidMorphs('resourceable');

@@ -109,7 +109,6 @@ return [
         ],
         'cards' => [
             'link_title' => 'View project: :project_name',
-            'resource_link_title' => 'Access resource',
             'empty_text' => 'No projects',
             'exams_count' => '{0} Exam|{1} Exam|[2,*] Exams',
         ],
@@ -158,6 +157,9 @@ return [
 
     'resources' => [
         'section_title' => 'Resources (:total)',
+        'url_link_title' => 'Access URL',
+        'file_link_title' => 'Access file',
+        'current_file' => 'Current file:',
     ],
 
     'settings' => [
@@ -229,11 +231,13 @@ return [
             'end_time' => 'End time',
 
             'search_project' => 'Search for a project',
-            'project_name' => 'Project name',
+            'project_name' => 'Name',
             'project_desc' => 'Description',
 
-            'resource_name' => 'Name',
-            'resource_url' => 'Link',
+            'resource_name' => 'Label',
+            'resource_type' => 'Type',
+            'resource_url' => 'URL',
+            'resource_file' => 'File',
 
             'search_contact' => 'Search for a contact',
         ],
@@ -276,4 +280,6 @@ return [
         'contact_deleted' => 'Contact deleted successfully.',
         'delete_contact' => 'Are you sure you want to delete this contact?',
     ],
+
+    'loading' => 'Loading…',
 ];

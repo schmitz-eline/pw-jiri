@@ -15,7 +15,7 @@ class ResourceFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake('fr_BE')->randomElement([
+            'name' => fake()->randomElement([
                 'Consignes',
                 'Cahier des charges',
                 'Dépôt GitHub',
@@ -23,8 +23,8 @@ class ResourceFactory extends Factory
                 'Présentation',
                 'Énoncé',
             ]),
-
-            'url' => fake('fr_BE')->url(),
+            'type' => 'link',
+            'url' => fake()->url(),
         ];
     }
 }
