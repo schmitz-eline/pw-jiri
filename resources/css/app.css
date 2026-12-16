@@ -213,12 +213,16 @@
         @apply absolute right-3 pointer-events-none
     }
 
+    .field__error, .feedback {
+        @apply text-error text-xl font-semibold leading-[1.4]
+    }
+
     .field__error {
-        @apply text-error text-xl leading-[1.4]
+        @apply text-error
     }
 
     .feedback {
-        @apply font-semibold text-xl leading-none text-feedback
+        @apply text-feedback
     }
 
     /* Cartes */

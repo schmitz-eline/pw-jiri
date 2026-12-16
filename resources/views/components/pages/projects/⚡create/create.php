@@ -5,11 +5,12 @@ use App\Models\Project;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Attributes\Title;
 use Livewire\Component;
+use Livewire\WithFileUploads;
 
 new #[Title('common.projects.page_titles.create')]
 class extends Component {
 
-    use AuthorizesRequests;
+    use AuthorizesRequests, WithFileUploads;
 
     public ProjectForm $form;
 
@@ -20,16 +21,12 @@ class extends Component {
 
     public function addResource(): void
     {
-        $this->form->resources[] = [
-            'name' => '',
-            'url' => ''
-        ];
+        $this->form->addResource();
     }
 
     public function removeResource(int $index): void
     {
-        unset($this->form->resources[$index]);
-        $this->form->resources = array_values($this->form->resources);
+        $this->form->removeResource($index);
     }
 
     public function save(): void

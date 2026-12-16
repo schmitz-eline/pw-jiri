@@ -13,7 +13,7 @@
     @if(!empty($resources))
         <ol class="resources__list">
             @foreach($resources as $index => $resource)
-                <li>
+                <li wire:key="resource-{{ $resource['id'] }}">
                     <x-ui.cards.resource-card
                         :idx="$index"
                         :resource="$resource"
