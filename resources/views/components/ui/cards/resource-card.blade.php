@@ -84,23 +84,42 @@
                             $path = '';
                         }
                     @endphp
-                    <label for="resource-file-{{ $idx }}">
-                        {{ __('common.form.labels.resource_file') }} *
-                    </label>
+
+                    @if($resource['type'] === 'link')
+                        <label for="resource-file-{{ $idx }}">
+                            {{ __('common.form.labels.resource_file') }} *
+                        </label>
+                    @else
+                        <div class="flex items-center gap-4">
+                            <label for="resource-file-{{ $idx }}">
+                                {{ __('common.form.labels.resource_file') }} *
+                            </label>
+                            <span
+                                wire:loading
+                                wire:target="form.resources.{{ $idx }}.file"
+                                class="feedback"
+                            >
+                                {{ __('common.loading') }}
+                            </span>
+                        </div>
+                    @endif
 
                     <label
                         for="resource-file-{{ $idx }}"
                         class="bg-linen rounded-lg p-2 cursor-pointer"
                     >
-                        <div class="text-ash-brown text-xl font-semibold leading-[1.4] flex items-center justify-between">
-                            @if($resource['file'] ?? null)
-                                {{ __('common.actions.chose_other_file') }} <span class="text-[14px]">{{ $resource['file']->getClientOriginalName() }}</span>
-                            @elseif(!empty($resource['url']))
-                                {{ basename($resource['url']) }}
-                            @else
+                        @if(!empty($resource['file']) || !empty($resource['url']))
+                            <div
+                                class="grid grid-cols-[auto_1fr] items-center gap-4 text-ash-brown text-xl font-semibold leading-[1.4]">
+                                {{ __('common.actions.chose_other_file') }}
+                                <div
+                                    class="text-[14px] text-dusty-taupe truncate">{{ !empty($resource['file']) ? $resource['file']->getClientOriginalName() : basename($resource['url']) }}</div>
+                            </div>
+                        @else
+                            <div class="text-ash-brown text-xl font-semibold leading-[1.4] truncate">
                                 {{ __('common.actions.chose_file') }}
-                            @endif
-                        </div>
+                            </div>
+                        @endif
                     </label>
 
                     <input
@@ -111,14 +130,6 @@
                         class="sr-only"
                     >
                 </div>
-
-                <p
-                    wire:loading
-                    wire:target="form.resources.{{ $idx }}.file"
-                    class="feedback"
-                >
-                    {{ __('common.loading') }}
-                </p>
 
                 @error("form.resources.$idx.file")
                 <p class="field__error">{{ $message }}</p>
