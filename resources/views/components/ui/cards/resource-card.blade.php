@@ -19,7 +19,7 @@
         </button>
     </div>
 
-    <div class="grid grid-cols-[300px_160px_1fr] gap-5">
+    <div class="grid grid-cols-[1fr_200px_1fr] gap-5">
         <div class="crud-field">
             <x-crud.input-w-label
                 label="{{ __('common.form.labels.resource_name') }}"
@@ -74,12 +74,43 @@
 
         <div class="crud-field">
             @if(($resource['type'] ?? 'link') === 'file')
-                <x-crud.input-w-label
-                    label="{{ __('common.form.labels.resource_file') }}"
-                    type="file"
-                    id="resource-file-{{ $idx }}"
-                    wire:model="form.resources.{{ $idx }}.file"
-                />
+                <div class="crud-field__content">
+                    @php
+                        if ($resource['file'] ?? null) {
+                            $path = $resource['file']->getClientOriginalName();
+                        } elseif (!empty($resource['url'])) {
+                            $path = basename($resource['url']);
+                        } else {
+                            $path = '';
+                        }
+                    @endphp
+                    <label for="resource-file-{{ $idx }}">
+                        {{ __('common.form.labels.resource_file') }} *
+                    </label>
+
+                    <label
+                        for="resource-file-{{ $idx }}"
+                        class="bg-linen rounded-lg p-2 cursor-pointer"
+                    >
+                        <div class="text-ash-brown text-xl font-semibold leading-[1.4] flex items-center justify-between">
+                            @if($resource['file'] ?? null)
+                                {{ __('common.actions.chose_other_file') }} <span class="text-[14px]">{{ $resource['file']->getClientOriginalName() }}</span>
+                            @elseif(!empty($resource['url']))
+                                {{ basename($resource['url']) }}
+                            @else
+                                {{ __('common.actions.chose_file') }}
+                            @endif
+                        </div>
+                    </label>
+
+                    <input
+                        type="file"
+                        id="resource-file-{{ $idx }}"
+                        required
+                        wire:model="form.resources.{{ $idx }}.file"
+                        class="sr-only"
+                    >
+                </div>
 
                 <p
                     wire:loading
@@ -88,21 +119,6 @@
                 >
                     {{ __('common.loading') }}
                 </p>
-
-                @if(!empty($resource['url']))
-                    <div>
-                        <span>{{ __('common.resources.current_file') }}</span>
-                        <a
-                            href="{{ \Illuminate\Support\Facades\Storage::url($resource['url']) }}"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title="{{ __('common.resources.file_link_title') }}"
-                            aria-label="{{ __('common.resources.file_link_title') }}"
-                        >
-                            {{ basename($resource['url']) }}
-                        </a>
-                    </div>
-                @endif
 
                 @error("form.resources.$idx.file")
                 <p class="field__error">{{ $message }}</p>

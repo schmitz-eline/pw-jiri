@@ -157,8 +157,7 @@ return [
 
     'resources' => [
         'section_title' => 'Resources (:total)',
-        'url_link_title' => 'Access URL',
-        'file_link_title' => 'Access file',
+        'url_link_title' => 'Access resource',
         'current_file' => 'Current file:',
     ],
 
@@ -212,6 +211,9 @@ return [
         'remove_contact' => 'Remove this contact',
 
         'close_drawer' => 'Close creation form',
+
+        'chose_file' => 'Chose a file',
+        'chose_other_file' => 'Chose another file',
     ],
 
     'form' => [
@@ -234,7 +236,7 @@ return [
             'project_name' => 'Name',
             'project_desc' => 'Description',
 
-            'resource_name' => 'Label',
+            'resource_name' => 'Name',
             'resource_type' => 'Type',
             'resource_url' => 'URL',
             'resource_file' => 'File',

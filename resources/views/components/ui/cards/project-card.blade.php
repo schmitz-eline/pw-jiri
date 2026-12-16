@@ -28,7 +28,11 @@
                                 title="{{ __('common.resources.url_link_title') }}"
                                 aria-label="{{ __('common.resources.url_link_title') }}"
                             >
-                                <x-icons.link width="16" height="16" color="var(--color-ash-brown)"/>
+                                @if($resource['type'] === 'link')
+                                    <x-icons.link width="16" height="16" color="var(--color-ash-brown)"/>
+                                @elseif($resource['type'] === 'file')
+                                    <x-icons.project width="16" height="16" color="var(--color-ash-brown)"/>
+                                @endif
                                 {{ $resource->name }}
                             </a>
                         </li>
