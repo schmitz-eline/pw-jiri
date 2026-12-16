@@ -214,11 +214,11 @@
     }
 
     .field__error, .feedback {
-        @apply text-error text-xl font-semibold leading-[1.4]
+        @apply text-error text-xl font-semibold
     }
 
     .field__error {
-        @apply text-error
+        @apply text-error leading-[1.4]
     }
 
     .feedback {
@@ -378,7 +378,7 @@
     }
 
     .projects__card__resources {
-        @apply z-1 flex flex-col gap-4
+        @apply z-1 flex flex-col gap-4 w-fit
     }
 
     .projects__card__resources a {
