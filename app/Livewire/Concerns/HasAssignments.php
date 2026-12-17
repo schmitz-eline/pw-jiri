@@ -4,6 +4,7 @@ namespace App\Livewire\Concerns;
 
 use App\Models\Project;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
 
 trait HasAssignments
@@ -43,7 +44,15 @@ trait HasAssignments
         $this->form->assignments[] = [
             'id' => $project->id,
             'name' => $project->name,
-            'desc' => $project->desc
+            'desc' => $project->desc,
+            'requirements' => [
+                [
+                    'id' => null,
+                    'key' => Str::uuid()->toString(),
+                    'name' => '',
+                    'type' => 'link'
+                ]
+            ]
         ];
 
         $this->assignments_search = '';

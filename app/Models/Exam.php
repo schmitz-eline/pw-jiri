@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['user_id', 'name', 'date', 'start_time', 'end_time'])]
 class Exam extends Model
@@ -44,11 +45,15 @@ class Exam extends Model
         return $this->participants()->wherePivot('role', Participation::ROLE_EVALUATOR);
     }
 
-    public function assignments(): BelongsToMany
+    public function assignments(): HasMany
+    {
+        return $this->hasMany(Assignment::class);
+    }
+
+    public function projects(): BelongsToMany
     {
         return $this->belongsToMany(Project::class, 'assignments')
-            ->using(Assignment::class)
-            ->as('assignment')
+            ->withPivot('id')
             ->withTimestamps();
     }
 }

@@ -257,8 +257,7 @@
     .exams__card,
     .projects__card article,
     .resources__card,
-    .participant-picker__card,
-    .assignment-picker__card {
+    .participant-picker__card {
         @apply rounded-lg shadow-[2px_2px_4px_rgba(45,38,35,0.25)] border-pale-oak border-2
     }
 
@@ -281,8 +280,7 @@
     .exams__card article,
     .projects__card article,
     .resources__card,
-    .participant-picker__card,
-    .assignment-picker__card {
+    .participant-picker__card {
         @apply font-semibold leading-none bg-white
     }
 
@@ -295,8 +293,7 @@
         @apply flex flex-wrap items-stretch gap-2
     }
 
-    .participant-picker__card,
-    .assignment-picker__card {
+    .participant-picker__card {
         @apply flex items-center gap-2 px-2 py-1 w-fit text-[14px] text-shadow-grey
     }
 

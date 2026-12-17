@@ -2,6 +2,7 @@
 
 use App\Livewire\Concerns\HasAssignments;
 use App\Livewire\Concerns\HasParticipants;
+use App\Livewire\Concerns\HasRequirements;
 use App\Livewire\Forms\ContactForm;
 use App\Livewire\Forms\ExamForm;
 use App\Livewire\Forms\ProjectForm;
@@ -13,7 +14,7 @@ use Livewire\Component;
 new #[Title('common.exams.page_titles.edit')]
 class extends Component {
 
-    use AuthorizesRequests, HasParticipants, HasAssignments;
+    use AuthorizesRequests, HasParticipants, HasAssignments, HasRequirements;
 
     public Exam $exam;
     public ExamForm $form;
@@ -24,11 +25,14 @@ class extends Component {
 
     public function mount(Exam $exam): void
     {
+        $this->authorize('update', $exam);
+
         $this->form->setExam(
             $exam->load([
                 'students',
                 'evaluators',
-                'assignments'
+                'assignments.project',
+                'assignments.requirements'
             ])
         );
     }

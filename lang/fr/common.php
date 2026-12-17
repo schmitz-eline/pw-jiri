@@ -83,6 +83,11 @@ return [
             'assignment' => '{0} Projet à évaluer|{1} Projet à évaluer|[2,*] Projets à évaluer',
             'empty_text' => 'Aucun projet ne correspond à votre recherche.',
         ],
+        'requirements' => [
+            'requirements' => 'Livrables',
+            'invalid_id' => 'Identifiant de livrable invalide',
+            'already_used' => 'Ce nom de livrable est déjà utilisé dans ce devoir.',
+        ],
         'actions' => [
             'create_contact' => 'Créer le contact',
             'show_contact' => 'Voir le contact : :full_name',
@@ -93,6 +98,9 @@ return [
             'show_project' => 'Voir le projet « :name »',
             'remove_project' => 'Retirer le projet « :name » de la liste de devoirs',
             'add_assignment' => 'Ajouter le projet « :name » aux devoirs',
+
+            'add_requirement' => 'Ajouter un livrable',
+            'remove_requirement' => 'Retirer ce livrable',
         ],
         'aria_results' => 'résultat(s)',
     ],
@@ -158,7 +166,6 @@ return [
     'resources' => [
         'section_title' => 'Ressources (:total)',
         'url_link_title' => 'Accéder à la ressource',
-        'current_file' => 'Fichier actuel :',
     ],
 
     'settings' => [

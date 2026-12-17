@@ -1,0 +1,70 @@
+@props(['idx', 'assignment'])
+
+<article
+    class="bg-white shadow-[2px_2px_4px_rgba(45,38,35,0.25)] border-pale-oak border-2 rounded-lg flex flex-col gap-10"
+    x-data="{ open: false }"
+>
+    <div class="flex items-center pr-4">
+        <button
+            type="button"
+            class="flex items-center w-full gap-3 cursor-pointer p-4"
+            @click="open = !open"
+            :aria-expanded="open.toString()"
+            aria-controls="assignment-{{ $assignment['id'] }}-content"
+        >
+            <h3 class="text-xl text-shadow-grey font-semibold leading-none">
+                {{ $assignment['name'] }}
+            </h3>
+
+            <div
+                class="origin-center transition-transform duration-200"
+                :class="{ 'rotate-180': open }"
+            >
+                <x-icons.select-down width="20" height="12" color="var(--color-ash-brown)"/>
+            </div>
+        </button>
+
+        <button
+            type="button"
+            wire:click="removeProject('{{ $assignment['id'] }}')"
+            aria-label="{{ __('common.exams.actions.remove_project', ['name' => $assignment['name']]) }}"
+            title="{{ __('common.exams.actions.remove_project', ['name' => $assignment['name']]) }}"
+            class="cursor-pointer"
+        >
+            <x-icons.close width="24" height="24" color="var(--color-error)"/>
+        </button>
+    </div>
+
+    <article
+        id="assignment-{{ $assignment['id'] }}-content"
+        class="flex flex-col gap-5 px-4 pb-4"
+        x-show="open"
+        x-collapse.duration.250ms
+        x-cloak
+    >
+        <div class="flex gap-10 items-center">
+            <h4 class="text-xl text-ash-brown font-semibold leading-none">
+                {{ __('common.exams.requirements.requirements') }} ({{ count($assignment['requirements'] ?? []) }})
+            </h4>
+
+            <x-ui.add-btn wire:click="addRequirement({{ $idx }})">
+                {{ __('common.exams.actions.add_requirement') }}
+            </x-ui.add-btn>
+        </div>
+
+        @if(!empty($assignment['requirements']))
+            <ol class="flex flex-col gap-5">
+                @foreach($assignment['requirements'] as $requirement_index => $requirement)
+                    <li wire:key="requirement-{{ $assignment['id'] }}-{{ $requirement['id'] }}">
+                        <x-crud.exam.requirement-card
+                            :assignment_index="$idx"
+                            :requirement_index="$requirement_index"
+                            :requirement="$requirement"
+                            :requirements_count="count($assignment['requirements'])"
+                        />
+                    </li>
+                @endforeach
+            </ol>
+        @endif
+    </article>
+</article>
