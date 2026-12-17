@@ -3,16 +3,25 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Relations\MorphMany;
-use Illuminate\Database\Eloquent\Relations\Pivot;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['exam_id', 'project_id'])]
-class Assignment extends Pivot
+class Assignment extends Model
 {
+    use HasUuids;
+
     protected $table = 'assignments';
 
-    public function requirements(): MorphMany
+    public function exam(): BelongsTo
     {
-        return $this->morphMany(Resource::class, 'resourceable');
+        return $this->belongsTo(Exam::class);
+    }
+
+    public function project(): BelongsTo
+    {
+        return $this->belongsTo(Project::class);
     }
 }

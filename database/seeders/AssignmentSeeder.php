@@ -33,10 +33,10 @@ class AssignmentSeeder extends Seeder
                 );
             }
 
-            if ($projects->isNotEmpty()) {
-                $exam->assignments()->attach(
-                    $projects->pluck('id')
-                );
+            foreach ($projects as $project) {
+                $exam->assignments()->firstOrCreate([
+                    'project_id' => $project->id
+                ]);
             }
         });
     }

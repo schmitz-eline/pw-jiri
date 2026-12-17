@@ -2,10 +2,11 @@
 
 namespace App\Livewire\Forms;
 
+use App\Models\Assignment;
 use App\Models\Contact;
 use App\Models\Exam;
 use App\Models\Participation;
-use App\Models\Project;
+use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
 
@@ -67,75 +68,101 @@ class ExamForm extends Form
             ])->toArray();
 
         $this->assignments = $exam->assignments
-            ->map(fn(Project $project) => [
-                'id' => $project->id,
-                'name' => $project->name,
-                'desc' => $project->desc
+            ->map(fn(Assignment $assignment) => [
+                'id' => $assignment->project->id,
+                'name' => $assignment->project->name,
+                'desc' => $assignment->project->desc
             ])->toArray();
     }
 
+    public function syncAssignments(Exam $exam): void
+    {
+        $project_ids = collect($this->assignments)
+            ->pluck('id')
+            ->unique()
+            ->values()
+            ->all();
+
+        foreach ($project_ids as $project_id) {
+            $exam->assignments()->firstOrCreate([
+                'project_id' => $project_id
+            ]);
+        }
+
+        $exam->assignments()
+            ->whereNotIn('project_id', $project_ids)
+            ->get()
+            ->each(fn(Assignment $assignment) => $assignment->delete());
+    }
+
+    /**
+     * @throws \Throwable
+     */
     public function store(): Exam
     {
         $this->validate();
 
-        $exam = auth()->user()->exams()->create(
-            [
-                'name' => $this->exam_name,
-                'date' => $this->exam_date,
-                'start_time' => $this->start_time,
-                'end_time' => $this->end_time
-            ]
-        );
-
-        foreach ($this->students as $student) {
-            $exam->participants()->attach(
-                $student['id'],
-                ['role' => Participation::ROLE_STUDENT]
+        return DB::transaction(function () {
+            $exam = auth()->user()->exams()->create(
+                [
+                    'name' => $this->exam_name,
+                    'date' => $this->exam_date,
+                    'start_time' => $this->start_time,
+                    'end_time' => $this->end_time
+                ]
             );
-        }
 
-        foreach ($this->evaluators as $evaluator) {
-            $exam->participants()->attach(
-                $evaluator['id'],
-                ['role' => Participation::ROLE_EVALUATOR]
-            );
-        }
+            foreach ($this->students as $student) {
+                $exam->participants()->attach(
+                    $student['id'],
+                    ['role' => Participation::ROLE_STUDENT]
+                );
+            }
 
-        $exam->assignments()->sync(
-            collect($this->assignments)->pluck('id')->toArray()
-        );
+            foreach ($this->evaluators as $evaluator) {
+                $exam->participants()->attach(
+                    $evaluator['id'],
+                    ['role' => Participation::ROLE_EVALUATOR]
+                );
+            }
 
-        return $exam;
+            $this->syncAssignments($exam);
+
+            return $exam;
+        });
     }
 
+    /**
+     * @throws \Throwable
+     */
     public function update(): void
     {
         $this->validate();
 
-        $this->exam->update(
-            [
-                'name' => $this->exam_name,
-                'date' => $this->exam_date,
-                'start_time' => $this->start_time,
-                'end_time' => $this->end_time
-            ]
-        );
+        DB::transaction(function () {
+            $this->exam->update(
+                [
+                    'name' => $this->exam_name,
+                    'date' => $this->exam_date,
+                    'start_time' => $this->start_time,
+                    'end_time' => $this->end_time
+                ]
+            );
 
-        $participants = [];
+            $participants = [];
 
-        foreach ($this->students as $student) {
-            $participants[$student['id']] = ['role' => Participation::ROLE_STUDENT];
-        }
+            foreach ($this->students as $student) {
+                $participants[$student['id']] = ['role' => Participation::ROLE_STUDENT];
+            }
 
-        foreach ($this->evaluators as $evaluator) {
-            $participants[$evaluator['id']] = ['role' => Participation::ROLE_EVALUATOR];
-        }
+            foreach ($this->evaluators as $evaluator) {
+                $participants[$evaluator['id']] = ['role' => Participation::ROLE_EVALUATOR];
+            }
 
-        $this->exam->participants()->sync($participants);
+            $this->exam->participants()->sync($participants);
 
-        $this->exam->assignments()->sync(
-            collect($this->assignments)->pluck('id')->toArray()
-        );
+            $this->syncAssignments($this->exam);
+        });
     }
 
     public function delete(): void

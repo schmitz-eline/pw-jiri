@@ -24,11 +24,13 @@ class extends Component {
 
     public function mount(Exam $exam): void
     {
+        $this->authorize('update', $exam);
+
         $this->form->setExam(
             $exam->load([
                 'students',
                 'evaluators',
-                'assignments'
+                'assignments.project'
             ])
         );
     }
