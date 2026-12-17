@@ -83,6 +83,11 @@ return [
             'assignment' => '{0} Assignment|{1} Assignment|[2,*] Assignments',
             'empty_text' => 'No projects found based on your search.',
         ],
+        'requirements' => [
+            'requirements' => 'Requirements',
+            'invalid_id' => 'Invalid requirement id',
+            'already_used' => 'This requirement name is already used in this assignment.',
+        ],
         'actions' => [
             'create_contact' => 'Create the contact',
             'show_contact' => 'View contact: :full_name',
@@ -93,6 +98,9 @@ return [
             'show_project' => 'View project “:name”',
             'remove_project' => 'Remove project “:name” from the list of assignments',
             'add_assignment' => 'Add project “:name” to assignments',
+
+            'add_requirement' => 'Add a requirement',
+            'remove_requirement' => 'Remove this requirement',
         ],
         'aria_results' => 'result(s)',
     ],
@@ -158,7 +166,6 @@ return [
     'resources' => [
         'section_title' => 'Resources (:total)',
         'url_link_title' => 'Access resource',
-        'current_file' => 'Current file:',
     ],
 
     'settings' => [

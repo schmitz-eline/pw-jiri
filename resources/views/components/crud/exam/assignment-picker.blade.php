@@ -155,27 +155,13 @@
     </div>
 
     @if(!empty($selected_projects))
-        <ul class="assignment-picker__list">
-            @foreach($selected_projects as $project)
-                <li class="assignment-picker__card">
-                    <a
-                        {{-- TODO: route qui pointe vers le devoir à réaliser pour cette épreuve --}}
-                        href="#"
-                        wire:navigate
-                        title="{{ __('common.exams.actions.show_project', ['name' => $project['name']]) }}"
-                        aria-label="{{ __('common.exams.actions.show_project', ['name' => $project['name']]) }}"
-                    >
-                        {{ $project['name'] }}
-                    </a>
-                    <button
-                        type="button"
-                        wire:click="{{ $remove_method }}('{{ $project['id'] }}')"
-                        aria-label="{{ __('common.exams.actions.remove_project', ['name' => $project['name']]) }}"
-                        title="{{ __('common.exams.actions.remove_project', ['name' => $project['name']]) }}"
-                        class="cursor-pointer w-fit"
-                    >
-                        <x-icons.close width="20" height="20" color="var(--color-error)"/>
-                    </button>
+        <ul class="flex flex-col gap-5">
+            @foreach($selected_projects as $index => $assignment)
+                <li wire:key="assignment-{{ $assignment['id'] }}">
+                    <x-crud.exam.assignment-card
+                        :idx="$index"
+                        :assignment="$assignment"
+                    />
                 </li>
             @endforeach
         </ul>

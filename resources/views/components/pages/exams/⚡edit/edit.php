@@ -2,6 +2,7 @@
 
 use App\Livewire\Concerns\HasAssignments;
 use App\Livewire\Concerns\HasParticipants;
+use App\Livewire\Concerns\HasRequirements;
 use App\Livewire\Forms\ContactForm;
 use App\Livewire\Forms\ExamForm;
 use App\Livewire\Forms\ProjectForm;
@@ -13,7 +14,7 @@ use Livewire\Component;
 new #[Title('common.exams.page_titles.edit')]
 class extends Component {
 
-    use AuthorizesRequests, HasParticipants, HasAssignments;
+    use AuthorizesRequests, HasParticipants, HasAssignments, HasRequirements;
 
     public Exam $exam;
     public ExamForm $form;
@@ -30,7 +31,8 @@ class extends Component {
             $exam->load([
                 'students',
                 'evaluators',
-                'assignments.project'
+                'assignments.project',
+                'assignments.requirements'
             ])
         );
     }
