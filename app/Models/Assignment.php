@@ -24,4 +24,9 @@ class Assignment extends Model
     {
         return $this->belongsTo(Project::class);
     }
+
+    public function requirements(): HasMany
+    {
+        return $this->hasMany(Requirement::class, 'assignment_id');
+    }
 }

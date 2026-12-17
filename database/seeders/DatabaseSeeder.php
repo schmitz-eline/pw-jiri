@@ -22,7 +22,8 @@ class DatabaseSeeder extends Seeder
             ExamSeeder::class,
 
             ParticipationSeeder::class,
-            AssignmentSeeder::class
+            AssignmentSeeder::class,
+            RequirementSeeder::class
         ]);
     }
 }
