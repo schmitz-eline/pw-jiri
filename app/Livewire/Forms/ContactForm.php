@@ -2,12 +2,14 @@
 
 namespace App\Livewire\Forms;
 
+use App\Jobs\DeleteStoredFileJob;
 use App\Jobs\OptimizeImageJob;
 use App\Models\Contact;
-use App\Services\ImageVariants;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Validate;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\Form;
+use Throwable;
 
 class ContactForm extends Form
 {
@@ -22,11 +24,43 @@ class ContactForm extends Form
     #[Validate('required|email')]
     public string $contact_email = '';
 
-    #[Validate('nullable|image|max:5120')]
+    #[Validate('nullable|image|mimes:jpg,jpeg,png,webp|max:5120')]
     public ?TemporaryUploadedFile $contact_photo = null;
 
     public ?string $current_photo = null;
     public bool $remove_photo = false;
+
+    private function disk(): string
+    {
+        return config('filesystems.uploads_disk');
+    }
+
+    private function storePhoto(): ?string
+    {
+        return $this->contact_photo?->store(
+            'contact-photos/raw',
+            $this->disk()
+        );
+    }
+
+    private function optimizePhoto(Contact $contact, ?string $path): void
+    {
+        if ($path) {
+            OptimizeImageJob::dispatch(
+                $contact->id,
+                $path
+            )->afterCommit();
+        }
+    }
+
+    private function deleteOldPhoto(?string $path): void
+    {
+        if ($path) {
+            DeleteStoredFileJob::dispatch($path)
+                ->delay(now()->addMinutes(5))
+                ->afterCommit();
+        }
+    }
 
     public function setContact(Contact $contact): void
     {
@@ -35,77 +69,106 @@ class ContactForm extends Form
         $this->contact_first_name = $contact->first_name;
         $this->contact_last_name = $contact->last_name;
         $this->contact_email = $contact->email;
+
         $this->current_photo = $contact->photo;
+        $this->contact_photo = null;
+        $this->remove_photo = false;
     }
 
     public function removePhoto(): void
     {
-        $this->reset('contact_photo');
+        $this->contact_photo = null;
         $this->current_photo = null;
         $this->remove_photo = true;
     }
 
+    /**
+     * @throws Throwable
+     */
     public function store(): Contact
     {
         $this->validate();
 
-        $photo_path = $this->contact_photo
-            ? $this->contact_photo->store('contact-photos/raw', 'public')
-            : null;
+        $photo = $this->storePhoto();
 
-        $contact = auth()->user()->contacts()->create([
-            'first_name' => $this->contact_first_name,
-            'last_name' => $this->contact_last_name,
-            'email' => $this->contact_email,
-            'photo' => $photo_path,
-        ]);
+        try {
+            $contact = auth()->user()->contacts()->create([
+                'first_name' => $this->contact_first_name,
+                'last_name' => $this->contact_last_name,
+                'email' => $this->contact_email,
+                'photo' => $photo,
+            ]);
+        } catch (Throwable $exception) {
+            if ($photo) {
+                Storage::disk($this->disk())->delete($photo);
+            }
 
-        if ($photo_path) {
-            OptimizeImageJob::dispatch($contact, 'photo', $photo_path, 'contact-photos');
+            throw $exception;
         }
+
+        $this->optimizePhoto($contact, $photo);
 
         return $contact;
     }
 
+    /**
+     * @throws Throwable
+     */
     public function update(): void
     {
         $this->validate();
 
-        $photo_path = $this->current_photo;
-        $has_new_photo = false;
-
-        if ($this->contact_photo) {
-            if ($this->contact?->photo) {
-                ImageVariants::delete($this->contact->photo);
-            }
-            $photo_path = $this->contact_photo->store('contact-photos/raw', 'public');
-            $has_new_photo = true;
-
-        } elseif ($this->remove_photo) {
-            if ($this->contact?->photo) {
-                ImageVariants::delete($this->contact->photo);
-            }
-            $photo_path = null;
+        if (!$this->contact) {
+            return;
         }
 
-        $this->contact->update([
-            'first_name' => $this->contact_first_name,
-            'last_name' => $this->contact_last_name,
-            'email' => $this->contact_email,
-            'photo' => $photo_path,
-        ]);
+        $oldPhoto = $this->contact->photo;
+        $newPhoto = $this->storePhoto();
 
-        if ($has_new_photo && $photo_path) {
-            OptimizeImageJob::dispatch($this->contact, 'photo', $photo_path, 'contact-photos');
+        $photo = $newPhoto
+            ?: ($this->remove_photo ? null : $oldPhoto);
+
+        try {
+            $this->contact->update([
+                'first_name' => $this->contact_first_name,
+                'last_name' => $this->contact_last_name,
+                'email' => $this->contact_email,
+                'photo' => $photo,
+            ]);
+        } catch (Throwable $exception) {
+            if ($newPhoto) {
+                Storage::disk($this->disk())->delete($newPhoto);
+            }
+
+            throw $exception;
         }
+
+        $this->optimizePhoto($this->contact, $newPhoto);
+
+        if ($oldPhoto && $oldPhoto !== $photo) {
+            $this->deleteOldPhoto($oldPhoto);
+        }
+
+        $this->current_photo = $photo;
+        $this->contact_photo = null;
+        $this->remove_photo = false;
     }
 
     public function delete(): void
     {
-        if ($this->contact?->photo) {
-            ImageVariants::delete($this->contact->photo);
+        if (!$this->contact) {
+            return;
         }
 
+        $photo = $this->contact->photo;
+
         $this->contact->delete();
+
+        $this->deleteOldPhoto($photo);
+
+        $this->contact = null;
+        $this->current_photo = null;
+        $this->contact_photo = null;
+        $this->remove_photo = false;
     }
 }

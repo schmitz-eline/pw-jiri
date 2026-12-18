@@ -9,12 +9,20 @@
 @php
     use App\Services\ImageVariants;
     use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+    use Illuminate\Support\Facades\Storage;
 
-    $is_temporary = $photo instanceof TemporaryUploadedFile;
-    $src = $is_temporary
+    $isTemporary = $photo instanceof TemporaryUploadedFile;
+
+    $src = $isTemporary
         ? $photo->temporaryUrl()
-        : ($current_photo ? Storage::disk('public')->url($current_photo) : null);
-    $srcset = $is_temporary ? null : ImageVariants::srcset($current_photo);
+        : ($current_photo
+            ? Storage::disk(config('filesystems.uploads_disk'))->url($current_photo)
+            : null
+        );
+
+    $srcset = $isTemporary
+        ? null
+        : ImageVariants::srcset($current_photo);
 @endphp
 
 <div class="crud-field">
@@ -22,7 +30,7 @@
         @if($photo || $current_photo)
             <div class="relative w-fit">
                 <figure class="w-60 rounded-lg overflow-hidden">
-                    {{-- TODO: Ajouterles autres sizes --}}
+                    {{-- TODO: Ajouter les autres sizes --}}
                     <img
                         src="{{ $src }}"
                         @if($srcset)
@@ -30,7 +38,7 @@
                             sizes="240px"
                         @endif
                         alt=""
-                        class="block w-full min-h-auto"
+                        class="block w-full h-auto"
                     />
                 </figure>
 
