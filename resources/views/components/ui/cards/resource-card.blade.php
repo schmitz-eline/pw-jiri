@@ -1,13 +1,14 @@
 @props([
     'idx',
-    'resource'
+    'resource',
+    'assignment'
 ])
 
-<article class="resources__card">
+<div class="resources__card">
     <div class="flex items-start justify-between">
-        <h3 class="flex items-center justify-center text-xl font-semibold text-ash-brown bg-linen rounded-full w-8 min-h-8">
+        <span class="flex items-center justify-center text-xl font-semibold text-ash-brown bg-linen rounded-full w-8 min-h-8">
             {{ $idx+1 }}
-        </h3>
+        </span>
         <button
             type="button"
             wire:click="removeResource({{ $idx }})"
@@ -148,4 +149,4 @@
             @endif
         </div>
     </div>
-</article>
+</div>

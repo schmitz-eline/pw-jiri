@@ -10,11 +10,11 @@
     $id = "requirement-$assignment_index-$requirement_index";
 @endphp
 
-<article class="bg-linen rounded-lg flex flex-col p-4 gap-8">
+<div class="bg-linen rounded-lg flex flex-col p-4 gap-8">
     <div class="flex items-center justify-between">
-        <h5 class="flex items-center justify-center text-xl font-semibold text-ash-brown bg-pale-oak rounded-full w-8 min-h-8">
+        <span class="flex items-center justify-center text-xl font-semibold text-ash-brown bg-pale-oak rounded-full w-8 min-h-8">
             {{ $requirement_index + 1 }}
-        </h5>
+        </span>
 
         @if($requirements_count > 1)
             <button
@@ -82,4 +82,4 @@
             @enderror
         </div>
     </div>
-</article>
+</div>

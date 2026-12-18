@@ -1,6 +1,6 @@
 @props(['idx', 'assignment'])
 
-<article
+<section
     class="bg-white shadow-[2px_2px_4px_rgba(45,38,35,0.25)] border-pale-oak border-2 rounded-lg flex flex-col gap-10"
     x-data="{ open: false }"
 >
@@ -12,6 +12,10 @@
             :aria-expanded="open.toString()"
             aria-controls="assignment-{{ $assignment['id'] }}-content"
         >
+            <span class="flex items-center justify-center text-xl font-semibold text-ash-brown bg-linen rounded-full w-8 min-h-8">
+                {{ $idx+1 }}
+            </span>
+
             <h3 class="text-xl text-shadow-grey font-semibold leading-none">
                 {{ $assignment['name'] }}
             </h3>
@@ -35,7 +39,7 @@
         </button>
     </div>
 
-    <article
+    <section
         id="assignment-{{ $assignment['id'] }}-content"
         class="flex flex-col gap-5 px-4 pb-4"
         x-show="open"
@@ -66,5 +70,5 @@
                 @endforeach
             </ol>
         @endif
-    </article>
-</article>
+    </section>
+</section>
