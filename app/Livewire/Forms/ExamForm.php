@@ -12,6 +12,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
+use Throwable;
 
 class ExamForm extends Form
 {
@@ -134,27 +135,37 @@ class ExamForm extends Form
     {
         $kept_ids = collect($requirements)->pluck('id')->all();
 
+        foreach ($requirements as $requirement) {
+            $id = $requirement['id'] ?? null;
+            if (!$id) {
+                continue;
+            }
+
+            $exists = $assignment->requirements()->whereKey($id)->exists();
+            if (!$exists) {
+                throw ValidationException::withMessages([
+                    'form.assignments' => __('common.exams.requirements.invalid_id')
+                ]);
+            }
+        }
+
         $assignment->requirements()->whereNotIn('id', $kept_ids)->delete();
 
         foreach ($requirements as $requirement) {
-            $existing = $assignment->requirements()->whereKey($requirement['id'])->first();
+            $data = [
+                'name' => $requirement['name'],
+                'type' => $requirement['type']
+            ];
 
-            if (!empty($requirements['id'])) {
-                if (!$existing) {
-                    throw ValidationException::withMessages([
-                        'form.assignments' => __('common.exams.requirements.invalid_id')
-                    ]);
-                }
+            $id = $requirement['id'] ?? null;
 
-                $existing->update([
-                    'name' => $requirement['name'],
-                    'type' => $requirement['type']
-                ]);
+            if ($id) {
+                $assignment->requirements()
+                    ->whereKey($id)
+                    ->firstOrFail()
+                    ->update($data);
             } else {
-                $assignment->requirements()->create([
-                    'name' => $requirement['name'],
-                    'type' => $requirement['type']
-                ]);
+                $assignment->requirements()->create($data);
             }
         }
     }
@@ -177,8 +188,9 @@ class ExamForm extends Form
         }
     }
 
+
     /**
-     * @throws \Throwable
+     * @throws Throwable
      */
     public function store(): Exam
     {
@@ -216,7 +228,7 @@ class ExamForm extends Form
     }
 
     /**
-     * @throws \Throwable
+     * @throws Throwable
      */
     public function update(): void
     {
@@ -251,6 +263,11 @@ class ExamForm extends Form
 
     public function delete(): void
     {
+        if (!$this->exam) {
+            return;
+        }
+
         $this->exam->delete();
+        $this->exam = null;
     }
 }

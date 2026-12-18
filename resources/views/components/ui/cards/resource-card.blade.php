@@ -4,9 +4,10 @@
     'assignment'
 ])
 
-<div class="resources__card">
+<div class="resources__card" wire:key="resource-{{ $resource['key'] }}">
     <div class="flex items-start justify-between">
-        <span class="flex items-center justify-center text-xl font-semibold text-ash-brown bg-linen rounded-full w-8 min-h-8">
+        <span
+            class="flex items-center justify-center text-xl font-semibold text-ash-brown bg-linen rounded-full w-8 min-h-8">
             {{ $idx+1 }}
         </span>
         <button
@@ -77,44 +78,44 @@
             @if(($resource['type'] ?? 'link') === 'file')
                 <div class="crud-field__content">
                     @php
-                        if ($resource['file'] ?? null) {
-                            $path = $resource['file']->getClientOriginalName();
-                        } elseif (!empty($resource['url'])) {
-                            $path = basename($resource['url']);
-                        } else {
-                            $path = '';
-                        }
+                        $uploaded_file = $resource['file'] ?? null;
+
+                        $existing_file = (
+                            ($resource['saved_type'] ?? null) === 'file'
+                            && ($resource['type'] ?? null) === 'file'
+                        )
+                            ? ($resource['url'] ?? null)
+                            : null;
+
+                        $filename = $uploaded_file
+                            ? $uploaded_file->getClientOriginalName()
+                            : ($existing_file ? basename($existing_file) : null);
                     @endphp
 
-                    @if($resource['type'] === 'link')
+                    <div class="flex items-center gap-4">
                         <label for="resource-file-{{ $idx }}">
                             {{ __('common.form.labels.resource_file') }} *
                         </label>
-                    @else
-                        <div class="flex items-center gap-4">
-                            <label for="resource-file-{{ $idx }}">
-                                {{ __('common.form.labels.resource_file') }} *
-                            </label>
-                            <span
-                                wire:loading
-                                wire:target="form.resources.{{ $idx }}.file"
-                                class="feedback"
-                            >
+                        <span
+                            wire:loading
+                            wire:target="form.resources.{{ $idx }}.file"
+                            class="feedback"
+                        >
                                 {{ __('common.loading') }}
                             </span>
-                        </div>
-                    @endif
+                    </div>
 
                     <label
                         for="resource-file-{{ $idx }}"
                         class="bg-linen rounded-lg p-2 cursor-pointer"
                     >
-                        @if(!empty($resource['file']) || !empty($resource['url']))
+                        @if($filename)
                             <div
                                 class="grid grid-cols-[auto_1fr] items-center gap-4 text-ash-brown text-xl font-semibold leading-[1.4]">
                                 {{ __('common.actions.chose_other_file') }}
-                                <div
-                                    class="text-[14px] text-dusty-taupe truncate">{{ !empty($resource['file']) ? $resource['file']->getClientOriginalName() : basename($resource['url']) }}</div>
+                                <div class="text-[14px] text-dusty-taupe truncate">
+                                    {{ $filename }}
+                                </div>
                             </div>
                         @else
                             <div class="text-ash-brown text-xl font-semibold leading-[1.4] truncate">
@@ -126,7 +127,7 @@
                     <input
                         type="file"
                         id="resource-file-{{ $idx }}"
-                        required
+                        accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx"
                         wire:model="form.resources.{{ $idx }}.file"
                         class="sr-only"
                     >

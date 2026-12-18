@@ -4,8 +4,10 @@ namespace App\Livewire\Forms;
 
 use App\Livewire\Concerns\InteractsWithResources;
 use App\Models\Project;
+use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
+use Throwable;
 
 class ProjectForm extends Form
 {
@@ -34,35 +36,111 @@ class ProjectForm extends Form
         $this->fillResourcesFrom($project);
     }
 
+    /**
+     * @throws
+     */
     public function store(): Project
     {
         $this->validate();
+        $this->validateResourceNames();
 
-        $project = auth()->user()->projects()->create([
-            'name' => $this->project_name,
-            'desc' => $this->project_desc
-        ]);
+        $uploadedPaths = [];
+        $oldPaths = [];
 
-        $this->syncResources($project);
+        try {
+            $project = DB::transaction(function () use (
+                &$uploadedPaths,
+                &$oldPaths
+            ) {
+                $project = auth()->user()->projects()->create([
+                    'name' => $this->project_name,
+                    'desc' => $this->project_desc,
+                ]);
+
+                $this->syncResources(
+                    $project,
+                    $uploadedPaths,
+                    $oldPaths
+                );
+
+                return $project;
+            });
+        } catch (Throwable $exception) {
+            $this->deleteFiles($uploadedPaths);
+            throw $exception;
+        }
+
+        $this->deleteFiles($oldPaths);
 
         return $project;
     }
 
+    /**
+     * @throws
+     */
     public function update(): void
     {
         $this->validate();
+        $this->validateResourceNames();
 
-        $this->project->update([
-            'name' => $this->project_name,
-            'desc' => $this->project_desc
-        ]);
+        if (!$this->project) {
+            return;
+        }
 
-        $this->syncResources($this->project);
+        $uploadedPaths = [];
+        $oldPaths = [];
+
+        try {
+            DB::transaction(function () use (
+                &$uploadedPaths,
+                &$oldPaths
+            ) {
+                $this->project->update([
+                    'name' => $this->project_name,
+                    'desc' => $this->project_desc,
+                ]);
+
+                $this->syncResources(
+                    $this->project,
+                    $uploadedPaths,
+                    $oldPaths
+                );
+            });
+        } catch (Throwable $exception) {
+            $this->deleteFiles($uploadedPaths);
+            throw $exception;
+        }
+
+        $this->deleteFiles($oldPaths);
+
+        $this->setProject(
+            $this->project->fresh()->load('resources')
+        );
     }
 
+    /**
+     * @throws
+     */
     public function delete(): void
     {
-        $this->deleteResources($this->project);
-        $this->project->delete();
+        if (!$this->project) {
+            return;
+        }
+
+        $oldPaths = [];
+
+        DB::transaction(function () use (&$oldPaths) {
+            $this->deleteResources(
+                $this->project,
+                $oldPaths
+            );
+
+            $this->project->delete();
+        });
+
+        $this->deleteFiles($oldPaths);
+
+        $this->project = null;
+        $this->resources = [];
     }
 }

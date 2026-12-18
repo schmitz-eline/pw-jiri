@@ -16,6 +16,8 @@ return new class extends Migration {
             $table->uuidMorphs('resourceable');
 
             $table->timestamps();
+
+            $table->unique(['resourceable_id', 'resourceable_type', 'name']);
         });
     }
 

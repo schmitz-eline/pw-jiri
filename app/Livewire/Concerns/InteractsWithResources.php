@@ -3,11 +3,13 @@
 namespace App\Livewire\Concerns;
 
 use App\Contracts\HasResources;
-use App\Jobs\OptimizeImageJob;
-use App\Services\ImageVariants;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use RuntimeException;
+use App\Models\Resource;
 
 trait InteractsWithResources
 {
@@ -16,30 +18,20 @@ trait InteractsWithResources
     private const array ALLOWED_RESOURCE_TYPES = [
         'pdf',
         'doc', 'docx',
-        'xls', 'xlsx', 'csv',
-        'ppt', 'pptx',
-        'txt',
-        'jpg', 'jpeg', 'png', 'webp',
-        'zip',
+        'xls', 'xlsx',
+        'ppt', 'pptx'
     ];
-
-    public function updatedFormResources(mixed $value, string $key): void
-    {
-        if (str_ends_with($key, '.type')) {
-            $index = explode('.', $key)[0];
-            $this->resources[$index]['url'] = '';
-            $this->resources[$index]['file'] = null;
-        }
-    }
 
     public function addResource(): void
     {
         $this->resources[] = [
-            'id' => Str::uuid()->toString(),
+            'id' => null,
+            'key' => Str::uuid()->toString(),
             'name' => '',
             'type' => 'link',
             'url' => '',
-            'file' => null
+            'file' => null,
+            'saved_type' => null,
         ];
     }
 
@@ -53,26 +45,70 @@ trait InteractsWithResources
     {
         $rules = [
             'resources' => ['array'],
-            'resources.*.name' => ['required', 'string', 'min:3', 'max:255'],
-            'resources.*.type' => ['required', Rule::in(['link', 'file'])]
+            'resources.*.id' => ['nullable', 'uuid'],
+            'resources.*.key' => ['required', 'uuid'],
+            'resources.*.name' => [
+                'required',
+                'string',
+                'min:3',
+                'max:255',
+                'distinct:ignore_case',
+            ],
+            'resources.*.type' => [
+                'required',
+                Rule::in(['link', 'file']),
+            ],
         ];
 
         foreach ($this->resources as $index => $resource) {
-            if (($resource['type'] ?? 'link') === 'file') {
-                $rules["resources.$index.url"] = ['nullable'];
-                $rules["resources.$index.file"] = [
-                    empty($resource['url']) ? 'required' : 'nullable',
-                    'file',
-                    'mimes:' . implode(',', self::ALLOWED_RESOURCE_TYPES),
-                    'max:10240'
+            if (($resource['type'] ?? 'link') === 'link') {
+                $rules["resources.$index.url"] = [
+                    'required',
+                    'url',
+                    'max:2048',
                 ];
-            } else {
-                $rules["resources.$index.url"] = ['required', 'url', 'max:2048'];
-                $rules["resources.$index.file"] = ['nullable'];
+                continue;
             }
-        }
 
+            $id = $resource['id'] ?? null;
+
+            $existing = $id && $this->project
+                ? $this->project->resources()
+                    ->whereKey($id)
+                    ->first()
+                : null;
+
+            $hasExistingFile = $existing
+                && $existing->type === 'file'
+                && !empty($existing->url);
+
+            $rules["resources.$index.file"] = [
+                $hasExistingFile ? 'nullable' : 'required',
+                'file',
+                'mimes:' . implode(',', self::ALLOWED_RESOURCE_TYPES),
+                'extensions:' . implode(',', self::ALLOWED_RESOURCE_TYPES),
+                'max:10240',
+            ];
+        }
         return $rules;
+    }
+
+    protected function validateResourceNames(): void
+    {
+        $names = [];
+
+        foreach ($this->resources as $index => $resource) {
+            $name = mb_strtolower(trim($resource['name']));
+
+            if (in_array($name, $names, true)) {
+                throw ValidationException::withMessages([
+                    "form.resources.$index.name" =>
+                        'Ce nom de ressource est déjà utilisé.',
+                ]);
+            }
+
+            $names[] = $name;
+        }
     }
 
     protected function fillResourcesFrom(HasResources $model): void
@@ -80,63 +116,123 @@ trait InteractsWithResources
         $this->resources = $model->resources
             ->map(fn($resource) => [
                 'id' => $resource->id,
+                'key' => $resource->id,
                 'name' => $resource->name,
                 'type' => $resource->type,
                 'url' => $resource->url,
-                'file' => null
+                'file' => null,
+                'saved_type' => $resource->type,
             ])
             ->toArray();
     }
 
-    protected function syncResources(HasResources $model): void
+    protected function syncResources(
+        HasResources $model,
+        array        &$uploadedPaths,
+        array        &$oldPaths
+    ): void
     {
-        $kept_ids = collect($this->resources)->pluck('id');
+        $keptIds = collect($this->resources)
+            ->pluck('id')
+            ->filter()
+            ->all();
 
-        $model->resources()->whereNotIn('id', $kept_ids)
-            ->each(function ($old_resource) {
-                if ($old_resource['type'] === 'file') {
-                    ImageVariants::delete($old_resource->url);
-                }
-                $old_resource->delete();
-            });
-
-        foreach ($this->resources as $resource) {
-            $final_url = $resource['url'];
-            $is_new_image = false;
-
-            if ($resource['type'] === 'file' && ($resource['file'] ?? null) instanceof TemporaryUploadedFile) {
-                if (!empty($resource['url'])) {
-                    ImageVariants::delete($resource['url']);
-                }
-
-                $is_new_image = str_starts_with($resource['file']->getMimeType(), 'image/');
-                $folder = $is_new_image ? 'resources/raw' : 'resources';
-                $final_url = $resource['file']->store($folder, 'public');
+        /** @var Resource $resource */
+        foreach (
+            $model->resources()
+                ->whereNotIn('id', $keptIds)
+                ->get() as $resource
+        ) {
+            if ($resource->type === 'file') {
+                $oldPaths[] = $resource->url;
             }
 
-            $saved_resource = $model->resources()->updateOrCreate(
-                ['id' => $resource['id']],
-                [
-                    'name' => $resource['name'],
-                    'type' => $resource['type'],
-                    'url' => $final_url
-                ]
-            );
+            $resource->delete();
+        }
 
-            if ($is_new_image && $final_url) {
-                OptimizeImageJob::dispatch($saved_resource, 'url', $final_url, 'resources', max_width: 1600);
+        /** @var Resource|null $existing */
+        foreach ($this->resources as $resource) {
+            $id = $resource['id'] ?? null;
+
+            $existing = $id
+                ? $model->resources()->whereKey($id)->first()
+                : null;
+
+            if ($id && !$existing) {
+                throw ValidationException::withMessages([
+                    'form.resources' =>
+                        'Identifiant de ressource invalide.',
+                ]);
+            }
+
+            $type = $resource['type'];
+            $file = $resource['file'] ?? null;
+
+            $oldPath = $existing?->type === 'file'
+                ? $existing->url
+                : null;
+
+            if ($type === 'link') {
+                $url = $resource['url'];
+            } elseif ($file instanceof TemporaryUploadedFile) {
+                $url = $file->store(
+                    'resources',
+                    config('filesystems.uploads_disk')
+                );
+
+                if (!$url) {
+                    throw new RuntimeException(
+                        'Impossible de stocker le fichier.'
+                    );
+                }
+
+                $uploadedPaths[] = $url;
+            } else {
+                $url = $oldPath;
+            }
+
+            $data = [
+                'name' => trim($resource['name']),
+                'type' => $type,
+                'url' => $url,
+            ];
+
+            if ($existing) {
+                $existing->update($data);
+            } else {
+                $model->resources()->create($data);
+            }
+
+            if ($oldPath && $oldPath !== $url) {
+                $oldPaths[] = $oldPath;
             }
         }
     }
 
-    protected function deleteResources(HasResources $model): void
+    protected function deleteResources(
+        HasResources $model,
+        array        &$oldPaths
+    ): void
     {
-        $model->resources->each(function ($resource) {
-            if ($resource['type'] === 'file') {
-                ImageVariants::delete($resource->url);
+        foreach ($model->resources as $resource) {
+            if ($resource->type === 'file') {
+                $oldPaths[] = $resource->url;
             }
-        });
 
-        $model->resources()->delete();
+            $resource->delete();
+        }
+    }
+
+    protected function deleteFiles(array $paths): void
+    {
+        $paths = array_values(array_unique(
+            array_filter($paths)
+        ));
+
+        if ($paths) {
+            Storage::disk(
+                config('filesystems.uploads_disk')
+            )->delete($paths);
+        }
     }
 }

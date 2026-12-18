@@ -2,62 +2,103 @@
 
 namespace App\Jobs;
 
+use App\Models\Contact;
+use App\Services\ImageVariants;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Storage;
 use Intervention\Image\Format;
 use Intervention\Image\Laravel\Facades\Image;
+use RuntimeException;
+use Throwable;
 
 class OptimizeImageJob implements ShouldQueue
 {
     use Queueable;
 
-    /**
-     * Create a new job instance.
-     */
     public function __construct(
-        public Model  $model,
-        public string $column,
-        public string $path,
-        public string $target_dir,
-        public int    $max_width = 720,
-        public string $disk = 'public',
+        public string $contactId,
+        public string $path
     )
     {
     }
 
     /**
-     * Execute the job.
+     * @throws Throwable
      */
     public function handle(): void
     {
-        $storage = Storage::disk($this->disk);
+        $storage = Storage::disk(
+            config('filesystems.uploads_disk')
+        );
 
-        if (!$storage->exists($this->path)) {
+        $contact = Contact::find($this->contactId);
+
+        if (
+            !$contact ||
+            $contact->photo !== $this->path ||
+            !$storage->exists($this->path)
+        ) {
             return;
         }
 
-        $fresh_model = $this->model->fresh();
-        if (!$fresh_model || $fresh_model->{$this->column} !== $this->path) {
-            $storage->delete($this->path);
-            return;
+        $image = Image::decode(
+            $storage->get($this->path)
+        );
+
+        $originalWidth = $image->width();
+
+        $widths = collect(ImageVariants::WIDTHS)
+            ->filter(fn($width) => $width <= $originalWidth)
+            ->values()
+            ->all();
+
+        if (empty($widths)) {
+            $widths = [$originalWidth];
         }
 
-        $encoded = Image::decode($storage->get($this->path))
-            ->scaleDown(width: $this->max_width)
-            ->encodeUsingFormat(Format::WEBP, quality: 80);
+        $filename = pathinfo(
+            $this->path,
+            PATHINFO_FILENAME
+        );
 
-        $optimized_path = $this->target_dir . '/' . pathinfo($this->path, PATHINFO_FILENAME) . '.webp';
+        $generated = [];
 
-        $storage->put($optimized_path, (string)$encoded);
+        try {
+            foreach ($widths as $width) {
+                $optimizedPath = "contact-photos/$filename-$width.webp";
 
-        $fresh_model->updateQuietly([
-            $this->column => $optimized_path
-        ]);
+                $optimized = Image::decode($storage->get($this->path))
+                    ->scaleDown(width: $width)
+                    ->encodeUsingFormat(Format::WEBP, quality: 80);
 
-        if ($optimized_path !== $this->path) {
+                if (!$storage->put($optimizedPath, (string)$optimized)) {
+                    throw new RuntimeException(
+                        "Impossible d'enregistrer $optimizedPath"
+                    );
+                }
+
+                $generated[] = $optimizedPath;
+            }
+
+            $finalPath = end($generated);
+
+            $updated = Contact::query()
+                ->whereKey($this->contactId)
+                ->where('photo', $this->path)
+                ->update(['photo' => $finalPath]);
+
+            if (!$updated) {
+                $storage->delete($generated);
+                return;
+            }
+
             $storage->delete($this->path);
+
+        } catch (Throwable $exception) {
+            $storage->delete($generated);
+
+            throw $exception;
         }
     }
 }
