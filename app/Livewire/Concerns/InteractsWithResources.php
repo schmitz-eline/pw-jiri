@@ -3,7 +3,8 @@
 namespace App\Livewire\Concerns;
 
 use App\Contracts\HasResources;
-use Illuminate\Support\Facades\Storage;
+use App\Jobs\OptimizeImageJob;
+use App\Services\ImageVariants;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
@@ -11,6 +12,16 @@ use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 trait InteractsWithResources
 {
     public array $resources = [];
+
+    private const array ALLOWED_RESOURCE_TYPES = [
+        'pdf',
+        'doc', 'docx',
+        'xls', 'xlsx', 'csv',
+        'ppt', 'pptx',
+        'txt',
+        'jpg', 'jpeg', 'png', 'webp',
+        'zip',
+    ];
 
     public function updatedFormResources(mixed $value, string $key): void
     {
@@ -52,6 +63,7 @@ trait InteractsWithResources
                 $rules["resources.$index.file"] = [
                     empty($resource['url']) ? 'required' : 'nullable',
                     'file',
+                    'mimes:' . implode(',', self::ALLOWED_RESOURCE_TYPES),
                     'max:10240'
                 ];
             } else {
@@ -83,23 +95,26 @@ trait InteractsWithResources
         $model->resources()->whereNotIn('id', $kept_ids)
             ->each(function ($old_resource) {
                 if ($old_resource['type'] === 'file') {
-                    Storage::disk('public')->delete($old_resource->url);
+                    ImageVariants::delete($old_resource->url);
                 }
                 $old_resource->delete();
             });
 
         foreach ($this->resources as $resource) {
             $final_url = $resource['url'];
+            $is_new_image = false;
 
             if ($resource['type'] === 'file' && ($resource['file'] ?? null) instanceof TemporaryUploadedFile) {
                 if (!empty($resource['url'])) {
-                    Storage::disk('public')->delete($resource['url']);
+                    ImageVariants::delete($resource['url']);
                 }
-                $filename = time() . '_' . $resource['file']->getClientOriginalName();
-                $final_url = $resource['file']->storeAs('resources', $filename, 'public');
+
+                $is_new_image = str_starts_with($resource['file']->getMimeType(), 'image/');
+                $folder = $is_new_image ? 'resources/raw' : 'resources';
+                $final_url = $resource['file']->store($folder, 'public');
             }
 
-            $model->resources()->updateOrCreate(
+            $saved_resource = $model->resources()->updateOrCreate(
                 ['id' => $resource['id']],
                 [
                     'name' => $resource['name'],
@@ -107,6 +122,10 @@ trait InteractsWithResources
                     'url' => $final_url
                 ]
             );
+
+            if ($is_new_image && $final_url) {
+                OptimizeImageJob::dispatch($saved_resource, 'url', $final_url, 'resources', max_width: 1600);
+            }
         }
     }
 
@@ -114,7 +133,7 @@ trait InteractsWithResources
     {
         $model->resources->each(function ($resource) {
             if ($resource['type'] === 'file') {
-                Storage::disk('public')->delete($resource->url);
+                ImageVariants::delete($resource->url);
             }
         });
 

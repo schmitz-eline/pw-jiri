@@ -60,7 +60,7 @@
             </x-form.submit-btn>
 
             <x-ui.delete-btn-w-confirm-modal
-                message="{{ __('common.modal_messages.delete_project') }}"
+                message="{{ __('common.modal_messages.delete_contact') }}"
                 action="delete"
             />
         </div>

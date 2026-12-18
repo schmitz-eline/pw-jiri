@@ -1,5 +1,3 @@
-@php use Livewire\Features\SupportFileUploads\TemporaryUploadedFile; @endphp
-
 @props([
     'photo' => null,
     'current_photo' => null,
@@ -8,14 +6,32 @@
     'id' => 'contact-photo'
 ])
 
+@php
+    use App\Services\ImageVariants;
+    use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+
+    $is_temporary = $photo instanceof TemporaryUploadedFile;
+    $src = $is_temporary
+        ? $photo->temporaryUrl()
+        : ($current_photo ? Storage::disk('public')->url($current_photo) : null);
+    $srcset = $is_temporary ? null : ImageVariants::srcset($current_photo);
+@endphp
+
 <div class="crud-field">
     <div class="crud-field__content">
         @if($photo || $current_photo)
             <div class="relative w-fit">
                 <figure class="w-60 rounded-lg overflow-hidden">
+                    {{-- TODO: Ajouterles autres sizes --}}
                     <img
-                        src="{{ $photo instanceof TemporaryUploadedFile ? $photo->temporaryUrl() : Storage::url($current_photo) }}"
-                        alt="Photo"/>
+                        src="{{ $src }}"
+                        @if($srcset)
+                            srcset="{{ $srcset }}"
+                            sizes="240px"
+                        @endif
+                        alt=""
+                        class="block w-full min-h-auto"
+                    />
                 </figure>
 
                 <button
