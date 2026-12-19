@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 #[Fillable(['id', 'name', 'type', 'url'])]
 class Resource extends Model
 {
-    use HasUuids, HasFactory;
+    use HasUuids;
 
     public function resourceable(): MorphTo
     {
