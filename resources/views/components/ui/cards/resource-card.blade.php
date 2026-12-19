@@ -4,6 +4,32 @@
     'assignment'
 ])
 
+@php
+    use Illuminate\Support\Facades\Storage;
+    use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+
+    $uploaded_file = $resource['file'] ?? null;
+
+    $existing_file = (
+        ($resource['saved_type'] ?? null) === 'file'
+        && ($resource['type'] ?? null) === 'file'
+    )
+        ? ($resource['url'] ?? null)
+        : null;
+
+    $has_file = $uploaded_file instanceof TemporaryUploadedFile || !empty($existing_file);
+
+    $filename = $uploaded_file instanceof TemporaryUploadedFile
+        ? $uploaded_file->getClientOriginalName()
+        : ($existing_file ? basename($existing_file) : '');
+
+    $extension = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
+
+    $download_url = $existing_file
+        ? Storage::disk(config('filesystems.uploads_disk'))->url($existing_file)
+        : null;
+@endphp
+
 <div class="resources__card" wire:key="resource-{{ $resource['key'] }}">
     <div class="flex items-start justify-between">
         <span
@@ -21,7 +47,7 @@
         </button>
     </div>
 
-    <div class="grid grid-cols-[1fr_200px_1fr] gap-5">
+    <div class="grid grid-cols-3 gap-5">
         <div class="crud-field">
             <x-crud.input-w-label
                 label="{{ __('common.form.labels.resource_name') }}"
@@ -77,45 +103,34 @@
         <div class="crud-field">
             @if(($resource['type'] ?? 'link') === 'file')
                 <div class="crud-field__content">
-                    @php
-                        $uploaded_file = $resource['file'] ?? null;
-
-                        $existing_file = (
-                            ($resource['saved_type'] ?? null) === 'file'
-                            && ($resource['type'] ?? null) === 'file'
-                        )
-                            ? ($resource['url'] ?? null)
-                            : null;
-
-                        $filename = $uploaded_file
-                            ? $uploaded_file->getClientOriginalName()
-                            : ($existing_file ? basename($existing_file) : null);
-                    @endphp
-
-                    <div class="flex items-center gap-4">
+                    <div class="flex items-center justify-between">
                         <label for="resource-file-{{ $idx }}">
                             {{ __('common.form.labels.resource_file') }} *
                         </label>
-                        <span
-                            wire:loading
-                            wire:target="form.resources.{{ $idx }}.file"
-                            class="feedback"
-                        >
-                                {{ __('common.loading') }}
-                            </span>
+
+                        @if($has_file)
+                            <div class="flex items-center gap-2 text-ash-brown text-xl font-semibold">
+                                <span class="text-[14px] font-normal uppercase px-2 py-1 rounded-full w-fit bg-linen">
+                                    .{{ $extension }}
+                                </span>
+                                @if($download_url && !$uploaded_file)
+                                    <a href="{{ $download_url }}" download class="underline">
+                                        {{ __('common.resources.download') }}
+                                    </a>
+                                @else
+                                    <span>{{ __('common.resources.selected_file') }}</span>
+                                @endif
+                            </div>
+                        @endif
                     </div>
 
                     <label
                         for="resource-file-{{ $idx }}"
                         class="bg-linen rounded-lg p-2 cursor-pointer"
                     >
-                        @if($filename)
-                            <div
-                                class="grid grid-cols-[auto_1fr] items-center gap-4 text-ash-brown text-xl font-semibold leading-[1.4]">
+                        @if($has_file)
+                            <div class="text-ash-brown text-xl font-semibold leading-[1.4]">
                                 {{ __('common.actions.chose_other_file') }}
-                                <div class="text-[14px] text-dusty-taupe truncate">
-                                    {{ $filename }}
-                                </div>
                             </div>
                         @else
                             <div class="text-ash-brown text-xl font-semibold leading-[1.4] truncate">
@@ -127,7 +142,7 @@
                     <input
                         type="file"
                         id="resource-file-{{ $idx }}"
-                        accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx"
+                        accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip"
                         wire:model="form.resources.{{ $idx }}.file"
                         class="sr-only"
                     >

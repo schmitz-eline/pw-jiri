@@ -85,7 +85,7 @@ return [
         ],
         'requirements' => [
             'requirements' => 'Requirements',
-            'invalid_id' => 'Invalid requirement id',
+            'invalid_id' => 'Invalid requirement id.',
             'already_used' => 'This requirement name is already used in this assignment.',
         ],
         'actions' => [
@@ -166,6 +166,11 @@ return [
     'resources' => [
         'section_title' => 'Resources (:total)',
         'url_link_title' => 'Access resource',
+        'download' => 'Download',
+        'selected_file' => 'Selected file',
+        'already_used' => 'This resource name is already used in this project.',
+        'invalid_id' => 'Invalide resource id.',
+        'unable_save' => 'Unable to save this file.',
     ],
 
     'settings' => [

@@ -85,7 +85,7 @@ return [
         ],
         'requirements' => [
             'requirements' => 'Livrables',
-            'invalid_id' => 'Identifiant de livrable invalide',
+            'invalid_id' => 'Identifiant de livrable invalide.',
             'already_used' => 'Ce nom de livrable est déjà utilisé dans ce devoir.',
         ],
         'actions' => [
@@ -166,6 +166,11 @@ return [
     'resources' => [
         'section_title' => 'Ressources (:total)',
         'url_link_title' => 'Accéder à la ressource',
+        'download' => 'Télécharger',
+        'selected_file' => 'Fichier sélectionné',
+        'already_used' => 'Ce nom de ressource est déjà utilisé dans ce projet.',
+        'invalid_id' => 'Identifiant de ressource invalide.',
+        'unable_save' => 'Impossible de stocker le fichier.',
     ],
 
     'settings' => [

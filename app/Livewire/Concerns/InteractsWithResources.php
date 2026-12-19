@@ -19,7 +19,8 @@ trait InteractsWithResources
         'pdf',
         'doc', 'docx',
         'xls', 'xlsx',
-        'ppt', 'pptx'
+        'ppt', 'pptx',
+        'zip'
     ];
 
     public function addResource(): void
@@ -103,7 +104,7 @@ trait InteractsWithResources
             if (in_array($name, $names, true)) {
                 throw ValidationException::withMessages([
                     "form.resources.$index.name" =>
-                        'Ce nom de ressource est déjà utilisé.',
+                        __('common.resources.already_used'),
                 ]);
             }
 
@@ -161,7 +162,7 @@ trait InteractsWithResources
             if ($id && !$existing) {
                 throw ValidationException::withMessages([
                     'form.resources' =>
-                        'Identifiant de ressource invalide.',
+                        __('common.resources.invalid_id'),
                 ]);
             }
 
@@ -182,7 +183,7 @@ trait InteractsWithResources
 
                 if (!$url) {
                     throw new RuntimeException(
-                        'Impossible de stocker le fichier.'
+                        __('common.resources.unable_save')
                     );
                 }
 
