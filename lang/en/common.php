@@ -82,6 +82,15 @@ return [
         'assignments' => [
             'assignment' => '{0} Assignment|{1} Assignment|[2,*] Assignments',
             'empty_text' => 'No projects found based on your search.',
+            'weight' => [
+                'must_not_exceed' => 'Weighting must not exceed 100%',
+                'weight' => 'Weight:',
+                'remaining' => 'There’s still :remaining % to share',
+                'all_good' => 'All good!',
+                'exceeds' => 'The weighting exceeds :excess %',
+                'total' => 'Assignments total weighting',
+                'weight_of' => 'Weighting of :assignment_name',
+            ],
         ],
         'requirements' => [
             'requirements' => 'Requirements',

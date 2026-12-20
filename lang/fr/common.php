@@ -82,6 +82,15 @@ return [
         'assignments' => [
             'assignment' => '{0} Projet à évaluer|{1} Projet à évaluer|[2,*] Projets à évaluer',
             'empty_text' => 'Aucun projet ne correspond à votre recherche.',
+            'weight' => [
+                'must_not_exceed' => 'La pondération ne peut pas dépasser 100%.',
+                'weight' => 'Pondération :',
+                'remaining' => 'Il reste :remaining % à répartir',
+                'all_good' => 'C’est bon !',
+                'exceeds' => 'La pondération dépasse de :excess %',
+                'total' => 'Pondération totale des devoirs',
+                'weight_of' => 'Pondération de :assignment_name',
+            ],
         ],
         'requirements' => [
             'requirements' => 'Livrables',

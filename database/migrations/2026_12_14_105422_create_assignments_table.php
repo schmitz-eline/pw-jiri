@@ -11,6 +11,7 @@ return new class extends Migration {
             $table->uuid('id')->primary();
             $table->foreignUuid('exam_id')->constrained('exams')->onDelete('cascade');
             $table->foreignUuid('project_id')->constrained('projects')->onDelete('cascade');
+            $table->unsignedTinyInteger('weight')->default(0);
             $table->timestamps();
 
             $table->unique(['exam_id', 'project_id']);
