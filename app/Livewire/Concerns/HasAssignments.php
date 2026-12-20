@@ -45,6 +45,7 @@ trait HasAssignments
             'id' => $project->id,
             'name' => $project->name,
             'desc' => $project->desc,
+            'weight' => 0,
             'requirements' => [
                 [
                     'id' => null,

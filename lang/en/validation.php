@@ -218,6 +218,7 @@ return [
         'contact_email' => 'email address',
         'contact_photo' => 'photo',
         'assignments.*.requirements.*.name' => 'name',
+        'assignments.*.weight' => 'weight',
     ],
 
 ];

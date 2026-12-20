@@ -45,6 +45,7 @@ class ExamForm extends Form
     #[Validate([
         'assignments' => 'array',
         'assignments.*.id' => 'exists:projects,id',
+        'assignments.*.weight' => ['required', 'integer', 'between:0,100'],
 
         'assignments.*.requirements' => ['required', 'array', 'min:1'],
         'assignments.*.requirements.*.id' => ['nullable', 'uuid'],
@@ -103,6 +104,7 @@ class ExamForm extends Form
                     'id' => $assignment->project->id,
                     'name' => $assignment->project->name,
                     'desc' => $assignment->project->desc,
+                    'weight' => $assignment->weight,
                     'requirements' => $requirements
                 ];
             })
@@ -118,8 +120,9 @@ class ExamForm extends Form
             ->all();
 
         foreach ($this->assignments as $item) {
-            $assignment = $exam->assignments()->firstOrCreate([
-                'project_id' => $item['id']
+            $assignment = $exam->assignments()->updateOrCreate([
+                'project_id' => $item['id'],
+                'weight' => $item['weight']
             ]);
 
             $this->syncRequirements($assignment, $item['requirements']);
@@ -188,6 +191,17 @@ class ExamForm extends Form
         }
     }
 
+    private function validateAssignmentsWeight(): void
+    {
+        $total = collect($this->assignments)->sum(fn($assignment) => (int) ($assignment['weight'] ?? 0));
+
+        if ($total > 100) {
+            throw ValidationException::withMessages([
+                'form.assignments' => __('common.exams.assignments.weight.must_not_exceed')
+            ]);
+        }
+    }
+
 
     /**
      * @throws Throwable
@@ -195,6 +209,7 @@ class ExamForm extends Form
     public function store(): Exam
     {
         $this->validate();
+        $this->validateRequirementsNames();
         $this->validateRequirementsNames();
 
         return DB::transaction(function () {
@@ -233,6 +248,7 @@ class ExamForm extends Form
     public function update(): void
     {
         $this->validate();
+        $this->validateRequirementsNames();
         $this->validateRequirementsNames();
 
         DB::transaction(function () {
