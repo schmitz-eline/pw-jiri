@@ -3,13 +3,27 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Relations\Pivot;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable(['contact_id', 'exam_id', 'role'])]
-class Participation extends Pivot
+class Participation extends Model
 {
+    use HasUuids;
+
     protected $table = 'participations';
 
     public const string ROLE_STUDENT = 'student';
     public const string ROLE_EVALUATOR = 'evaluator';
+
+    public function contact(): BelongsTo
+    {
+        return $this->belongsTo(Contact::class);
+    }
+
+    public function exam(): BelongsTo
+    {
+        return $this->belongsTo(Exam::class);
+    }
 }

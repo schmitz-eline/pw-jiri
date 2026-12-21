@@ -26,12 +26,15 @@ class Exam extends Model
         return $this->belongsTo(User::class, 'user_id');
     }
 
+    public function participations(): HasMany
+    {
+        return $this->hasMany(Participation::class);
+    }
+
     public function participants(): BelongsToMany
     {
         return $this->belongsToMany(Contact::class, 'participations')
-            ->using(Participation::class)
-            ->as('participation')
-            ->withPivot('role')
+            ->withPivot('id', 'role')
             ->withTimestamps();
     }
 

@@ -74,10 +74,11 @@ return [
             ],
         ],
         'participants' => [
-            'student'   => '{0} Étudiant|{1} Étudiant|[2,*] Étudiants',
+            'student' => '{0} Étudiant|{1} Étudiant|[2,*] Étudiants',
             'evaluator' => '{0} Évaluateur|{1} Évaluateur|[2,*] Évaluateurs',
             'lead_teacher' => 'Professeur responsable',
             'empty_text' => 'Aucun contact ne correspond à votre recherche.',
+            'validate_role' => 'Un contact ne peut pas être étudiant et évaluateur à la même épreuve.',
         ],
         'assignments' => [
             'assignment' => '{0} Projet à évaluer|{1} Projet à évaluer|[2,*] Projets à évaluer',

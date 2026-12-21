@@ -78,6 +78,7 @@ return [
             'evaluator' => '{0} Evaluator|{1} Evaluator|[2,*] Evaluators',
             'lead_teacher' => 'Lead teacher',
             'empty_text' => 'No contacts found based on your search.',
+            'validate_role' => 'A contact can’t be both a student and an evaluator for the same exam.',
         ],
         'assignments' => [
             'assignment' => '{0} Assignment|{1} Assignment|[2,*] Assignments',
