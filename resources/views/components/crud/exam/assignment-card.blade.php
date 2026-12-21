@@ -24,33 +24,15 @@
                 class="origin-center transition-transform duration-200"
                 :class="{ 'rotate-180': open }"
             >
-                <x-icons.select-down width="20" height="12" color="var(--color-ash-brown)"/>
+                <x-icons.down width="20" height="12" color="var(--color-ash-brown)"/>
             </div>
         </button>
 
-        <div class="crud-field mr-10">
-            <div class="crud-field__content">
-                <label
-                    for="assignment-{{ $assignment['id'] }}-weight"
-                    class="sr-only"
-                >
-                    {{ __('common.exams.assignments.weight.weight_of', ['assignment_name' => $assignment['name']]) }}
-                </label>
-                <div class="flex items-center">
-                    <input
-                        type="number"
-                        id="assignment-{{ $assignment['id'] }}-weight"
-                        min="0"
-                        max="100"
-                        step="1"
-                        wire:model.blur.live="form.assignments.{{ $idx }}.weight"
-                        placeholder="0"
-                        class="w-20"
-                    >
-                    <span class="text-xl text-ash-brown font-semibold"> %</span>
-                </div>
-            </div>
-        </div>
+        <x-crud.weight-input
+            id="assignment-{{ $assignment['id'] }}-weight"
+            :label="__('common.exams.assignments.weight.weight_of', ['assignment_name' => $assignment['name']])"
+            model="form.assignments.{{ $idx }}.weight"
+        />
 
         <button
             type="button"

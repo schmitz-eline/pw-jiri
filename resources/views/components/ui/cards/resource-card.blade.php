@@ -90,7 +90,7 @@
                             class="origin-center transition-transform duration-200"
                             :class="{ 'rotate-180': open }"
                         >
-                            <x-icons.select-down width="20" height="12" color="var(--color-ash-brown)"/>
+                            <x-icons.down width="20" height="12" color="var(--color-ash-brown)"/>
                         </div>
                     </div>
                 </div>

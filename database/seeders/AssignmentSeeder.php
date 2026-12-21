@@ -27,16 +27,30 @@ class AssignmentSeeder extends Seeder
             } elseif (str_contains($exam->name, 'PFE')) {
                 $projects = $projects->where('name', 'Projet de fin d’études');
             } elseif (str_contains($exam->name, 'DAM')) {
-                $projects = $projects->where(
-                    'name',
-                    'Application mobile'
-                );
+                $projects = $projects->where('name', 'Application mobile');
             }
 
-            foreach ($projects as $project) {
-                $exam->assignments()->firstOrCreate([
-                    'project_id' => $project->id
-                ]);
+            $projects = $projects->values();
+            $count = $projects->count();
+
+            if ($count === 0) {
+                return;
+            }
+
+            $weight = intdiv(100, $count);
+            $remainder = 100 % $count;
+
+            foreach ($projects as $index => $project) {
+                $assignment_weight = $weight;
+
+                if ($index === $count - 1) {
+                    $assignment_weight += $remainder;
+                }
+
+                $exam->assignments()->firstOrCreate(
+                    ['project_id' => $project->id],
+                    ['weight' => $assignment_weight]
+                );
             }
         });
     }

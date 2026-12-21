@@ -85,11 +85,10 @@ return [
             'weight' => [
                 'must_not_exceed' => 'La pondération ne peut pas dépasser 100%.',
                 'weight' => 'Pondération :',
-                'remaining' => 'Il reste :remaining % à répartir',
-                'all_good' => 'C’est bon !',
-                'exceeds' => 'La pondération dépasse de :excess %',
                 'total' => 'Pondération totale des devoirs',
                 'weight_of' => 'Pondération de :assignment_name',
+                'increase' => 'Augmenter la pondération',
+                'decrease' => 'Diminuer la pondération',
             ],
         ],
         'requirements' => [
