@@ -68,7 +68,8 @@ class ExamForm extends Form
             ->map(fn(Contact $contact) => [
                 'id' => $contact->id,
                 'full_name' => mb_strtoupper($contact->last_name, 'UTF-8') . ' ' . $contact->first_name,
-                'email' => $contact->email
+                'email' => $contact->email,
+                'participation_id' => $contact->pivot->id
             ])->toArray();
 
         $this->evaluators = $exam->evaluators

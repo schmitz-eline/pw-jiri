@@ -174,15 +174,22 @@
             @endif
             @foreach($selected_contacts as $contact)
                 <li class="participant-picker__card">
-                    <a
-                        {{-- TODO: route qui pointe vers la participation de ce contact à cette épreuve --}}
-                        href="#"
-                        wire:navigate
-                        title="{{ __('common.exams.actions.show_contact', ['full_name' => $contact['full_name']]) }}"
-                        aria-label="{{ __('common.exams.actions.show_contact', ['full_name' => $contact['full_name']]) }}"
-                    >
-                        {{ $contact['full_name'] }}
-                    </a>
+                    @if($participant_role === 'student')
+                        @if(!empty($this->form->exam) && !empty($contact['participation_id']))
+                            <a
+                                href="{{ route('participations.edit', ['exam' => $this->form->exam->id, 'participation' => $contact['participation_id']]) }}"
+                                wire:navigate
+                                title="{{ __('common.contacts.participation.show_participation', ['contact_name' => $contact['full_name'], 'exam_name' => $this->form->exam->name]) }}"
+                                aria-label="{{ __('common.contacts.participation.show_participation', ['contact_name' => $contact['full_name'], 'exam_name' => $this->form->exam->name]) }}"
+                            >
+                                {{ $contact['full_name'] }}
+                            </a>
+                        @else
+                            <span>{{ $contact['full_name'] }}</span>
+                        @endif
+                    @elseif($participant_role === 'evaluator')
+                        {{-- TODO: bouton pour ouvrir un drawer pour mettre un commentaire éventuel de l’évaluateur pour l’examen --}}
+                    @endif
                     <button
                         type="button"
                         wire:click="{{ $remove_method }}('{{ $contact['id'] }}')"

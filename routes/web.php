@@ -19,5 +19,7 @@ Route::middleware('auth')->group(function () {
     Route::livewire('/contacts/create', 'pages::contacts.create')->name('contacts.create');
     Route::livewire('/contacts/{contact}/edit', 'pages::contacts.edit')->name('contacts.edit');
 
+    Route::livewire('/exams/{exam}/participations/{participation}/edit', 'pages::participations.edit')->name('participations.edit');
+
     Route::view('/settings', 'settings')->name('settings');
 });

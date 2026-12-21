@@ -100,10 +100,11 @@ return [
         'implementations' => [
             'belongs_to' => 'La participation doit appartenir à un étudiant.',
             'same_exam' => 'La participation et le devoir doivent concerner le même examen.',
+            'page_title' => 'Implémentations',
+            'heading' => ':contact_name - :exam_name',
         ],
         'actions' => [
             'create_contact' => 'Créer le contact',
-            'show_contact' => 'Voir le contact : :full_name',
             'remove_contact' => 'Retirer :full_name de la liste d’:role',
             'add_participant' => 'Ajouter :full_name aux :role',
 

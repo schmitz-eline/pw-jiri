@@ -100,10 +100,11 @@ return [
         'implementations' => [
             'belongs_to' => 'Participation must belong to a student.',
             'same_exam' => 'Participation and assignment must belong to the same exam.',
+            'page_title' => 'Implementations',
+            'heading' => ':contact_name - :exam_name',
         ],
         'actions' => [
             'create_contact' => 'Create the contact',
-            'show_contact' => 'View contact: :full_name',
             'remove_contact' => 'Remove :full_name from the list of :role',
             'add_participant' => 'Add :full_name to :role',
 
