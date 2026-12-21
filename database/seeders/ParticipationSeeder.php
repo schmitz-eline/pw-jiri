@@ -13,44 +13,47 @@ class ParticipationSeeder extends Seeder
         Exam::with('user.contacts')->get()->each(function (Exam $exam) {
 
             $contacts = $exam->user->contacts->shuffle();
+            $total = $contacts->count();
+
+            if ($total === 0) {
+                return;
+            }
+
+            $students_count = 0;
+            $evaluators_count = 0;
 
             switch (rand(1, 10)) {
                 case 1:
-                    $students_count = 0;
-                    $evaluators_count = 0;
                     break;
                 case 2:
-                    $students_count = rand(1, min(8, $contacts->count()));
-                    $evaluators_count = 0;
+                    $students_count = rand(1, min(8, $total));
                     break;
                 case 3:
-                    $students_count = 0;
-                    $evaluators_count = rand(0, min(3, $contacts->count()));
+                    $evaluators_count = rand(0, min(3, $total));
                     break;
                 default:
-                    $students_count = rand(1, min(8, $contacts->count()));
+                    $students_count = rand(1, min(8, $total));
+                    $remaining_count = $total - $students_count;
+                    $evaluators_count = rand(0, min(3, $remaining_count));
                     break;
             }
 
             $students = $contacts->take($students_count);
             $remaining = $contacts->diff($students);
-            if (!isset($evaluators_count)) {
-                $evaluators_count = rand(0, min(3, $remaining->count()));
-            }
             $evaluators = $remaining->take($evaluators_count);
 
             foreach ($students as $student) {
-                $exam->participants()->attach(
-                    $student->id,
-                    ['role' => Participation::ROLE_STUDENT]
-                );
+                $exam->participations()->create([
+                    'contact_id' => $student->id,
+                    'role' => Participation::ROLE_STUDENT
+                ]);
             }
 
             foreach ($evaluators as $evaluator) {
-                $exam->participants()->attach(
-                    $evaluator->id,
-                    ['role' => Participation::ROLE_EVALUATOR]
-                );
+                $exam->participations()->create([
+                    'contact_id' => $evaluator->id,
+                    'role' => Participation::ROLE_EVALUATOR
+                ]);
             }
         });
     }

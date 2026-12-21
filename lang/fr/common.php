@@ -97,6 +97,10 @@ return [
             'invalid_id' => 'Identifiant de livrable invalide.',
             'already_used' => 'Ce nom de livrable est déjà utilisé dans ce devoir.',
         ],
+        'implementations' => [
+            'belongs_to' => 'La participation doit appartenir à un étudiant.',
+            'same_exam' => 'La participation et le devoir doivent concerner le même examen.',
+        ],
         'actions' => [
             'create_contact' => 'Créer le contact',
             'show_contact' => 'Voir le contact : :full_name',

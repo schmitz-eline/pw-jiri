@@ -197,6 +197,23 @@ class ExamForm extends Form
         }
     }
 
+    private function syncImplementations(Exam $exam): void
+    {
+        $participations = $exam->participations()
+            ->where('role', Participation::ROLE_STUDENT)
+            ->get();
+
+        $assignments = $exam->assignments()->get();
+
+        foreach ($participations as $participation) {
+            foreach ($assignments as $assignment) {
+                $participation->implementations()::firstOrCreate([
+                    'assignment_id' => $assignment->id
+                ]);
+            }
+        }
+    }
+
     private function validateParticipantsRoles(): void
     {
         $student_ids = collect($this->students)->pluck('id');
@@ -260,6 +277,7 @@ class ExamForm extends Form
 
             $this->syncParticipations($exam);
             $this->syncAssignments($exam);
+            $this->syncImplementations($exam);
 
             return $exam;
         });
@@ -287,6 +305,7 @@ class ExamForm extends Form
 
             $this->syncParticipations($this->exam);
             $this->syncAssignments($this->exam);
+            $this->syncImplementations($this->exam);
         });
     }
 

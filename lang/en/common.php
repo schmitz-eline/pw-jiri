@@ -97,6 +97,10 @@ return [
             'invalid_id' => 'Invalid requirement id.',
             'already_used' => 'This requirement name is already used in this assignment.',
         ],
+        'implementations' => [
+            'belongs_to' => 'Participation must belong to a student.',
+            'same_exam' => 'Participation and assignment must belong to the same exam.',
+        ],
         'actions' => [
             'create_contact' => 'Create the contact',
             'show_contact' => 'View contact: :full_name',
