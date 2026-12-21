@@ -96,68 +96,10 @@
                 </div>
 
                 @if(!empty($selected_projects))
-                    <div class="flex flex-col gap-2 w-full self-start">
-                        <div class="flex items-center justify-between">
-                            <div class="text-xl font-semibold leading-none">
-                                <span class="text-shadow-grey">
-                                    {{ __('common.exams.assignments.weight.weight') }}
-                                </span>
-                                <span
-                                    aria-live="polite"
-                                    @class([
-                                        'text-feedback' => $total_weight === 100,
-                                        'text-error' => $total_weight > 100,
-                                        'text-ash-brown' => $total_weight < 100
-                                    ])
-                                >
-                                    {{ $total_weight }} / 100 %
-                                </span>
-                            </div>
-                            @if($total_weight < 100)
-                                <p
-                                    aria-live="polite"
-                                    class="text-ash-brown text-[14px] leading-none"
-                                >
-                                    {{ __('common.exams.assignments.weight.remaining', ['remaining' => 100 - $total_weight]) }}
-                                </p>
-                            @elseif($total_weight === 100)
-                                <p
-                                    aria-live="polite"
-                                    class="text-feedback text-[14px] leading-none"
-                                >
-                                    {{ __('common.exams.assignments.weight.all_good') }}
-                                </p>
-                            @else
-                                <p
-                                    aria-live="polite"
-                                    class="text-error text-[14px] leading-none"
-                                >
-                                    {{ __('common.exams.assignments.weight.exceeds', ['excess' => $total_weight - 100]) }}
-                                </p>
-                            @endif
-                        </div>
-                        <div
-                            class="w-full h-3 bg-pale-oak rounded-full overflow-hidden"
-                            role="progressbar"
-                            aria-label="{{ __('common.exams.assignments.weight.total') }}"
-                            aria-valuemin="0"
-                            aria-valuemax="100"
-                            aria-valuenow="{{ min(100, max(0, $total_weight)) }}"
-                        >
-                            <div
-                                @class([
-                                    'h-full rounded-full transition-all duration-300',
-                                    'bg-feedback' => $total_weight === 100,
-                                    'bg-error' => $total_weight > 100,
-                                    'bg-ash-brown' => $total_weight < 100
-                                ])
-                                style="width: {{ min(100, max(0, $total_weight)) }}%"
-                            ></div>
-                        </div>
-                        @error('form.assignments')
-                        <p class="field__error">{{ $message }}</p>
-                        @enderror
-                    </div>
+                    <x-crud.weight-progress
+                        :total="$total_weight"
+                        error_key="form.assignments"
+                    />
                 @endif
 
                 @if(strlen(trim($this->{$search_model})) >= 2 && $available_assignments->isNotEmpty())

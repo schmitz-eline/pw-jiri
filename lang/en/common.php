@@ -85,9 +85,6 @@ return [
             'weight' => [
                 'must_not_exceed' => 'Weighting must not exceed 100%',
                 'weight' => 'Weight:',
-                'remaining' => 'There’s still :remaining % to share',
-                'all_good' => 'All good!',
-                'exceeds' => 'The weighting exceeds :excess %',
                 'total' => 'Assignments total weighting',
                 'weight_of' => 'Weighting of :assignment_name',
                 'increase' => 'Increase weighting',
