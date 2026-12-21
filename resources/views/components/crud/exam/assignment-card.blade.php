@@ -24,7 +24,7 @@
                 class="origin-center transition-transform duration-200"
                 :class="{ 'rotate-180': open }"
             >
-                <x-icons.select-down width="20" height="12" color="var(--color-ash-brown)"/>
+                <x-icons.down width="20" height="12" color="var(--color-ash-brown)"/>
             </div>
         </button>
 
@@ -36,17 +36,62 @@
                 >
                     {{ __('common.exams.assignments.weight.weight_of', ['assignment_name' => $assignment['name']]) }}
                 </label>
-                <div class="flex items-center">
-                    <input
-                        type="number"
-                        id="assignment-{{ $assignment['id'] }}-weight"
-                        min="0"
-                        max="100"
-                        step="1"
-                        wire:model.blur.live="form.assignments.{{ $idx }}.weight"
-                        placeholder="0"
-                        class="w-20"
+                <div
+                    class="flex items-center"
+                >
+                    <div
+                        class="relative flex items-center"
+                        x-data="{
+                            increment() {
+                                const input = this.$refs.weight;
+                                input.stepUp();
+                                $wire.set(
+                                    'form.assignments.{{ $idx }}.weight',
+                                    Number(input.value)
+                                );
+                            },
+                            decrement() {
+                                const input = this.$refs.weight;
+                                input.stepDown();
+                                $wire.set(
+                                    'form.assignments.{{ $idx }}.weight',
+                                    Number(input.value)
+                                );
+                            }
+                        }"
                     >
+                        <input
+                            x-ref="weight"
+                            type="number"
+                            id="assignment-{{ $assignment['id'] }}-weight"
+                            min="0"
+                            max="100"
+                            step="1"
+                            wire:model.blur.live="form.assignments.{{ $idx }}.weight"
+                            placeholder="0"
+                            class="w-20"
+                        >
+                        <div class="absolute right-2 flex flex-col">
+                            <button
+                                type="button"
+                                @click="increment()"
+                                aria-label="{{ __('common.exams.assignments.weight.increase') }}"
+                                title="{{ __('common.exams.assignments.weight.increase') }}"
+                                class="bg-linen hover:bg-pale-oak p-1 cursor-pointer"
+                            >
+                                <x-icons.up width="10" height="6" color="var(--color-ash-brown)"/>
+                            </button>
+                            <button
+                                type="button"
+                                @click="decrement()"
+                                aria-label="{{ __('common.exams.assignments.weight.decrease') }}"
+                                title="{{ __('common.exams.assignments.weight.decrease') }}"
+                                class="bg-linen hover:bg-pale-oak p-1 cursor-pointer"
+                            >
+                                <x-icons.down width="10" height="6" color="var(--color-ash-brown)"/>
+                            </button>
+                        </div>
+                    </div>
                     <span class="text-xl text-ash-brown font-semibold"> %</span>
                 </div>
             </div>

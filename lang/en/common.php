@@ -90,6 +90,8 @@ return [
                 'exceeds' => 'The weighting exceeds :excess %',
                 'total' => 'Assignments total weighting',
                 'weight_of' => 'Weighting of :assignment_name',
+                'increase' => 'Increase weighting',
+                'decrease' => 'Decrease weighting',
             ],
         ],
         'requirements' => [

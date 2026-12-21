@@ -69,6 +69,16 @@
         @apply outline-3 outline-icy-aqua
     }
 
+    input[type='number']::-webkit-inner-spin-button,
+    input[type='number']::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    input[type='number'] {
+        -moz-appearance: textfield;
+    }
+
     [x-cloak] {
         display: none !important;
     }
@@ -84,7 +94,7 @@
     }
 
     .auth__main-content {
-        @apply flex flex-col p-10 gap-20 bg-linen w-[50vw] overflow-scroll my-[10vh]
+        @apply flex flex-col p-10 gap-20 bg-linen w-[50vw] my-[10vh]
     }
 
     .auth__description {

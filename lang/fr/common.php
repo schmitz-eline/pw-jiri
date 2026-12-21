@@ -90,6 +90,8 @@ return [
                 'exceeds' => 'La pondération dépasse de :excess %',
                 'total' => 'Pondération totale des devoirs',
                 'weight_of' => 'Pondération de :assignment_name',
+                'increase' => 'Augmenter la pondération',
+                'decrease' => 'Diminuer la pondération',
             ],
         ],
         'requirements' => [
