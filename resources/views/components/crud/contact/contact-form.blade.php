@@ -3,6 +3,7 @@
 <x-crud.form wire_submit="save">
     <div class="flex gap-10">
         <x-crud.photo-upload
+            :contact="$form->contact"
             :photo="$form->contact_photo"
             :current_photo="$form->current_photo"
         />

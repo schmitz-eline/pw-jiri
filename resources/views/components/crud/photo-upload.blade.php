@@ -1,4 +1,5 @@
 @props([
+    'contact' => null,
     'photo' => null,
     'current_photo' => null,
     'wire_model' => 'form.contact_photo',
@@ -15,14 +16,14 @@
 
     $src = $isTemporary
         ? $photo->temporaryUrl()
-        : ($current_photo
-            ? Storage::disk(config('filesystems.uploads_disk'))->url($current_photo)
+        : ($contact && $current_photo
+            ? route('contacts.photo', ['contact' => $contact, 'width' => 240])
             : null
         );
 
-    $srcset = $isTemporary
+    $srcset = $isTemporary || !$contact || !$current_photo
         ? null
-        : ImageVariants::srcset($current_photo);
+        : ImageVariants::srcset($contact);
 @endphp
 
 <div class="crud-field">

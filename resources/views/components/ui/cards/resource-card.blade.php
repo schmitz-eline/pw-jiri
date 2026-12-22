@@ -26,7 +26,7 @@
     $extension = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
 
     $download_url = $existing_file
-        ? Storage::disk(config('filesystems.uploads_disk'))->url($existing_file)
+        ? route('resources.download', $resource)
         : null;
 @endphp
 
@@ -145,6 +145,7 @@
                         accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip"
                         wire:model="form.resources.{{ $idx }}.file"
                         class="sr-only"
+                        required
                     >
                 </div>
 

@@ -77,5 +77,5 @@ return [
         public_path('storage') => storage_path('app/public'),
     ],
 
-    'uploads_disk' => env('FILESYSTEMS_UPLOADS_DISK'),
+    'uploads_disk' => env('UPLOADS_DISK', 'local'),
 ];
