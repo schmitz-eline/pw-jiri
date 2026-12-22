@@ -8,12 +8,13 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::create('participations', function (Blueprint $table) {
+            $table->uuid('id')->primary();
             $table->foreignUuid('contact_id')->constrained('contacts')->onDelete('cascade');
             $table->foreignUuid('exam_id')->constrained('exams')->onDelete('cascade');
             $table->string('role');
             $table->timestamps();
 
-            $table->primary(['contact_id', 'exam_id']);
+            $table->unique(['contact_id', 'exam_id']);
         });
     }
 

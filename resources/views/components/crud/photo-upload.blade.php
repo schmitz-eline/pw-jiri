@@ -1,4 +1,5 @@
 @props([
+    'contact' => null,
     'photo' => null,
     'current_photo' => null,
     'wire_model' => 'form.contact_photo',
@@ -15,28 +16,24 @@
 
     $src = $isTemporary
         ? $photo->temporaryUrl()
-        : ($current_photo
-            ? Storage::disk(config('filesystems.uploads_disk'))->url($current_photo)
+        : ($contact && $current_photo
+            ? route('contacts.photo', ['contact' => $contact, 'width' => 240])
             : null
         );
 
-    $srcset = $isTemporary
+    $srcset = $isTemporary || !$contact || !$current_photo
         ? null
-        : ImageVariants::srcset($current_photo);
+        : ImageVariants::srcset($contact);
 @endphp
 
 <div class="crud-field">
     <div class="crud-field__content">
-        @if($photo || $current_photo)
+        @if($src)
             <div class="relative w-fit">
                 <figure class="w-60 rounded-lg overflow-hidden">
                     {{-- TODO: Ajouter les autres sizes --}}
                     <img
                         src="{{ $src }}"
-                        @if($srcset)
-                            srcset="{{ $srcset }}"
-                            sizes="240px"
-                        @endif
                         alt=""
                         class="block w-full h-auto"
                     />

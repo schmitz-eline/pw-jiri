@@ -68,7 +68,8 @@ class ExamForm extends Form
             ->map(fn(Contact $contact) => [
                 'id' => $contact->id,
                 'full_name' => mb_strtoupper($contact->last_name, 'UTF-8') . ' ' . $contact->first_name,
-                'email' => $contact->email
+                'email' => $contact->email,
+                'participation_id' => $contact->pivot->id
             ])->toArray();
 
         $this->evaluators = $exam->evaluators
@@ -111,6 +112,30 @@ class ExamForm extends Form
             ->toArray();
     }
 
+    function syncParticipations(Exam $exam): void
+    {
+        $participants = [];
+
+        foreach ($this->students as $student) {
+            $participants[$student['id']] = Participation::ROLE_STUDENT;
+        }
+
+        foreach ($this->evaluators as $evaluator) {
+            $participants[$evaluator['id']] = Participation::ROLE_EVALUATOR;
+        }
+
+        $exam->participations()
+            ->whereNotIn('contact_id', array_keys($participants))
+            ->delete();
+
+        foreach ($participants as $contact_id => $role) {
+            $exam->participations()->updateOrCreate(
+                ['contact_id' => $contact_id],
+                ['role' => $role]
+            );
+        }
+    }
+
     public function syncAssignments(Exam $exam): void
     {
         $project_ids = collect($this->assignments)
@@ -120,10 +145,10 @@ class ExamForm extends Form
             ->all();
 
         foreach ($this->assignments as $item) {
-            $assignment = $exam->assignments()->updateOrCreate([
-                'project_id' => $item['id'],
-                'weight' => $item['weight']
-            ]);
+            $assignment = $exam->assignments()->updateOrCreate(
+                ['project_id' => $item['id']],
+                ['weight' => $item['weight']]
+            );
 
             $this->syncRequirements($assignment, $item['requirements']);
         }
@@ -173,6 +198,35 @@ class ExamForm extends Form
         }
     }
 
+    private function syncImplementations(Exam $exam): void
+    {
+        $participations = $exam->participations()
+            ->where('role', Participation::ROLE_STUDENT)
+            ->get();
+
+        $assignments = $exam->assignments()->get();
+
+        foreach ($participations as $participation) {
+            foreach ($assignments as $assignment) {
+                $participation->implementations()::firstOrCreate([
+                    'assignment_id' => $assignment->id
+                ]);
+            }
+        }
+    }
+
+    private function validateParticipantsRoles(): void
+    {
+        $student_ids = collect($this->students)->pluck('id');
+        $evaluator_ids = collect($this->evaluators)->pluck('id');
+
+        if ($student_ids->intersect($evaluator_ids)->isNotEmpty()) {
+            throw ValidationException::withMessages([
+                'form.students' => __('common.exams.participants.validate_role')
+            ]);
+        }
+    }
+
     private function validateRequirementsNames(): void
     {
         foreach ($this->assignments as $assignment_index => $assignment) {
@@ -193,7 +247,7 @@ class ExamForm extends Form
 
     private function validateAssignmentsWeight(): void
     {
-        $total = collect($this->assignments)->sum(fn($assignment) => (int) ($assignment['weight'] ?? 0));
+        $total = collect($this->assignments)->sum(fn($assignment) => (int)($assignment['weight'] ?? 0));
 
         if ($total > 100) {
             throw ValidationException::withMessages([
@@ -202,15 +256,15 @@ class ExamForm extends Form
         }
     }
 
-
     /**
      * @throws Throwable
      */
     public function store(): Exam
     {
         $this->validate();
+        $this->validateParticipantsRoles();
         $this->validateRequirementsNames();
-        $this->validateRequirementsNames();
+        $this->validateAssignmentsWeight();
 
         return DB::transaction(function () {
             $exam = auth()->user()->exams()->create(
@@ -222,21 +276,9 @@ class ExamForm extends Form
                 ]
             );
 
-            foreach ($this->students as $student) {
-                $exam->participants()->attach(
-                    $student['id'],
-                    ['role' => Participation::ROLE_STUDENT]
-                );
-            }
-
-            foreach ($this->evaluators as $evaluator) {
-                $exam->participants()->attach(
-                    $evaluator['id'],
-                    ['role' => Participation::ROLE_EVALUATOR]
-                );
-            }
-
+            $this->syncParticipations($exam);
             $this->syncAssignments($exam);
+            $this->syncImplementations($exam);
 
             return $exam;
         });
@@ -248,8 +290,9 @@ class ExamForm extends Form
     public function update(): void
     {
         $this->validate();
+        $this->validateParticipantsRoles();
         $this->validateRequirementsNames();
-        $this->validateRequirementsNames();
+        $this->validateAssignmentsWeight();
 
         DB::transaction(function () {
             $this->exam->update(
@@ -261,19 +304,9 @@ class ExamForm extends Form
                 ]
             );
 
-            $participants = [];
-
-            foreach ($this->students as $student) {
-                $participants[$student['id']] = ['role' => Participation::ROLE_STUDENT];
-            }
-
-            foreach ($this->evaluators as $evaluator) {
-                $participants[$evaluator['id']] = ['role' => Participation::ROLE_EVALUATOR];
-            }
-
-            $this->exam->participants()->sync($participants);
-
+            $this->syncParticipations($this->exam);
             $this->syncAssignments($this->exam);
+            $this->syncImplementations($this->exam);
         });
     }
 

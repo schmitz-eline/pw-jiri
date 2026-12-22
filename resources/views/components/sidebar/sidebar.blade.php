@@ -17,7 +17,7 @@
                     </x-sidebar.link>
                 </li>
                 <li>
-                    <x-sidebar.link href="{{ route('exams.index') }}" :active="request()->routeIs('exams.*')">
+                    <x-sidebar.link href="{{ route('exams.index') }}" :active="request()->routeIs('exams.*', 'evaluation.*')">
                         <x-icons.date width="16" height="16" color="var(--color-pale-oak)"/>
                         {{ __('common.sidebar.links.exams') }}
                     </x-sidebar.link>

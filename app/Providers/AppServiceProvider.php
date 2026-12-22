@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\Exam;
+use App\Models\Implementation;
 use App\Models\Project;
 use App\Policies\ExamPolicy;
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -27,7 +28,8 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Exam::class, ExamPolicy::class);
 
         Relation::enforceMorphMap([
-            'project' => Project::class
+            'project' => Project::class,
+            'implementation' => Implementation::class
         ]);
     }
 }

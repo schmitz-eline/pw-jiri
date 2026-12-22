@@ -77,8 +77,8 @@
                     </td>
                     <td class="participation">
                         @php
-                            $student_count = $contact->exams->where('participation.role', Participation::ROLE_STUDENT)->count();
-                            $evaluator_count = $contact->exams->where('participation.role', Participation::ROLE_EVALUATOR)->count();
+                            $student_count = $contact->exams->where('pivot.role', Participation::ROLE_STUDENT)->count();
+                            $evaluator_count = $contact->exams->where('pivot.role', Participation::ROLE_EVALUATOR)->count();
                         @endphp
                         @if($student_count && $evaluator_count)
                             {{ $student_count }}× {{ __('common.contacts.participation.student') }}, {{ $evaluator_count }}× {{ __('common.contacts.participation.evaluator') }}

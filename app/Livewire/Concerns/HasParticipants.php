@@ -88,6 +88,7 @@ trait HasParticipants
             'id' => $contact->id,
             'full_name' => mb_strtoupper($contact->last_name, 'UTF-8') . ' ' . $contact->first_name,
             'email' => $contact->email,
+            'participation_id' => null
         ];
 
         $this->students_search = '';

@@ -74,10 +74,11 @@ return [
             ],
         ],
         'participants' => [
-            'student'   => '{0} Étudiant|{1} Étudiant|[2,*] Étudiants',
+            'student' => '{0} Étudiant|{1} Étudiant|[2,*] Étudiants',
             'evaluator' => '{0} Évaluateur|{1} Évaluateur|[2,*] Évaluateurs',
             'lead_teacher' => 'Professeur responsable',
             'empty_text' => 'Aucun contact ne correspond à votre recherche.',
+            'validate_role' => 'Un contact ne peut pas être étudiant et évaluateur à la même épreuve.',
         ],
         'assignments' => [
             'assignment' => '{0} Projet à évaluer|{1} Projet à évaluer|[2,*] Projets à évaluer',
@@ -98,7 +99,6 @@ return [
         ],
         'actions' => [
             'create_contact' => 'Créer le contact',
-            'show_contact' => 'Voir le contact : :full_name',
             'remove_contact' => 'Retirer :full_name de la liste d’:role',
             'add_participant' => 'Ajouter :full_name aux :role',
 
@@ -181,6 +181,17 @@ return [
         'unable_save' => 'Impossible de stocker le fichier.',
     ],
 
+    'evaluation' => [
+        'page_title' => 'Évaluations',
+        'heading' => ':contact_name - :exam_name',
+        'show_contact' => 'Voir le contact',
+        'show_exam' => 'Voir l’épreuve',
+        'implementations' => [
+            'belongs_to' => 'La participation doit appartenir à un étudiant.',
+            'same_exam' => 'La participation et le devoir doivent concerner le même examen.',
+        ],
+    ],
+
     'settings' => [
         'page_title' => 'Réglages',
     ],
@@ -234,6 +245,7 @@ return [
 
         'chose_file' => 'Choisir un fichier',
         'chose_other_file' => 'Choisir un autre fichier',
+        'remove_file' => 'Retirer ce fichier',
     ],
 
     'form' => [
@@ -301,6 +313,8 @@ return [
         'contact_updated' => 'Contact mis à jour avec succès.',
         'contact_deleted' => 'Contact supprimé avec succès.',
         'delete_contact' => 'Voulez-vous vraiment supprimer ce contact ?',
+
+        'evaluation_saved' => 'Évaluation enregistrée avec succès.',
     ],
 
     'loading' => 'Chargement…',

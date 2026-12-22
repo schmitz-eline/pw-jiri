@@ -12,13 +12,21 @@
             </h2>
             <ul class="exams__list">
                 @foreach($contact->exams as $exam)
+                    @php
+                        $is_student = $exam->pivot->role === Participation::ROLE_STUDENT;
+                        $href = $is_student
+                            ? route('evaluation.edit', ['exam' => $exam->id, 'participation' => $exam->pivot->id])
+                            : route('exams.edit', $exam);
+                        $aria_label = $is_student
+                            ? __('common.contacts.participation.show_participation', ['contact_name' => mb_strtoupper($contact->last_name, 'UTF-8') . ' ' . $contact->first_name, 'exam_name' => $exam->name])
+                            : __('common.exams.cards.link_title', ['exam_name' => $exam->name]);
+                    @endphp
                     <li>
                         <a
-                            {{-- TODO: route qui pointe vers la participation de ce contact à cette épreuve --}}
-                            href="#"
+                            href="{{ $href }}"
                             wire:navigate
-                            title="{{ __('common.contacts.participation.show_participation', ['contact_name' => mb_strtoupper($contact->last_name, 'UTF-8') . ' ' . $contact->first_name, 'exam_name' => $exam->name]) }}"
-                            aria-label="{{ __('common.contacts.participation.show_participation', ['contact_name' => mb_strtoupper($contact->last_name, 'UTF-8') . ' ' . $contact->first_name, 'exam_name' => $exam->name]) }}"
+                            title="{{ $aria_label }}"
+                            aria-label="{{ $aria_label }}"
                             class="exams__card"
                         >
                             <article>
@@ -36,7 +44,7 @@
                                     </p>
                                     <span
                                         class="text-[14px] font-normal uppercase px-2 py-1 rounded-full w-fit bg-linen">
-                                        {{ $exam->participation->role === Participation::ROLE_STUDENT ? __('common.contacts.participation.student') : __('common.contacts.participation.evaluator') }}
+                                        {{ $is_student ? __('common.contacts.participation.student') : __('common.contacts.participation.evaluator') }}
                                     </span>
                                 </div>
                             </article>

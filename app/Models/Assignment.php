@@ -29,4 +29,9 @@ class Assignment extends Model
     {
         return $this->hasMany(Requirement::class, 'assignment_id');
     }
+
+    public function implementations(): HasMany
+    {
+        return $this->hasMany(Implementation::class);
+    }
 }

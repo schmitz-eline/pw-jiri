@@ -70,7 +70,7 @@ class ProjectSeeder extends Seeder
                     if ($type === 'file') {
                         $path = 'resources/' . Str::uuid() . '.pdf';
 
-                        Storage::disk('public')->put(
+                        Storage::disk(config('filesystems.uploads_disk'))->put(
                             $path,
                             "Document de test : {$resource['name']}\n"
                         );

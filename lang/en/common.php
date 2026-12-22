@@ -78,6 +78,7 @@ return [
             'evaluator' => '{0} Evaluator|{1} Evaluator|[2,*] Evaluators',
             'lead_teacher' => 'Lead teacher',
             'empty_text' => 'No contacts found based on your search.',
+            'validate_role' => 'A contact can’t be both a student and an evaluator for the same exam.',
         ],
         'assignments' => [
             'assignment' => '{0} Assignment|{1} Assignment|[2,*] Assignments',
@@ -98,7 +99,6 @@ return [
         ],
         'actions' => [
             'create_contact' => 'Create the contact',
-            'show_contact' => 'View contact: :full_name',
             'remove_contact' => 'Remove :full_name from the list of :role',
             'add_participant' => 'Add :full_name to :role',
 
@@ -181,6 +181,17 @@ return [
         'unable_save' => 'Unable to save this file.',
     ],
 
+    'evaluation' => [
+        'page_title' => 'Evaluations',
+        'heading' => ':contact_name - :exam_name',
+        'show_contact' => 'Show contact',
+        'show_exam' => 'Show exam',
+        'implementations' => [
+            'belongs_to' => 'Participation must belong to a student.',
+            'same_exam' => 'Participation and assignment must belong to the same exam.',
+        ],
+    ],
+
     'settings' => [
         'page_title' => 'Settings',
     ],
@@ -234,6 +245,7 @@ return [
 
         'chose_file' => 'Chose a file',
         'chose_other_file' => 'Chose another file',
+        'remove_file' => 'Remove this file',
     ],
 
     'form' => [
@@ -301,6 +313,8 @@ return [
         'contact_updated' => 'Contact updated successfully.',
         'contact_deleted' => 'Contact deleted successfully.',
         'delete_contact' => 'Are you sure you want to delete this contact?',
+
+        'evaluation_saved' => 'Evaluation saved successfully.',
     ],
 
     'loading' => 'Loading…',

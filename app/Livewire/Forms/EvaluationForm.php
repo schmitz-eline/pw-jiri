@@ -1,0 +1,200 @@
+<?php
+
+namespace App\Livewire\Forms;
+
+use App\Models\Participation;
+use RuntimeException;
+use Illuminate\Support\Facades\DB;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Livewire\Form;
+use Illuminate\Support\Facades\Storage;
+use Throwable;
+
+class EvaluationForm extends Form
+{
+    public array $implementations = [];
+
+    private const array ALLOWED_RESOURCE_TYPES = [
+        'pdf',
+        'doc', 'docx',
+        'xls', 'xlsx',
+        'ppt', 'pptx',
+        'zip',
+    ];
+
+    public function setParticipation(Participation $participation): void
+    {
+        $this->implementations = [];
+
+        foreach ($participation->implementations as $implementation) {
+            $requirements = [];
+
+            foreach ($implementation->assignment->requirements as $requirement) {
+                $resource = $implementation->resources
+                    ->firstWhere('requirement_id', $requirement->id);
+
+                $requirements[$requirement->id] = [
+                    'url' => $requirement->type === 'link'
+                        ? ($resource?->url ?? '')
+                        : '',
+                    'file' => null,
+                    'remove_file' => false
+                ];
+            }
+
+            $this->implementations[$implementation->id] = ['requirements' => $requirements];
+        }
+    }
+
+    public function rulesFor(Participation $participation): array
+    {
+        $rules = [
+            'implementations' => ['array']
+        ];
+
+        foreach ($participation->implementations as $implementation) {
+            foreach ($implementation->assignment->requirements as $requirement) {
+                $field = "implementations.$implementation->id.requirements.$requirement->id";
+
+                if ($requirement->type === 'link') {
+                    $rules["$field.url"] = [
+                        'nullable',
+                        'url',
+                        'max:2048'
+                    ];
+                }
+
+                if ($requirement->type === 'file') {
+                    $rules["$field.file"] = [
+                        'nullable',
+                        'file',
+                        'mimes:' . implode(',', self::ALLOWED_RESOURCE_TYPES),
+                        'extensions:' . implode(',', self::ALLOWED_RESOURCE_TYPES),
+                        'max:10240'
+                    ];
+                }
+            }
+        }
+        return $rules;
+    }
+
+    public function removeFile(string $implementation_id, string $requirement_id): void
+    {
+        if (!isset($this->implementations[$implementation_id]['requirements'][$requirement_id])) {
+            return;
+        }
+
+        $this->implementations[$implementation_id]['requirements'][$requirement_id]['file'] = null;
+        $this->implementations[$implementation_id]['requirements'][$requirement_id]['remove_file'] = true;
+    }
+
+    /**
+     * @throws Throwable
+     */
+    public function update(Participation $participation): void
+    {
+        $this->validate($this->rulesFor($participation));
+
+        $uploaded_paths = [];
+        $old_paths = [];
+
+        try {
+            DB::transaction(function () use (
+                $participation,
+                &$uploaded_paths,
+                &$old_paths
+            ) {
+                foreach ($participation->implementations as $implementation) {
+                    foreach ($implementation->assignment->requirements as $requirement) {
+                        $data = $this->implementations[$implementation->id]['requirements'][$requirement->id] ?? [];
+
+                        $existing = $implementation->resources
+                            ->where('requirement_id', $requirement->id)
+                            ->first();
+
+                        if ($requirement->type === 'link') {
+                            $url = trim($data['url'] ?? '');
+
+                            if ($url === '') {
+                                $existing?->delete();
+                                continue;
+                            }
+
+                            $values = [
+                                'name' => $requirement->name,
+                                'type' => 'link',
+                                'url' => $url,
+                                'requirement_id' => $requirement->id
+                            ];
+
+                            if ($existing) {
+                                continue;
+                            } else {
+                                $implementation->resources()->create($values);
+                            }
+                            continue;
+                        }
+
+                        if ($requirement->type === 'file') {
+                            $file = $data['file'] ?? null;
+                            $remove_file = $data['remove_file'] ?? false;
+
+                            if ($file instanceof TemporaryUploadedFile) {
+                                $path = $file->store(
+                                    'resources',
+                                    config('filesystems.uploads_disk')
+                                );
+
+                                if (!$path) {
+                                    throw new RuntimeException(__('common.resources.unable_save'));
+                                }
+
+                                $uploaded_paths[] = $path;
+
+                                $old_path = $existing?->type === 'file'
+                                    ? $existing->url
+                                    : null;
+
+                                $values = [
+                                    'name' => $requirement->name,
+                                    'type' => 'file',
+                                    'url' => $path,
+                                    'requirement_id' => $requirement->id
+                                ];
+
+                                if ($existing) {
+                                    continue;
+                                } else {
+                                    $implementation->resources()->create($values);
+                                }
+
+                                if ($old_path && $old_path !== $path) {
+                                    $old_paths[] = $old_path;
+                                }
+                            } elseif ($remove_file && $existing) {
+                                if ($existing->type === 'file' && $existing->url) {
+                                    $old_paths[] = $existing->url;
+                                }
+                                $existing->delete();
+                            }
+                        }
+                    }
+                }
+            });
+        } catch (Throwable $exception) {
+            Storage::disk(config('filesystems.uploads_disk'))->delete($old_paths);
+            throw $exception;
+        }
+
+        if ($old_paths) {
+            Storage::disk(config('filesystems.uploads_disk'))->delete($old_paths);
+        }
+
+        $this->setParticipation(
+            $participation->fresh()->load([
+                'implementations.assignment.requirements',
+                'implementations.resources'
+            ])
+        );
+    }
+}

@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Contact;
 use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Support\Facades\Storage;
 
@@ -20,33 +21,36 @@ class ImageVariants
         return preg_replace('/-\d+$/', '', $filename);
     }
 
-    public static function srcset(?string $path): ?string
+    public static function srcset(Contact $contact): ?string
     {
-        if (!$path || !str_ends_with($path, '.webp')) {
+        if (!$contact->photo || !str_ends_with($contact->photo, '.webp')) {
             return null;
         }
 
         $storage = self::storage();
-        $identifier = self::identifier($path);
+        $identifier = self::identifier($contact->photo);
         $variants = [];
 
-        foreach ($storage->files('contact-photos') as $file) {
-            if (!preg_match(
-                '/^' . preg_quote($identifier, '/') . '-(\d+)\.webp$/',
-                basename($file),
-                $matches
-            )) {
+        foreach (self::WIDTHS as $width) {
+            $path = "contact-photos/$identifier-$width.webp";
+
+            if (!$storage->exists($path)) {
                 continue;
             }
-            $width = (int)$matches[1];
-            $variants[$width] = $storage->url($file) . " {$width}w";
+
+            $variants[$width] = route(
+                'contacts.photo',
+                [
+                    'contact' => $contact,
+                    'width' => $width
+                ]
+            ) . " {$width}w";
         }
 
         if (empty($variants)) {
             return null;
         }
 
-        ksort($variants);
         return implode(', ', $variants);
     }
 
