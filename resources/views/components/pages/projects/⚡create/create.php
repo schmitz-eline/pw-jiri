@@ -29,6 +29,11 @@ class extends Component {
         $this->form->removeResource($index);
     }
 
+    public function removeResourceFile(int $index): void
+    {
+        $this->form->removeResourceFile($index);
+    }
+
     public function save(): void
     {
         $project = $this->form->store();

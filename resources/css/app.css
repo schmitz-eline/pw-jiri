@@ -257,7 +257,7 @@
 
     .exams__list,
     .projects__list {
-        @apply grid grid-cols-[repeat(auto-fill,340px)] gap-5
+        @apply grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-5
     }
 
     .resources__list {

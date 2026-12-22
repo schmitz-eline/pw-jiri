@@ -33,6 +33,7 @@ trait InteractsWithResources
             'url' => '',
             'file' => null,
             'saved_type' => null,
+            'remove_file' => false
         ];
     }
 
@@ -81,7 +82,8 @@ trait InteractsWithResources
 
             $hasExistingFile = $existing
                 && $existing->type === 'file'
-                && !empty($existing->url);
+                && !empty($existing->url)
+                && !($resource['remove_file'] ?? false);
 
             $rules["resources.$index.file"] = [
                 $hasExistingFile ? 'nullable' : 'required',
@@ -123,6 +125,7 @@ trait InteractsWithResources
                 'url' => $resource->url,
                 'file' => null,
                 'saved_type' => $resource->type,
+                'remove_file' => false
             ])
             ->toArray();
     }
@@ -130,7 +133,7 @@ trait InteractsWithResources
     protected function syncResources(
         HasResources $model,
         array        &$uploadedPaths,
-        array        &$oldPaths
+        array        &$old_paths
     ): void
     {
         $keptIds = collect($this->resources)
@@ -145,7 +148,7 @@ trait InteractsWithResources
                 ->get() as $resource
         ) {
             if ($resource->type === 'file') {
-                $oldPaths[] = $resource->url;
+                $old_paths[] = $resource->url;
             }
 
             $resource->delete();
@@ -169,7 +172,7 @@ trait InteractsWithResources
             $type = $resource['type'];
             $file = $resource['file'] ?? null;
 
-            $oldPath = $existing?->type === 'file'
+            $old_path = $existing?->type === 'file'
                 ? $existing->url
                 : null;
 
@@ -189,7 +192,9 @@ trait InteractsWithResources
 
                 $uploadedPaths[] = $url;
             } else {
-                $url = $oldPath;
+                $url = ($resource['remove_file'] ?? false)
+                    ? null
+                    : $old_path;
             }
 
             $data = [
@@ -204,20 +209,30 @@ trait InteractsWithResources
                 $model->resources()->create($data);
             }
 
-            if ($oldPath && $oldPath !== $url) {
-                $oldPaths[] = $oldPath;
+            if ($old_path && $old_path !== $url) {
+                $old_paths[] = $old_path;
             }
         }
     }
 
+    public function removeResourceFile(int $index): void
+    {
+        if (!isset($this->resources[$index])) {
+            return;
+        }
+
+        $this->resources[$index]['file'] = null;
+        $this->resources[$index]['remove_file'] = true;
+    }
+
     protected function deleteResources(
         HasResources $model,
-        array        &$oldPaths
+        array        &$old_paths
     ): void
     {
         foreach ($model->resources as $resource) {
             if ($resource->type === 'file') {
-                $oldPaths[] = $resource->url;
+                $old_paths[] = $resource->url;
             }
 
             $resource->delete();

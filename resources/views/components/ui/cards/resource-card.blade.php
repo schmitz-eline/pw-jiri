@@ -10,9 +10,12 @@
 
     $uploaded_file = $resource['file'] ?? null;
 
+    $remove_file = $resource['remove_file'] ?? false;
+
     $existing_file = (
         ($resource['saved_type'] ?? null) === 'file'
         && ($resource['type'] ?? null) === 'file'
+        && !$remove_file
     )
         ? ($resource['url'] ?? null)
         : null;
@@ -122,6 +125,15 @@
                                 @else
                                     <span>{{ __('common.resources.selected_file') }}</span>
                                 @endif
+                                <button
+                                    type="button"
+                                    wire:click="removeResourceFile({{ $idx }})"
+                                    aria-label="{{ __('common.actions.remove_file') }}"
+                                    title="{{ __('common.actions.remove_file') }}"
+                                    class="cursor-pointer"
+                                >
+                                    <x-icons.close width="20" height="20" color="var(--color-error)"/>
+                                </button>
                             </div>
                         @endif
                     </div>

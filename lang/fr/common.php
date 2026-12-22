@@ -245,6 +245,7 @@ return [
 
         'chose_file' => 'Choisir un fichier',
         'chose_other_file' => 'Choisir un autre fichier',
+        'remove_file' => 'Retirer ce fichier',
     ],
 
     'form' => [
@@ -312,6 +313,8 @@ return [
         'contact_updated' => 'Contact mis à jour avec succès.',
         'contact_deleted' => 'Contact supprimé avec succès.',
         'delete_contact' => 'Voulez-vous vraiment supprimer ce contact ?',
+
+        'evaluation_saved' => 'Évaluation enregistrée avec succès.',
     ],
 
     'loading' => 'Chargement…',

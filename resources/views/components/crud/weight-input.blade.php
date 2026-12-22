@@ -42,6 +42,7 @@
                     max="100"
                     step="1"
                     wire:model.blur.live="{{ $model }}"
+                    required
                     placeholder="0"
                     class="w-20"
                 >
@@ -67,6 +68,7 @@
                 </div>
             </div>
             <span class="text-xl text-ash-brown font-semibold"> %</span>
+            <span class="text-xl text-shadow-grey font-semibold"> *</span>
         </div>
     </div>
 </div>

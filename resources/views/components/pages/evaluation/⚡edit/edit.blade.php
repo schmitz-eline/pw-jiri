@@ -30,12 +30,21 @@
             {{ trans_choice('common.exams.assignments.assignment', count($participation->implementations)) }} ({{ $participation->implementations->count() }})
         </h2>
 
-        <ul class="flex flex-col gap-5">
-            @foreach($participation->implementations as $index => $implementation)
-                <li wire:key="implementation-{{ $implementation['id'] }}">
-                    {{ $implementation->assignment->project->name }}
-                </li>
-            @endforeach
-        </ul>
+        <x-crud.form wire_submit="save">
+            <ul class="flex flex-col gap-5">
+                @foreach($participation->implementations as $index => $implementation)
+                    <li wire:key="implementation-{{ $implementation['id'] }}">
+                        <x-crud.evaluation.implementation-card
+                            :idx="$index"
+                            :implementation="$implementation"
+                        />
+                    </li>
+                @endforeach
+            </ul>
+
+            <x-form.submit-btn class="btn--default self-end">
+                {{ __('common.actions.save') }}
+            </x-form.submit-btn>
+        </x-crud.form>
     </section>
 </main>
