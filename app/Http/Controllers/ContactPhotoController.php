@@ -23,19 +23,23 @@ class ContactPhotoController extends Controller
 
         $path = $contact->photo;
 
-        $identifier = preg_replace('/-\d+$/', '', pathinfo($path, PATHINFO_FILENAME));
-
-        $variant_path = "contact-photos/$identifier-$width.webp";
-
         $disk = Storage::disk(config('filesystems.uploads_disk'));
 
-        abort_unless($disk->exists($variant_path), 404);
+        if (str_ends_with($path, '.webp')) {
+            $identifier = preg_replace('/-\d+$/', '', pathinfo($path, PATHINFO_FILENAME));
+            $variant_path = "contact-photos/$identifier-$width.webp";
+            if ($disk->exists($variant_path)) {
+                $path = $variant_path;
+            }
+        }
+
+        abort_unless($disk->exists($path), 404);
 
         return $disk->response(
-            $variant_path,
+            $path,
             null,
             [
-                'Content-Type' => 'image/webp',
+                'Content-Type' => $disk->mimeType($path),
                 'Cache-Control' => 'private, no-store'
             ]
         );

@@ -28,16 +28,12 @@
 
 <div class="crud-field">
     <div class="crud-field__content">
-        @if($photo || $current_photo)
+        @if($src)
             <div class="relative w-fit">
                 <figure class="w-60 rounded-lg overflow-hidden">
                     {{-- TODO: Ajouter les autres sizes --}}
                     <img
                         src="{{ $src }}"
-                        @if($srcset)
-                            srcset="{{ $srcset }}"
-                            sizes="240px"
-                        @endif
                         alt=""
                         class="block w-full h-auto"
                     />

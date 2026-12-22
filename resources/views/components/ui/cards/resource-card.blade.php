@@ -25,8 +25,10 @@
 
     $extension = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
 
-    $download_url = $existing_file
-        ? route('resources.download', $resource)
+    $resource_id = $resource['id'] ?? null;
+
+    $download_url = $existing_file && $resource_id
+        ? route('resources.download', $resource_id)
         : null;
 @endphp
 
