@@ -15,6 +15,11 @@ return new class extends Migration {
 
             $table->uuidMorphs('resourceable');
 
+            $table->foreignUuid('requirement_id')
+                ->nullable()
+                ->constrained('requirements')
+                ->nullOnDelete();
+
             $table->timestamps();
 
             $table->unique(['resourceable_id', 'resourceable_type', 'name']);
