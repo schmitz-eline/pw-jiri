@@ -97,12 +97,6 @@ return [
             'invalid_id' => 'Identifiant de livrable invalide.',
             'already_used' => 'Ce nom de livrable est déjà utilisé dans ce devoir.',
         ],
-        'implementations' => [
-            'belongs_to' => 'La participation doit appartenir à un étudiant.',
-            'same_exam' => 'La participation et le devoir doivent concerner le même examen.',
-            'page_title' => 'Implémentations',
-            'heading' => ':contact_name - :exam_name',
-        ],
         'actions' => [
             'create_contact' => 'Créer le contact',
             'remove_contact' => 'Retirer :full_name de la liste d’:role',
@@ -185,6 +179,17 @@ return [
         'already_used' => 'Ce nom de ressource est déjà utilisé dans ce projet.',
         'invalid_id' => 'Identifiant de ressource invalide.',
         'unable_save' => 'Impossible de stocker le fichier.',
+    ],
+
+    'evaluation' => [
+        'page_title' => 'Évaluations',
+        'heading' => ':contact_name - :exam_name',
+        'show_contact' => 'Voir le contact',
+        'show_exam' => 'Voir l’épreuve',
+        'implementations' => [
+            'belongs_to' => 'La participation doit appartenir à un étudiant.',
+            'same_exam' => 'La participation et le devoir doivent concerner le même examen.',
+        ],
     ],
 
     'settings' => [

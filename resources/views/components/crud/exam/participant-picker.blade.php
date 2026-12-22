@@ -14,7 +14,7 @@
     $add_method = $participant_role === 'student' ? 'addStudent' : 'addEvaluator';
     $remove_method = $participant_role === 'student' ? 'removeStudent' : 'removeEvaluator';
 
-    $role = $participant_role === 'student' ? __('common.exams.participants.students') : __('common.exams.participants.evaluators');
+    $role = $participant_role === 'student' ? __(mb_strtolower(trans_choice('common.exams.participants.student', 2), 'UTF-8')) : __(mb_strtolower(trans_choice('common.exams.participants.evaluator', 2), 'UTF-8'));
 @endphp
 
 <section
@@ -177,7 +177,7 @@
                     @if($participant_role === 'student')
                         @if(!empty($this->form->exam) && !empty($contact['participation_id']))
                             <a
-                                href="{{ route('participations.edit', ['exam' => $this->form->exam->id, 'participation' => $contact['participation_id']]) }}"
+                                href="{{ route('evaluation.edit', ['exam' => $this->form->exam->id, 'participation' => $contact['participation_id']]) }}"
                                 wire:navigate
                                 title="{{ __('common.contacts.participation.show_participation', ['contact_name' => $contact['full_name'], 'exam_name' => $this->form->exam->name]) }}"
                                 aria-label="{{ __('common.contacts.participation.show_participation', ['contact_name' => $contact['full_name'], 'exam_name' => $this->form->exam->name]) }}"
@@ -189,12 +189,13 @@
                         @endif
                     @elseif($participant_role === 'evaluator')
                         {{-- TODO: bouton pour ouvrir un drawer pour mettre un commentaire éventuel de l’évaluateur pour l’examen --}}
+                        <span>{{ $contact['full_name'] }}</span>
                     @endif
                     <button
                         type="button"
                         wire:click="{{ $remove_method }}('{{ $contact['id'] }}')"
-                        aria-label="{{ __('common.exams.actions.remove_contact', ['full_name' => $contact['full_name'], 'role' => mb_strtolower($role, 'UTF-8')]) }}"
-                        title="{{ __('common.exams.actions.remove_contact', ['full_name' => $contact['full_name'], 'role' => mb_strtolower($role, 'UTF-8')]) }}"
+                        aria-label="{{ __('common.exams.actions.remove_contact', ['full_name' => $contact['full_name'], 'role' => $role]) }}"
+                        title="{{ __('common.exams.actions.remove_contact', ['full_name' => $contact['full_name'], 'role' => $role]) }}"
                         class="cursor-pointer w-fit"
                     >
                         <x-icons.close width="20" height="20" color="var(--color-error)"/>

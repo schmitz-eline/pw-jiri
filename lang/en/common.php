@@ -97,12 +97,6 @@ return [
             'invalid_id' => 'Invalid requirement id.',
             'already_used' => 'This requirement name is already used in this assignment.',
         ],
-        'implementations' => [
-            'belongs_to' => 'Participation must belong to a student.',
-            'same_exam' => 'Participation and assignment must belong to the same exam.',
-            'page_title' => 'Implementations',
-            'heading' => ':contact_name - :exam_name',
-        ],
         'actions' => [
             'create_contact' => 'Create the contact',
             'remove_contact' => 'Remove :full_name from the list of :role',
@@ -185,6 +179,17 @@ return [
         'already_used' => 'This resource name is already used in this project.',
         'invalid_id' => 'Invalide resource id.',
         'unable_save' => 'Unable to save this file.',
+    ],
+
+    'evaluation' => [
+        'page_title' => 'Evaluations',
+        'heading' => ':contact_name - :exam_name',
+        'show_contact' => 'Show contact',
+        'show_exam' => 'Show exam',
+        'implementations' => [
+            'belongs_to' => 'Participation must belong to a student.',
+            'same_exam' => 'Participation and assignment must belong to the same exam.',
+        ],
     ],
 
     'settings' => [

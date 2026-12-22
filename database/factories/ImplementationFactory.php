@@ -23,11 +23,11 @@ class ImplementationFactory extends Factory
     ): static
     {
         if ($participation->role !== Participation::ROLE_STUDENT) {
-            throw new InvalidArgumentException(__('common.exams.implementations.belongs_to'));
+            throw new InvalidArgumentException(__('common.evaluation.implementations.belongs_to'));
         }
 
         if ($participation->exam_id !== $assignment->exam_id) {
-            throw new InvalidArgumentException(__('common.exams.implementations.same_exam'));
+            throw new InvalidArgumentException(__('common.evaluation.implementations.same_exam'));
         }
 
         return $this->state(fn() => [

@@ -15,7 +15,7 @@
                     @php
                         $is_student = $exam->pivot->role === Participation::ROLE_STUDENT;
                         $href = $is_student
-                            ? route('participations.edit', ['exam' => $exam->id, 'participation' => $exam->pivot->id])
+                            ? route('evaluation.edit', ['exam' => $exam->id, 'participation' => $exam->pivot->id])
                             : route('exams.edit', $exam);
                         $aria_label = $is_student
                             ? __('common.contacts.participation.show_participation', ['contact_name' => mb_strtoupper($contact->last_name, 'UTF-8') . ' ' . $contact->first_name, 'exam_name' => $exam->name])
