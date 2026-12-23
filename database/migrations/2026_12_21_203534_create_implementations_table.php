@@ -11,6 +11,7 @@ return new class extends Migration {
             $table->uuid('id')->primary();
             $table->foreignUuid('participation_id')->constrained('participations')->cascadeOnDelete();
             $table->foreignUuid('assignment_id')->constrained('assignments')->cascadeOnDelete();
+            $table->boolean('is_exempt')->default(false);
             $table->timestamps();
 
             $table->unique(['participation_id', 'assignment_id']);

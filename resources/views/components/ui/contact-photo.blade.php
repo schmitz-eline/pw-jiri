@@ -11,6 +11,7 @@
 
 <figure class="w-50 max-h-50 rounded-lg overflow-hidden">
     @if($src)
+        {{-- TODO: Ajouter srcset et sizes --}}
         <img
             src="{{ $src }}"
             alt=""

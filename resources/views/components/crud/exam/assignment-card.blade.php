@@ -2,12 +2,18 @@
 
 <section
     class="bg-white shadow-[2px_2px_4px_rgba(45,38,35,0.25)] border-pale-oak border-2 rounded-lg flex flex-col gap-10"
-    x-data="{ open: false }"
+    x-data="{
+        open: false,
+        expand: @js(__('common.actions.expand_acc')),
+        collapse: @js(__('common.actions.collapse_acc'))
+    }"
 >
     <div class="flex items-center pr-4">
         <button
             type="button"
             class="flex items-center w-full gap-3 cursor-pointer p-4"
+            :aria-label="open ? collapse : expand"
+            :title="open ? collapse : expand"
             @click="open = !open"
             :aria-expanded="open.toString()"
             aria-controls="assignment-{{ $assignment['id'] }}-content"
