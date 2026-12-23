@@ -187,6 +187,8 @@ return [
         'show_exam' => 'Voir l’épreuve',
         'exempt' => 'Dispenser',
         'exempted' => 'Dispensé·e',
+        'missing' => 'Déclarer non remis',
+        'missing_submission' => 'Non remis',
         'implementations' => [
             'belongs_to' => 'La participation doit appartenir à un étudiant.',
             'same_exam' => 'La participation et le devoir doivent concerner le même examen.',

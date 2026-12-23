@@ -185,8 +185,10 @@ return [
         'page_title' => 'Evaluation',
         'show_contact' => 'Show contact',
         'show_exam' => 'Show exam',
-        'exempt' => 'Dispenser',
-        'exempted' => 'Dispensé·e',
+        'exempt' => 'Exempt',
+        'exempted' => 'Exempted',
+        'missing' => 'Declare not handed in',
+        'missing_submission' => 'Not handed in',
         'implementations' => [
             'belongs_to' => 'Participation must belong to a student.',
             'same_exam' => 'Participation and assignment must belong to the same exam.',

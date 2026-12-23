@@ -23,4 +23,9 @@ class Requirement extends Model
     {
         return $this->hasMany(Resource::class);
     }
+
+    public function submissions(): HasMany
+    {
+        return $this->hasMany(Submission::class);
+    }
 }
