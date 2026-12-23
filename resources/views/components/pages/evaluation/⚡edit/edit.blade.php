@@ -1,29 +1,44 @@
 <main class="app__main-content">
-    <div class="flex flex-col gap-10">
-        <h1 class="primary-title">
-            {{ __('common.evaluation.heading', ['contact_name' => mb_strtoupper($participation->contact->last_name, 'UTF-8') . ' ' . $participation->contact->first_name, 'exam_name' => $exam->name]) }}
-        </h1>
+    <h1 class="primary-title">
+        {{ __('common.evaluation.page_title') }}
+    </h1>
 
-        <div class="flex items-center gap-5">
+    <header class="flex gap-10 text-ash-brown text-xl font-semibold">
+        <x-ui.contact-photo :contact="$participation->contact"/>
+        <section class="flex flex-col gap-5">
+            <h2 class="text-shadow-grey text-[28px] font-black">
+                {{ mb_strtoupper($participation->contact->last_name, 'UTF-8') }} {{ $participation->contact->first_name }}
+            </h2>
             <a
                 href="{{ route('contacts.edit', $participation->contact) }}"
                 wire:navigate
-                class="btn btn--default"
+                class="underline w-fit"
             >
-                <x-icons.contacts width="16" height="14" color="var(--color-linen)"/>
                 {{ __('common.evaluation.show_contact') }}
             </a>
+        </section>
 
+        <section class="flex flex-col gap-5">
+            <h2 class="text-shadow-grey text-[28px] font-black">
+                {{ $exam->name }}
+            </h2>
+            <p class="flex items-center gap-3">
+                <x-icons.date width="16" height="16" color="var(--color-ash-brown)"/>
+                <span>{{ $exam->date->translatedFormat('j F Y') }}</span>
+            </p>
+            <p class="flex items-center gap-3">
+                <x-icons.time width="16" height="16" color="var(--color-ash-brown)"/>
+                <span>{{ $exam->start_time->format('H\hi') }} - {{ $exam->end_time->format('H\hi') }}</span>
+            </p>
             <a
                 href="{{ route('exams.edit', $exam) }}"
                 wire:navigate
-                class="btn btn--default"
+                class="underline w-fit"
             >
-                <x-icons.date width="16" height="16" color="var(--color-linen)"/>
                 {{ __('common.evaluation.show_exam') }}
             </a>
-        </div>
-    </div>
+        </section>
+    </header>
 
     <section class="flex flex-col gap-5">
         <h2 class="secondary-title">
