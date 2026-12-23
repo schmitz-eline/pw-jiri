@@ -33,7 +33,8 @@ class extends Component {
             'contact',
             'implementations.assignment.project.resources',
             'implementations.assignment.requirements',
-            'implementations.resources'
+            'implementations.resources',
+            'implementations.submissions'
         ]);
 
         $this->form->setParticipation($this->participation);
@@ -55,7 +56,8 @@ class extends Component {
         $this->participation->load([
             'implementations.assignment.project',
             'implementations.assignment.requirements',
-            'implementations.resources'
+            'implementations.resources',
+            'implementations.submissions'
         ]);
 
         $this->dispatch(

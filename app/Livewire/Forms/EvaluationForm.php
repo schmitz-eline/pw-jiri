@@ -33,7 +33,11 @@ class EvaluationForm extends Form
                 $resource = $implementation->resources
                     ->firstWhere('requirement_id', $requirement->id);
 
+                $submission = $implementation->submissions
+                    ->firstWhere('requirement_id', $requirement->id);
+
                 $requirements[$requirement->id] = [
+                    'is_missing' => $submission?->is_missing ?? false,
                     'url' => $requirement->type === 'link'
                         ? ($resource?->url ?? '')
                         : '',
@@ -71,6 +75,17 @@ class EvaluationForm extends Form
 
             foreach ($implementation->assignment->requirements as $requirement) {
                 $field = "implementations.$implementation->id.requirements.$requirement->id";
+
+                $rules["$field.is_missing"] = [
+                    'required',
+                    'boolean'
+                ];
+
+                $is_missing = $this->implementations[$implementation->id]['requirements'][$requirement->id]['is_missing'] ?? false;
+
+                if ($is_missing) {
+                    continue;
+                }
 
                 if ($requirement->type === 'link') {
                     $rules["$field.url"] = [
@@ -131,6 +146,17 @@ class EvaluationForm extends Form
 
                     foreach ($implementation->assignment->requirements as $requirement) {
                         $data = $this->implementations[$implementation->id]['requirements'][$requirement->id] ?? [];
+
+                        $is_missing = $data['is_missing'] ?? false;
+
+                        $implementation->submissions()->updateOrCreate(
+                            ['requirement_id' => $requirement->id],
+                            ['is_missing' => $is_missing]
+                        );
+
+                        if ($is_missing) {
+                            continue;
+                        }
 
                         $existing = $implementation->resources
                             ->where('requirement_id', $requirement->id)
@@ -217,7 +243,8 @@ class EvaluationForm extends Form
         $this->setParticipation(
             $participation->fresh()->load([
                 'implementations.assignment.requirements',
-                'implementations.resources'
+                'implementations.resources',
+                'implementations.submissions'
             ])
         );
     }

@@ -37,14 +37,10 @@
                 </h3>
             </button>
 
-            <label
-                for="{{ $implementation->id }}-exempt"
-                class="flex items-center gap-2 cursor-pointer text-ash-brown leading-none"
-            >
+            <label class="flex items-center gap-2 cursor-pointer text-ash-brown leading-none">
                 {{ __('common.evaluation.exempt') }}
                 <input
                     type="checkbox"
-                    id="{{ $implementation->id }}-exempt"
                     wire:model.live="{{ $field }}"
                     class="cursor-pointer w-5 h-5 rounded-lg border-3 border-ash-brown form-checkbox focus:ring-ash-brown text-ash-brown"
                 >
