@@ -185,6 +185,8 @@ return [
         'page_title' => 'Evaluation',
         'show_contact' => 'Show contact',
         'show_exam' => 'Show exam',
+        'exempt' => 'Dispenser',
+        'exempted' => 'Dispensé·e',
         'implementations' => [
             'belongs_to' => 'Participation must belong to a student.',
             'same_exam' => 'Participation and assignment must belong to the same exam.',
@@ -241,6 +243,10 @@ return [
         'remove_contact' => 'Remove this contact',
 
         'close_drawer' => 'Close creation form',
+        'expand_acc' => 'Expand accordion',
+        'collapse_acc' => 'Collapse accordion',
+        'expand_select' => 'Show options',
+        'collapse_select' => 'Hide options',
 
         'chose_file' => 'Chose a file',
         'chose_other_file' => 'Chose another file',
@@ -287,7 +293,7 @@ return [
             'exam_name' => 'New exam',
             'project_name' => 'New project',
             'project_desc' => 'A short description of the project.',
-            'resource_name' => 'Documentation',
+            'resource_name' => 'GitHub repository',
             'resource_url' => 'https://laravel.com/php/docs',
         ]
     ],

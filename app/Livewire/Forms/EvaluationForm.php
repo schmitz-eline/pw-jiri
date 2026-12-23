@@ -42,7 +42,10 @@ class EvaluationForm extends Form
                 ];
             }
 
-            $this->implementations[$implementation->id] = ['requirements' => $requirements];
+            $this->implementations[$implementation->id] = [
+                'is_exempt' => $implementation->is_exempt,
+                'requirements' => $requirements
+            ];
         }
     }
 
@@ -53,6 +56,19 @@ class EvaluationForm extends Form
         ];
 
         foreach ($participation->implementations as $implementation) {
+            $field = "implementations.$implementation->id";
+
+            $rules["$field.is_exempt"] = [
+                'required',
+                'boolean'
+            ];
+
+            $is_exempt = $this->implementations[$implementation->id]['is_exempt'] ?? false;
+
+            if ($is_exempt) {
+                continue;
+            }
+
             foreach ($implementation->assignment->requirements as $requirement) {
                 $field = "implementations.$implementation->id.requirements.$requirement->id";
 
@@ -105,6 +121,14 @@ class EvaluationForm extends Form
                 &$old_paths
             ) {
                 foreach ($participation->implementations as $implementation) {
+                    $is_exempt = $this->implementations[$implementation->id]['is_exempt'] ?? false;
+
+                    $implementation->update(['is_exempt' => $is_exempt]);
+
+                    if ($is_exempt) {
+                        continue;
+                    }
+
                     foreach ($implementation->assignment->requirements as $requirement) {
                         $data = $this->implementations[$implementation->id]['requirements'][$requirement->id] ?? [];
 

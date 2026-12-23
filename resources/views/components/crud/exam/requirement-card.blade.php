@@ -50,7 +50,12 @@
                 </label>
                 <div
                     class="relative"
-                    x-data="{ open: false, justChanged: false }"
+                    x-data="{
+                        open: false,
+                        justChanged: false,
+                        expand: @js(__('common.actions.expand_select')),
+                        collapse: @js(__('common.actions.collapse_select'))
+                    }"
                     @click.outside="open = false"
                     wire:ignore.self
                 >
@@ -59,6 +64,8 @@
                         wire:model.live="{{ $field }}.type"
                         required
                         class="bg-pale-oak text-ash-brown text-xl font-semibold rounded-lg p-2 w-full cursor-pointer appearance-none"
+                        :aria-label="open ? collapse : expand"
+                        :title="open ? collapse : expand"
                         @click="if (!justChanged) open = !open"
                         @change="open = false; justChanged = true; setTimeout(() => justChanged = false, 150)"
                         @blur="open = false"

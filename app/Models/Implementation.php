@@ -9,10 +9,17 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
-#[Fillable(['participation_id', 'assignment_id'])]
+#[Fillable(['participation_id', 'assignment_id', 'is_exempt'])]
 class Implementation extends Model
 {
     use HasFactory, HasUuids;
+
+    protected function casts(): array
+    {
+        return [
+            'is_exempt' => 'boolean'
+        ];
+    }
 
     public function participation(): BelongsTo
     {

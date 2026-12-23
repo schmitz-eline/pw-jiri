@@ -31,7 +31,7 @@
         @if($src)
             <div class="relative w-fit">
                 <figure class="w-60 rounded-lg overflow-hidden">
-                    {{-- TODO: Ajouter les autres sizes --}}
+                    {{-- TODO: Ajouter srcset et sizes --}}
                     <img
                         src="{{ $src }}"
                         alt=""

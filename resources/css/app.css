@@ -1,4 +1,7 @@
 @import 'tailwindcss';
+@plugin "@tailwindcss/forms"{
+    strategy: class;
+}
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -67,6 +70,10 @@
 
     :focus-visible, input:focus {
         @apply outline-3 outline-icy-aqua
+    }
+
+    input[type="checkbox"]:focus:not(:focus-visible) {
+        @apply outline-none ring-0 ring-offset-0
     }
 
     input[type='number']::-webkit-inner-spin-button,
