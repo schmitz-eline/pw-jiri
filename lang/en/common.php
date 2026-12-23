@@ -182,8 +182,7 @@ return [
     ],
 
     'evaluation' => [
-        'page_title' => 'Evaluations',
-        'heading' => ':contact_name - :exam_name',
+        'page_title' => 'Evaluation',
         'show_contact' => 'Show contact',
         'show_exam' => 'Show exam',
         'implementations' => [
