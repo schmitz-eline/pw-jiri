@@ -37,19 +37,10 @@ class AssignmentSeeder extends Seeder
                 return;
             }
 
-            $weight = intdiv(100, $count);
-            $remainder = 100 % $count;
-
-            foreach ($projects as $index => $project) {
-                $assignment_weight = $weight;
-
-                if ($index === $count - 1) {
-                    $assignment_weight += $remainder;
-                }
-
+            foreach ($projects as $project) {
                 $exam->assignments()->firstOrCreate(
                     ['project_id' => $project->id],
-                    ['weight' => $assignment_weight]
+                    ['coefficient' => 1]
                 );
             }
         });

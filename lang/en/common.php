@@ -83,13 +83,12 @@ return [
         'assignments' => [
             'assignment' => '{0} Assignment|{1} Assignment|[2,*] Assignments',
             'empty_text' => 'No projects found based on your search.',
-            'weight' => [
-                'must_not_exceed' => 'Weighting must not exceed 100%',
-                'weight' => 'Weight:',
-                'total' => 'Assignments total weighting',
-                'weight_of' => 'Weighting of :assignment_name',
-                'increase' => 'Increase weighting',
-                'decrease' => 'Decrease weighting',
+            'coeff' => [
+                'coeff' => 'Coefficient',
+                'coeff_of' => 'Coefficient of :assignment_name',
+                'increase' => 'Increase coefficient',
+                'decrease' => 'Decrease coefficient',
+                'explain' => 'By default, each assignment has a coefficient of 1. You can enter values up to 10 to give them higher importance.',
             ],
         ],
         'requirements' => [

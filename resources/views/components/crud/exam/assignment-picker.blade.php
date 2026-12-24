@@ -5,13 +5,17 @@
 ])
 
 @php
+    use App\Services\AssignmentWeights;
+
     $id = 'search-assignment';
     $search_model = 'assignments_search';
     $available_assignments = $this->availableAssignments;
     $add_method = 'addProject';
     $remove_method = 'removeProject';
-    $total_weight = collect($selected_projects)
-        ->sum(fn($assignment) => (int) ($assignment['weight'] ?? 0));
+
+    $percentages = AssignmentWeights::percentages(
+        collect($selected_projects)
+    );
 @endphp
 
 <section
@@ -95,12 +99,9 @@
                     <x-icons.search width="20" height="20" color="var(--color-dusty-taupe)"/>
                 </div>
 
-                @if(!empty($selected_projects))
-                    <x-crud.weight-progress
-                        :total="$total_weight"
-                        error_key="form.assignments"
-                    />
-                @endif
+                <p class="explain">
+                    {{ __('common.exams.assignments.coeff.explain') }}
+                </p>
 
                 @if(strlen(trim($this->{$search_model})) >= 2 && $available_assignments->isNotEmpty())
                     <ul
@@ -170,6 +171,7 @@
                     <x-crud.exam.assignment-card
                         :idx="$index"
                         :assignment="$assignment"
+                        :percentage="$percentages[$assignment['id']] ?? 0"
                     />
                 </li>
             @endforeach

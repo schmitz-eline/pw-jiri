@@ -83,13 +83,12 @@ return [
         'assignments' => [
             'assignment' => '{0} Projet à évaluer|{1} Projet à évaluer|[2,*] Projets à évaluer',
             'empty_text' => 'Aucun projet ne correspond à votre recherche.',
-            'weight' => [
-                'must_not_exceed' => 'La pondération ne peut pas dépasser 100%.',
-                'weight' => 'Pondération :',
-                'total' => 'Pondération totale des devoirs',
-                'weight_of' => 'Pondération de :assignment_name',
-                'increase' => 'Augmenter la pondération',
-                'decrease' => 'Diminuer la pondération',
+            'coeff' => [
+                'coeff' => 'Coefficient',
+                'coeff_of' => 'Coefficient de :assignment_name',
+                'increase' => 'Augmenter le coefficient',
+                'decrease' => 'Diminuer le coefficient',
+                'explain' => 'Par défaut, chaque projet a un coefficient de 1. Vous pouvez entrer des valeurs jusqu’à 10 pour leur donner plus d’importance.',
             ],
         ],
         'requirements' => [
