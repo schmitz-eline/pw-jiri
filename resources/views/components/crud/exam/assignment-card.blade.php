@@ -1,4 +1,8 @@
-@props(['idx', 'assignment'])
+@props([
+    'idx',
+    'assignment',
+    'percentage' => 0
+])
 
 <section
     class="bg-white shadow-[2px_2px_4px_rgba(45,38,35,0.25)] border-pale-oak border-2 rounded-lg flex flex-col gap-10"
@@ -34,11 +38,15 @@
             </div>
         </button>
 
-        <x-crud.coeff-input
-            id="assignment-{{ $assignment['id'] }}-coefficient"
-            :label="__('common.exams.assignments.coeff.coeff_of', ['assignment_name' => $assignment['name']])"
-            model="form.assignments.{{ $idx }}.coefficient"
-        />
+        <div class="flex items-center gap-3 mr-10 text-shadow-grey text-xl font-semibold">
+            <span>{{ __('common.exams.assignments.coeff.coeff') }} *</span>
+            <x-crud.coeff-input
+                id="assignment-{{ $assignment['id'] }}-coefficient"
+                :label="__('common.exams.assignments.coeff.coeff_of', ['assignment_name' => $assignment['name']])"
+                model="form.assignments.{{ $idx }}.coefficient"
+            />
+            <span class="text-ash-brown">{{ number_format($percentage) }} %</span>
+        </div>
 
         <button
             type="button"

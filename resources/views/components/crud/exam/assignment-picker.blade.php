@@ -5,11 +5,17 @@
 ])
 
 @php
+    use App\Services\AssignmentWeights;
+
     $id = 'search-assignment';
     $search_model = 'assignments_search';
     $available_assignments = $this->availableAssignments;
     $add_method = 'addProject';
     $remove_method = 'removeProject';
+
+    $percentages = AssignmentWeights::percentages(
+        collect($selected_projects)
+    );
 @endphp
 
 <section
@@ -165,6 +171,7 @@
                     <x-crud.exam.assignment-card
                         :idx="$index"
                         :assignment="$assignment"
+                        :percentage="$percentages[$assignment['id']] ?? 0"
                     />
                 </li>
             @endforeach
