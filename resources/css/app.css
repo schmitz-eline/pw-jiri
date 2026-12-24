@@ -44,6 +44,10 @@
         @apply font-semibold text-[28px] text-ash-brown
     }
 
+    .explain {
+        @apply text-ash-brown text-[14px] font-semibold leading-[1.4]
+    }
+
     .btn {
         @apply font-semibold text-xl px-3 py-2 rounded-sm w-fit cursor-pointer flex gap-3 items-center
     }

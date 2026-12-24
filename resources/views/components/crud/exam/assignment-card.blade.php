@@ -34,10 +34,10 @@
             </div>
         </button>
 
-        <x-crud.weight-input
-            id="assignment-{{ $assignment['id'] }}-weight"
-            :label="__('common.exams.assignments.weight.weight_of', ['assignment_name' => $assignment['name']])"
-            model="form.assignments.{{ $idx }}.weight"
+        <x-crud.coeff-input
+            id="assignment-{{ $assignment['id'] }}-coefficient"
+            :label="__('common.exams.assignments.coeff.coeff_of', ['assignment_name' => $assignment['name']])"
+            model="form.assignments.{{ $idx }}.coefficient"
         />
 
         <button

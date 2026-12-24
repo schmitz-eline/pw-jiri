@@ -238,7 +238,7 @@ return [
         'contact_email' => 'adresse email',
         'contact_photo' => 'photo',
         'assignments.*.requirements.*.name' => 'nom',
-        'assignments.*.weight' => 'pondération',
+        'assignments.*.coefficient' => 'coefficient',
     ],
 
 ];
