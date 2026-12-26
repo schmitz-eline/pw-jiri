@@ -1,6 +1,7 @@
 @props([
     'idx',
-    'implementation'
+    'implementation',
+    'percentage' => 0
 ])
 
 @php
@@ -33,7 +34,7 @@
                 </span>
 
                 <h3 class="text-shadow-grey">
-                    {{ $project->name }} ({{ $assignment->weight }} %)
+                    {{ $project->name }} ({{ number_format($percentage) }} %)
                 </h3>
             </button>
 

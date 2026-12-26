@@ -1,3 +1,5 @@
+@php use App\Services\AssignmentWeights; @endphp
+
 <main class="app__main-content">
     <h1 class="primary-title">
         {{ __('common.evaluation.page_title') }}
@@ -47,11 +49,17 @@
 
         <x-crud.form wire_submit="save">
             <ul class="flex flex-col gap-5">
+                @php
+                    $percentages = AssignmentWeights::percentages(
+                        $exam->assignments
+                    );
+                @endphp
                 @foreach($participation->implementations as $index => $implementation)
                     <li wire:key="implementation-{{ $implementation['id'] }}">
                         <x-crud.evaluation.implementation-card
                             :idx="$index"
                             :implementation="$implementation"
+                            :percentage="$percentages[$implementation->assignment_id] ?? 0"
                         />
                     </li>
                 @endforeach
