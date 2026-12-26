@@ -193,7 +193,14 @@ return [
             'same_exam' => 'La participation et le devoir doivent concerner le même examen.',
         ],
         'score' => [
+            'title' => 'Évaluation',
+            'grade' => 'Note',
+            'comment' => 'Commentaire',
+            'do_not_evaluate' => 'Ne pas évaluer ce projet',
+            'not_evaluated' => 'Non évalué',
             'exempt' => 'Impossible de noter un devoir dont l’étudiant est dispensé.',
+            'increase' => 'Augmenter la note',
+            'decrease' => 'Diminuer la note',
         ],
     ],
 
@@ -299,6 +306,7 @@ return [
             'project_desc' => 'Une courte description du projet.',
             'resource_name' => 'Dépôt GitHub',
             'resource_url' => 'https://laravel.com/php/docs',
+            'evaluation_comment' => 'Un petit commentaire sur ce projet.',
         ]
     ],
 

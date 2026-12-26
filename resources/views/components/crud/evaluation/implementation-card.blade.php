@@ -68,7 +68,7 @@
 
     <section
         id="implementation-{{ $implementation->id }}-content"
-        class="flex flex-col gap-5 px-4 pb-4"
+        class="flex flex-col gap-10 px-4 pb-4"
         x-show="open"
         x-collapse.duration.250ms
         x-cloak
@@ -78,21 +78,34 @@
                 {{ __('common.evaluation.exempted') }}
             </span>
         @else
-            <h4 class="text-xl text-ash-brown font-semibold leading-none">
-                {{ __('common.exams.requirements.requirements') }} ({{ $assignment->requirements->count() }})
-            </h4>
+            <div class="flex flex-col gap-5">
+                <h4 class="text-xl text-ash-brown font-semibold leading-none">
+                    {{ __('common.exams.requirements.requirements') }} ({{ $assignment->requirements->count() }})
+                </h4>
 
-            <ol class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-5">
-                @foreach($assignment->requirements as $index => $requirement)
-                    <li wire:key="requirement-{{ $implementation->id }}-{{ $requirement->id }}">
-                        <x-crud.evaluation.requirement-card
-                            :idx="$index"
-                            :requirement="$requirement"
-                            :implementation="$implementation"
-                        />
-                    </li>
-                @endforeach
-            </ol>
+                <ol class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-5">
+                    @foreach($assignment->requirements as $index => $requirement)
+                        <li wire:key="requirement-{{ $implementation->id }}-{{ $requirement->id }}">
+                            <x-crud.evaluation.requirement-card
+                                :idx="$index"
+                                :requirement="$requirement"
+                                :implementation="$implementation"
+                            />
+                        </li>
+                    @endforeach
+                </ol>
+            </div>
+
+            <div class="flex flex-col gap-5">
+                <h4
+                    class="text-xl text-ash-brown font-semibold leading-none"
+                    id="score-{{ $implementation->id }}-title"
+                >
+                    {{ __('common.evaluation.score.title') }}
+                </h4>
+
+                <x-crud.evaluation.score-card :implementation="$implementation"/>
+            </div>
         @endif
     </section>
 </section>

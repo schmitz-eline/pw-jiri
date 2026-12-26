@@ -193,7 +193,14 @@ return [
             'same_exam' => 'Participation and assignment must belong to the same exam.',
         ],
         'score' => [
+            'title' => 'Evaluation',
+            'grade' => 'Grade',
+            'comment' => 'Comment',
+            'do_not_evaluate' => 'Do not evaluate this assignment',
+            'not_evaluated' => 'Not evaluated',
             'exempt' => 'Impossible to rate an assignment from which the student is exempt.',
+            'increase' => 'Increase grade',
+            'decrease' => 'Decrease grade',
         ],
     ],
 
@@ -299,6 +306,7 @@ return [
             'project_desc' => 'A short description of the project.',
             'resource_name' => 'GitHub repository',
             'resource_url' => 'https://laravel.com/php/docs',
+            'evaluation_comment' => 'A short comment on this assignment.',
         ]
     ],
 
