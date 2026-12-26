@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 #[Fillable(['contact_id', 'exam_id', 'role'])]
 class Participation extends Model
@@ -31,5 +32,10 @@ class Participation extends Model
     public function implementations(): HasMany
     {
         return $this->hasMany(Implementation::class);
+    }
+
+    public function scores(): MorphMany
+    {
+        return $this->morphMany(Score::class, 'evaluator');
     }
 }

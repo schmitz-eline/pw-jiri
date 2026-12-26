@@ -3,6 +3,7 @@
 namespace App\Livewire\Forms;
 
 use App\Models\Participation;
+use App\Services\ScoreService;
 use RuntimeException;
 use Illuminate\Support\Facades\DB;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
@@ -46,9 +47,19 @@ class EvaluationForm extends Form
                 ];
             }
 
+            $score = $implementation->scores
+                ->first(fn($score) => $score->evaluator_type === $participation->exam->user->getMorphClass()
+                    && $score->evaluator_id === $participation->exam->user_id
+                );
+
             $this->implementations[$implementation->id] = [
                 'is_exempt' => $implementation->is_exempt,
-                'requirements' => $requirements
+                'requirements' => $requirements,
+                'score' => [
+                    'grade' => $score?->grade,
+                    'comment' => $score?->comment ?? '',
+                    'is_not_evaluated' => $score?->is_not_evaluated ?? false
+                ]
             ];
         }
     }
@@ -72,6 +83,21 @@ class EvaluationForm extends Form
             if ($is_exempt) {
                 continue;
             }
+
+            $rules["$field.score.grade"] = [
+                'nullable',
+                'numeric',
+                'between:0,20',
+                'decimal:0,2'
+            ];
+            $rules["$field.score.comment"] = [
+                'nullable',
+                'string'
+            ];
+            $rules["$field.score.is_not_evaluated"] = [
+                'required',
+                'boolean'
+            ];
 
             foreach ($implementation->assignment->requirements as $requirement) {
                 $field = "implementations.$implementation->id.requirements.$requirement->id";
@@ -119,10 +145,23 @@ class EvaluationForm extends Form
         $this->implementations[$implementation_id]['requirements'][$requirement_id]['remove_file'] = true;
     }
 
+    public function markAllAsNotEvaluated(bool $not_evaluated): void
+    {
+        foreach ($this->implementations as &$implementation) {
+            if ($implementation['is_exempt'] ?? false) {
+                continue;
+            }
+
+            $implementation['score']['is_not_evaluated'] = $not_evaluated;
+        }
+
+        unset($implementation);
+    }
+
     /**
      * @throws Throwable
      */
-    public function update(Participation $participation): void
+    public function update(Participation $participation, ScoreService $score_service): void
     {
         $this->validate($this->rulesFor($participation));
 
@@ -132,6 +171,7 @@ class EvaluationForm extends Form
         try {
             DB::transaction(function () use (
                 $participation,
+                $score_service,
                 &$uploaded_paths,
                 &$old_paths
             ) {
@@ -143,6 +183,12 @@ class EvaluationForm extends Form
                     if ($is_exempt) {
                         continue;
                     }
+
+                    $score_service->save(
+                        $implementation,
+                        $participation->exam->user,
+                        $this->implementations[$implementation->id]['score']
+                    );
 
                     foreach ($implementation->assignment->requirements as $requirement) {
                         $data = $this->implementations[$implementation->id]['requirements'][$requirement->id] ?? [];
@@ -244,7 +290,9 @@ class EvaluationForm extends Form
             $participation->fresh()->load([
                 'implementations.assignment.requirements',
                 'implementations.resources',
-                'implementations.submissions'
+                'implementations.submissions',
+                'implementations.scores',
+                'exam.user'
             ])
         );
     }

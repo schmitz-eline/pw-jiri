@@ -41,4 +41,9 @@ class Implementation extends Model
     {
         return $this->hasMany(Submission::class);
     }
+
+    public function scores(): HasMany
+    {
+        return $this->hasMany(Score::class);
+    }
 }

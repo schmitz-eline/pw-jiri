@@ -4,7 +4,9 @@ namespace App\Providers;
 
 use App\Models\Exam;
 use App\Models\Implementation;
+use App\Models\Participation;
 use App\Models\Project;
+use App\Models\User;
 use App\Policies\ExamPolicy;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Gate;
@@ -29,7 +31,9 @@ class AppServiceProvider extends ServiceProvider
 
         Relation::enforceMorphMap([
             'project' => Project::class,
-            'implementation' => Implementation::class
+            'implementation' => Implementation::class,
+            'user' => User::class,
+            'participation' => Participation::class
         ]);
     }
 }

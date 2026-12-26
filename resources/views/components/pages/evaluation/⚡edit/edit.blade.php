@@ -1,3 +1,5 @@
+@php use App\Services\AssignmentWeights; @endphp
+
 <main class="app__main-content">
     <h1 class="primary-title">
         {{ __('common.evaluation.page_title') }}
@@ -40,18 +42,44 @@
         </section>
     </header>
 
-    <section class="flex flex-col gap-5">
-        <h2 class="secondary-title">
-            {{ trans_choice('common.exams.assignments.assignment', count($participation->implementations)) }} ({{ $participation->implementations->count() }})
-        </h2>
+    <x-crud.form wire_submit="save">
+        <section class="flex flex-col gap-5">
+            <div class="flex items-center justify-between">
+                <h2 class="secondary-title">
+                    {{ trans_choice('common.exams.assignments.assignment', count($participation->implementations)) }}
+                    ({{ $participation->implementations->count() }})
+                </h2>
 
-        <x-crud.form wire_submit="save">
+                @php
+                    $has_active_implementations = collect($this->form->implementations)
+                        ->contains(fn($implementation) => !($implementation['is_exempt'] ?? false));
+                @endphp
+                @if($has_active_implementations)
+                    <label
+                        class="flex items-center gap-2 cursor-pointer text-ash-brown text-xl font-semibold leading-none w-fit">
+                        {{ __('common.evaluation.score.student_not_evaluated') }}
+                        <input
+                            type="checkbox"
+                            @checked($this->allNotEvaluated)
+                            wire:change="markAllAsNotEvaluated($event.target.checked)"
+                            class="cursor-pointer w-5 h-5 rounded-lg border-3 border-ash-brown form-checkbox focus:ring-ash-brown text-ash-brown"
+                        >
+                    </label>
+                @endif
+            </div>
+
             <ul class="flex flex-col gap-5">
+                @php
+                    $percentages = AssignmentWeights::percentages(
+                        $exam->assignments
+                    );
+                @endphp
                 @foreach($participation->implementations as $index => $implementation)
                     <li wire:key="implementation-{{ $implementation['id'] }}">
                         <x-crud.evaluation.implementation-card
                             :idx="$index"
                             :implementation="$implementation"
+                            :percentage="$percentages[$implementation->assignment_id] ?? 0"
                         />
                     </li>
                 @endforeach
@@ -60,6 +88,6 @@
             <x-form.submit-btn class="btn--default self-end">
                 {{ __('common.actions.save') }}
             </x-form.submit-btn>
-        </x-crud.form>
-    </section>
+        </section>
+    </x-crud.form>
 </main>

@@ -239,6 +239,7 @@ return [
         'contact_photo' => 'photo',
         'assignments.*.requirements.*.name' => 'nom',
         'assignments.*.coefficient' => 'coefficient',
+        'implementations.*.score.grade' => 'note',
     ],
 
 ];
