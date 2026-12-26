@@ -20,7 +20,6 @@
 <fieldset
     class="bg-linen rounded-lg flex flex-col p-4 gap-10 min-h-full"
     aria-labelledby="score-{{ $id }}-title"
-    @disabled($is_exempt)
 >
     <label class="flex items-center gap-2 cursor-pointer text-ash-brown text-xl font-semibold leading-none w-fit">
         {{ __('common.evaluation.score.do_not_evaluate') }}
@@ -59,9 +58,7 @@
                                         input.stepDown();
                                     }
 
-                                    const value = input.value === '' ? null : Number(input.value);
-
-                                    if (!Number.isFinite(value)) {
+                                    if (value !== null && !Number.isFinite(value)) {
                                         return;
                                     }
 

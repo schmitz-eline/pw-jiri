@@ -198,6 +198,7 @@ return [
             'comment' => 'Comment',
             'do_not_evaluate' => 'Do not evaluate this assignment',
             'not_evaluated' => 'Not evaluated',
+            'student_not_evaluated' => 'Student not evaluated',
             'exempt' => 'Impossible to rate an assignment from which the student is exempt.',
             'increase' => 'Increase grade',
             'decrease' => 'Decrease grade',

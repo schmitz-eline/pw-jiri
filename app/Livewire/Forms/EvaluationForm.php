@@ -48,8 +48,7 @@ class EvaluationForm extends Form
             }
 
             $score = $implementation->scores
-                ->first(fn($score) =>
-                    $score->evaluator_type === $participation->exam->user->getMorphClass()
+                ->first(fn($score) => $score->evaluator_type === $participation->exam->user->getMorphClass()
                     && $score->evaluator_id === $participation->exam->user_id
                 );
 
@@ -144,6 +143,19 @@ class EvaluationForm extends Form
 
         $this->implementations[$implementation_id]['requirements'][$requirement_id]['file'] = null;
         $this->implementations[$implementation_id]['requirements'][$requirement_id]['remove_file'] = true;
+    }
+
+    public function markAllAsNotEvaluated(bool $not_evaluated): void
+    {
+        foreach ($this->implementations as &$implementation) {
+            if ($implementation['is_exempt'] ?? false) {
+                continue;
+            }
+
+            $implementation['score']['is_not_evaluated'] = $not_evaluated;
+        }
+
+        unset($implementation);
     }
 
     /**

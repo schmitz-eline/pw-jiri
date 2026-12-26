@@ -5,6 +5,7 @@ use App\Models\Exam;
 use App\Models\Participation;
 use App\Services\ScoreService;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -48,6 +49,25 @@ class extends Component {
         $this->authorize('update', $this->exam);
 
         $this->form->removeFile($implementation_id, $requirement_id);
+    }
+
+    public function markAllAsNotEvaluated(bool $not_evaluated): void
+    {
+        $this->authorize('update', $this->exam);
+
+        $this->form->markAllAsNotEvaluated($not_evaluated);
+    }
+
+    #[Computed]
+    public function allNotEvaluated(): bool
+    {
+        $active = collect($this->form->implementations)
+            ->filter(fn($implementation) => !($implementation['is_exempt'] ?? false));
+
+        return $active->isNotEmpty()
+            && $active->every(
+                fn($implementation) => $implementation['score']['is_not_evaluated'] ?? false
+            );
     }
 
     public function save(ScoreService $score_service): void

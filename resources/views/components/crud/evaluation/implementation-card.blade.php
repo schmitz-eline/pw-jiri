@@ -19,7 +19,7 @@
     }"
 >
     <div class="grid grid-cols-[auto_1fr] items-center">
-        <div class="flex items-center gap-10 text-xl font-semibold leading-none">
+        <div class="flex items-center gap-5 text-xl font-semibold leading-none">
             <button
                 type="button"
                 class="flex items-center gap-3 py-4 pl-4 cursor-pointer"

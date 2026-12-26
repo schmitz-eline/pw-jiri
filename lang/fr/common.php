@@ -198,6 +198,7 @@ return [
             'comment' => 'Commentaire',
             'do_not_evaluate' => 'Ne pas évaluer ce projet',
             'not_evaluated' => 'Non évalué',
+            'student_not_evaluated' => 'Étudiant·e non évalué·e',
             'exempt' => 'Impossible de noter un devoir dont l’étudiant est dispensé.',
             'increase' => 'Augmenter la note',
             'decrease' => 'Diminuer la note',
