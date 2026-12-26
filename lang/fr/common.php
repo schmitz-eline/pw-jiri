@@ -192,6 +192,9 @@ return [
             'belongs_to' => 'La participation doit appartenir à un étudiant.',
             'same_exam' => 'La participation et le devoir doivent concerner le même examen.',
         ],
+        'score' => [
+            'exempt' => 'Impossible de noter un devoir dont l’étudiant est dispensé.',
+        ],
     ],
 
     'settings' => [

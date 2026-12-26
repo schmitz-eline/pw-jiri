@@ -192,6 +192,9 @@ return [
             'belongs_to' => 'Participation must belong to a student.',
             'same_exam' => 'Participation and assignment must belong to the same exam.',
         ],
+        'score' => [
+            'exempt' => 'Impossible to rate an assignment from which the student is exempt.',
+        ],
     ],
 
     'settings' => [
