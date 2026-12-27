@@ -81,4 +81,9 @@ class User extends Authenticatable
     {
         return $this->morphMany(Impression::class, 'evaluator');
     }
+
+    public function evaluations(): MorphMany
+    {
+        return $this->morphMany(Evaluation::class, 'evaluator');
+    }
 }

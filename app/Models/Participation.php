@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
-#[Fillable(['contact_id', 'exam_id', 'role'])]
+#[Fillable(['contact_id', 'exam_id', 'role', 'submissions_validated_at'])]
 class Participation extends Model
 {
     use HasUuids;
@@ -18,6 +18,11 @@ class Participation extends Model
 
     public const string ROLE_STUDENT = 'student';
     public const string ROLE_EVALUATOR = 'evaluator';
+
+    public function casts(): array
+    {
+        return ['submissions_validated_at' => 'datetime'];
+    }
 
     public function contact(): BelongsTo
     {
@@ -47,5 +52,15 @@ class Participation extends Model
     public function givenImpressions(): MorphMany
     {
         return $this->morphMany(Impression::class, 'evaluator');
+    }
+
+    public function evaluations(): HasMany
+    {
+        return $this->hasMany(Evaluation::class);
+    }
+
+    public function givenEvaluations(): MorphMany
+    {
+        return $this->morphMany(Evaluation::class, 'evaluator');
     }
 }

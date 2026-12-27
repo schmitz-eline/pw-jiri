@@ -12,6 +12,8 @@ return new class extends Migration {
             $table->foreignUuid('contact_id')->constrained('contacts')->onDelete('cascade');
             $table->foreignUuid('exam_id')->constrained('exams')->onDelete('cascade');
             $table->string('role');
+            $table->timestamp('submissions_validated_at')->nullable();
+
             $table->timestamps();
 
             $table->unique(['contact_id', 'exam_id']);
