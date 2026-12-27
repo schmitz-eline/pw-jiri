@@ -33,4 +33,9 @@ class Impression extends Model
     {
         return $this->morphTo();
     }
+
+    public function isComplete(): bool
+    {
+        return $this->grade !== null && filled(trim($this->comment ?? ''));
+    }
 }
