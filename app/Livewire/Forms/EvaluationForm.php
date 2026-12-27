@@ -5,6 +5,7 @@ namespace App\Livewire\Forms;
 use App\Models\Participation;
 use App\Services\ImpressionService;
 use App\Services\ScoreService;
+use Illuminate\Support\Collection;
 use RuntimeException;
 use Illuminate\Support\Facades\DB;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
@@ -36,8 +37,7 @@ class EvaluationForm extends Form
         $evaluator = $participation->exam->user;
 
         $impression = $participation->impressions
-            ->first(fn($impression) =>
-                $impression->evaluator_type === $evaluator->getMorphClass()
+            ->first(fn($impression) => $impression->evaluator_type === $evaluator->getMorphClass()
                 && $impression->evaluator_id === $evaluator->id
             );
 
@@ -86,18 +86,22 @@ class EvaluationForm extends Form
     public function rulesFor(Participation $participation): array
     {
         $rules = [
-            'implementations' => ['array'],
-            'impression.grade' => [
+            'implementations' => ['array']
+        ];
+
+        if ($this->hasActiveImplementations() && !$this->allNotEvaluated()) {
+            $rules['impression.grade'] = [
                 'nullable',
                 'numeric',
                 'between:0,20',
                 'decimal:0,2'
-            ],
-            'impression.comment' => [
+            ];
+
+            $rules['impression.comment'] = [
                 'nullable',
                 'string'
-            ]
-        ];
+            ];
+        }
 
         foreach ($participation->implementations as $implementation) {
             $field = "implementations.$implementation->id";
@@ -174,6 +178,29 @@ class EvaluationForm extends Form
         $this->implementations[$implementation_id]['requirements'][$requirement_id]['remove_file'] = true;
     }
 
+    private function activeImplementations(): Collection
+    {
+        return collect($this->implementations)
+            ->filter(
+                fn($implementation) => !($implementation['is_exempt'] ?? false)
+            );
+    }
+
+    public function hasActiveImplementations(): bool
+    {
+        return $this->activeImplementations()->isNotEmpty();
+    }
+
+    public function allNotEvaluated(): bool
+    {
+        $active = $this->activeImplementations();
+
+        return $active->isNotEmpty()
+            && $active->every(
+                fn($implementation) => $implementation['score']['is_not_evaluated'] ?? false
+            );
+    }
+
     public function markAllAsNotEvaluated(bool $not_evaluated): void
     {
         foreach ($this->implementations as &$implementation) {
@@ -191,8 +218,8 @@ class EvaluationForm extends Form
      * @throws Throwable
      */
     public function update(
-        Participation $participation,
-        ScoreService $score_service,
+        Participation     $participation,
+        ScoreService      $score_service,
         ImpressionService $impression_service
     ): void
     {
@@ -311,18 +338,7 @@ class EvaluationForm extends Form
                     }
                 }
 
-                $active_implementations = collect($this->implementations)
-                    ->filter(fn($implementation) =>
-                        !($implementation['is_exempt'] ?? false)
-                    );
-
-                $all_not_evaluated = $active_implementations->isNotEmpty()
-                    && $active_implementations->every(
-                        fn($implementation) =>
-                            $implementation['score']['is_not_evaluated'] ?? false
-                    );
-
-                if ($active_implementations->isNotEmpty() && !$all_not_evaluated) {
+                if ($this->hasActiveImplementations() && !$this->allNotEvaluated()) {
                     $impression_service->save(
                         $participation,
                         $participation->exam->user,

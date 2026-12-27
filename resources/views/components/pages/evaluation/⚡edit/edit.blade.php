@@ -50,17 +50,13 @@
                     ({{ $participation->implementations->count() }})
                 </h2>
 
-                @php
-                    $has_active_implementations = collect($this->form->implementations)
-                        ->contains(fn($implementation) => !($implementation['is_exempt'] ?? false));
-                @endphp
-                @if($has_active_implementations)
+                @if($this->form->hasActiveImplementations())
                     <label
                         class="flex items-center gap-2 cursor-pointer text-ash-brown text-xl font-semibold leading-none w-fit">
                         {{ __('common.evaluation.score.do_not_evaluate_student') }}
                         <input
                             type="checkbox"
-                            @checked($this->allNotEvaluated)
+                            @checked($this->form->allNotEvaluated())
                             wire:change="markAllAsNotEvaluated($event.target.checked)"
                             class="cursor-pointer w-5 h-5 rounded-lg border-2 border-ash-brown form-checkbox focus:ring-ash-brown text-ash-brown"
                         >
@@ -94,17 +90,11 @@
                 {{ __('common.evaluation.impression.title') }}
             </h2>
 
-            @php
-                $active_implementations = collect($this->form->implementations)
-                    ->filter(fn($implementation) => !($implementation['is_exempt'] ?? false)
-                    );
-            @endphp
-
-            @if($active_implementations->isEmpty())
+            @if(!$this->form->hasActiveImplementations())
                 <span class="text-ash-brown text-[14px] leading-none uppercase px-2 py-1 rounded-full w-fit bg-pale-oak">
                     {{ __('common.evaluation.impression.all_exempt') }}
                 </span>
-            @elseif($this->allNotEvaluated)
+            @elseif($this->form->allNotEvaluated())
                 <span class="text-ash-brown text-[14px] leading-none uppercase px-2 py-1 rounded-full w-fit bg-pale-oak">
                     {{ __('common.evaluation.impression.all_not_evaluated') }}
                 </span>

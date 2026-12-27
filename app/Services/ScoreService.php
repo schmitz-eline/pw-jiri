@@ -72,11 +72,12 @@ class ScoreService
         ]);
 
         $attributes = [
-            'grade' => $not_evaluated
-                ? null
-                : ($validated['grade'] ?? null),
             'is_not_evaluated' => $not_evaluated
         ];
+
+        if (!$not_evaluated) {
+            $attributes['grade'] = $validated['grade'] ?? null;
+        }
 
         if (array_key_exists('comment', $validated)) {
             $attributes['comment'] = $validated['comment'];
