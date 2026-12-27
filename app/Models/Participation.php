@@ -38,4 +38,14 @@ class Participation extends Model
     {
         return $this->morphMany(Score::class, 'evaluator');
     }
+
+    public function impressions(): HasMany
+    {
+        return $this->hasMany(Impression::class);
+    }
+
+    public function givenImpressions(): MorphMany
+    {
+        return $this->morphMany(Impression::class, 'evaluator');
+    }
 }

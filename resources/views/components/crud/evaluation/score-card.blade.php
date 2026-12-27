@@ -58,6 +58,10 @@
                                         input.stepDown();
                                     }
 
+                                    const value = input.value === ''
+                                        ? null
+                                        : Number(input.value);
+
                                     if (value !== null && !Number.isFinite(value)) {
                                         return;
                                     }
