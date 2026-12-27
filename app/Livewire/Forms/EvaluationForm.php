@@ -5,12 +5,10 @@ namespace App\Livewire\Forms;
 use App\Models\Participation;
 use App\Services\ImpressionService;
 use App\Services\ScoreService;
+use App\Services\SubmissionResource;
 use Illuminate\Support\Collection;
-use RuntimeException;
 use Illuminate\Support\Facades\DB;
-use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\Form;
-use Illuminate\Support\Facades\Storage;
 use Throwable;
 
 class EvaluationForm extends Form
@@ -218,23 +216,20 @@ class EvaluationForm extends Form
      * @throws Throwable
      */
     public function update(
-        Participation     $participation,
-        ScoreService      $score_service,
-        ImpressionService $impression_service
+        Participation      $participation,
+        ScoreService       $score_service,
+        ImpressionService  $impression_service,
+        SubmissionResource $resource_service
     ): void
     {
         $this->validate($this->rulesFor($participation));
-
-        $uploaded_paths = [];
-        $old_paths = [];
 
         try {
             DB::transaction(function () use (
                 $participation,
                 $score_service,
                 $impression_service,
-                &$uploaded_paths,
-                &$old_paths
+                $resource_service
             ) {
                 foreach ($participation->implementations as $implementation) {
                     $is_exempt = $this->implementations[$implementation->id]['is_exempt'] ?? false;
@@ -253,96 +248,7 @@ class EvaluationForm extends Form
 
                     foreach ($implementation->assignment->requirements as $requirement) {
                         $data = $this->implementations[$implementation->id]['requirements'][$requirement->id] ?? [];
-
-                        $is_missing = $data['is_missing'] ?? false;
-
-                        $implementation->submissions()->updateOrCreate(
-                            ['requirement_id' => $requirement->id],
-                            ['is_missing' => $is_missing]
-                        );
-
-                        if ($is_missing) {
-                            continue;
-                        }
-
-                        $existing = $implementation->resources
-                            ->where('requirement_id', $requirement->id)
-                            ->first();
-
-                        if ($requirement->type === 'link') {
-                            $url = trim($data['url'] ?? '');
-
-                            if ($url === '') {
-                                if ($existing?->type === 'file' && $existing->url) {
-                                    $old_paths[] = $existing->url;
-                                }
-
-                                $existing?->delete();
-                                continue;
-                            }
-
-                            $values = [
-                                'name' => $requirement->name,
-                                'type' => 'link',
-                                'url' => $url,
-                                'requirement_id' => $requirement->id
-                            ];
-
-                            if ($existing) {
-                                if ($existing?->type === 'file' && $existing->url) {
-                                    $old_paths[] = $existing->url;
-                                }
-
-                                $existing->update($values);
-                            } else {
-                                $implementation->resources()->create($values);
-                            }
-                            continue;
-                        }
-
-                        if ($requirement->type === 'file') {
-                            $file = $data['file'] ?? null;
-                            $remove_file = $data['remove_file'] ?? false;
-
-                            if ($file instanceof TemporaryUploadedFile) {
-                                $path = $file->store(
-                                    'resources',
-                                    config('filesystems.uploads_disk')
-                                );
-
-                                if (!$path) {
-                                    throw new RuntimeException(__('common.resources.unable_save'));
-                                }
-
-                                $uploaded_paths[] = $path;
-
-                                $old_path = $existing?->type === 'file'
-                                    ? $existing->url
-                                    : null;
-
-                                $values = [
-                                    'name' => $requirement->name,
-                                    'type' => 'file',
-                                    'url' => $path,
-                                    'requirement_id' => $requirement->id
-                                ];
-
-                                if ($existing) {
-                                    $existing->update($values);
-                                } else {
-                                    $implementation->resources()->create($values);
-                                }
-
-                                if ($old_path && $old_path !== $path) {
-                                    $old_paths[] = $old_path;
-                                }
-                            } elseif ($remove_file && $existing) {
-                                if ($existing->type === 'file' && $existing->url) {
-                                    $old_paths[] = $existing->url;
-                                }
-                                $existing->delete();
-                            }
-                        }
+                        $resource_service->save($implementation, $requirement, $data);
                     }
                 }
 
@@ -355,13 +261,11 @@ class EvaluationForm extends Form
                 }
             });
         } catch (Throwable $exception) {
-            Storage::disk(config('filesystems.uploads_disk'))->delete($uploaded_paths);
+            $resource_service->rollbackFiles();
             throw $exception;
         }
 
-        if ($old_paths) {
-            Storage::disk(config('filesystems.uploads_disk'))->delete($old_paths);
-        }
+        $resource_service->cleanupOldFiles();
 
         $this->setParticipation(
             $participation->fresh()->load([

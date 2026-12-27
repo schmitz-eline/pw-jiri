@@ -5,6 +5,7 @@ use App\Models\Exam;
 use App\Models\Participation;
 use App\Services\ImpressionService;
 use App\Services\ScoreService;
+use App\Services\SubmissionResource;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -60,8 +61,9 @@ class extends Component {
     }
 
     public function save(
-        ScoreService      $score_service,
-        ImpressionService $impression_service
+        ScoreService       $score_service,
+        ImpressionService  $impression_service,
+        SubmissionResource $resource_service
     ): void
     {
         $this->authorize('update', $this->exam);
@@ -69,7 +71,8 @@ class extends Component {
         $this->form->update(
             $this->participation,
             $score_service,
-            $impression_service
+            $impression_service,
+            $resource_service
         );
 
         $this->participation->load([
