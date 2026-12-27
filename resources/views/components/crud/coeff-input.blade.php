@@ -39,6 +39,7 @@
                 max="10"
                 step="1"
                 wire:model.blur.live="{{ $model }}"
+                autocomplete="off"
                 required
                 placeholder="1"
                 class="w-16"

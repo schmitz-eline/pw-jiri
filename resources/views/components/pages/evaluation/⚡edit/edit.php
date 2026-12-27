@@ -3,9 +3,9 @@
 use App\Livewire\Forms\EvaluationForm;
 use App\Models\Exam;
 use App\Models\Participation;
+use App\Services\ImpressionService;
 use App\Services\ScoreService;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
-use Livewire\Attributes\Computed;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -38,7 +38,8 @@ class extends Component {
             'implementations.assignment.requirements',
             'implementations.resources',
             'implementations.submissions',
-            'implementations.scores'
+            'implementations.scores',
+            'impressions'
         ]);
 
         $this->form->setParticipation($this->participation);
@@ -58,30 +59,26 @@ class extends Component {
         $this->form->markAllAsNotEvaluated($not_evaluated);
     }
 
-    #[Computed]
-    public function allNotEvaluated(): bool
-    {
-        $active = collect($this->form->implementations)
-            ->filter(fn($implementation) => !($implementation['is_exempt'] ?? false));
-
-        return $active->isNotEmpty()
-            && $active->every(
-                fn($implementation) => $implementation['score']['is_not_evaluated'] ?? false
-            );
-    }
-
-    public function save(ScoreService $score_service): void
+    public function save(
+        ScoreService      $score_service,
+        ImpressionService $impression_service
+    ): void
     {
         $this->authorize('update', $this->exam);
 
-        $this->form->update($this->participation, $score_service);
+        $this->form->update(
+            $this->participation,
+            $score_service,
+            $impression_service
+        );
 
         $this->participation->load([
             'implementations.assignment.project',
             'implementations.assignment.requirements',
             'implementations.resources',
             'implementations.submissions',
-            'implementations.scores'
+            'implementations.scores',
+            'impressions'
         ]);
 
         $this->dispatch(

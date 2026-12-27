@@ -198,10 +198,17 @@ return [
             'comment' => 'Commentaire',
             'do_not_evaluate' => 'Ne pas évaluer ce projet',
             'not_evaluated' => 'Non évalué',
-            'student_not_evaluated' => 'Étudiant·e non évalué·e',
-            'exempt' => 'Impossible de noter un devoir dont l’étudiant est dispensé.',
+            'do_not_evaluate_student' => 'Ne pas évaluer cet·te étudiant·e',
+            'exempt' => 'Impossible de noter un devoir dont l’étudiant·e est dispensé.',
             'increase' => 'Augmenter la note',
             'decrease' => 'Diminuer la note',
+        ],
+        'impression' => [
+            'title' => 'Évaluation générale',
+            'grade' => 'Note générale',
+            'comment' => 'Commentaire général',
+            'all_exempt' => 'Dispensé·e de tous les projets',
+            'all_not_evaluated' => 'Aucun projet évalué',
         ],
     ],
 
@@ -308,6 +315,7 @@ return [
             'resource_name' => 'Dépôt GitHub',
             'resource_url' => 'https://laravel.com/php/docs',
             'evaluation_comment' => 'Un petit commentaire sur ce projet.',
+            'impression_comment' => 'Votre impression générale de l’étudiant·e.',
         ]
     ],
 

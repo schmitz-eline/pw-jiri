@@ -3,7 +3,9 @@
 namespace App\Livewire\Forms;
 
 use App\Models\Participation;
+use App\Services\ImpressionService;
 use App\Services\ScoreService;
+use Illuminate\Support\Collection;
 use RuntimeException;
 use Illuminate\Support\Facades\DB;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
@@ -14,6 +16,11 @@ use Throwable;
 class EvaluationForm extends Form
 {
     public array $implementations = [];
+
+    public array $impression = [
+        'grade' => null,
+        'comment' => ''
+    ];
 
     private const array ALLOWED_RESOURCE_TYPES = [
         'pdf',
@@ -26,6 +33,18 @@ class EvaluationForm extends Form
     public function setParticipation(Participation $participation): void
     {
         $this->implementations = [];
+
+        $evaluator = $participation->exam->user;
+
+        $impression = $participation->impressions
+            ->first(fn($impression) => $impression->evaluator_type === $evaluator->getMorphClass()
+                && $impression->evaluator_id === $evaluator->id
+            );
+
+        $this->impression = [
+            'grade' => $impression?->grade,
+            'comment' => $impression?->comment ?? ''
+        ];
 
         foreach ($participation->implementations as $implementation) {
             $requirements = [];
@@ -69,6 +88,20 @@ class EvaluationForm extends Form
         $rules = [
             'implementations' => ['array']
         ];
+
+        if ($this->hasActiveImplementations() && !$this->allNotEvaluated()) {
+            $rules['impression.grade'] = [
+                'nullable',
+                'numeric',
+                'between:0,20',
+                'decimal:0,2'
+            ];
+
+            $rules['impression.comment'] = [
+                'nullable',
+                'string'
+            ];
+        }
 
         foreach ($participation->implementations as $implementation) {
             $field = "implementations.$implementation->id";
@@ -145,6 +178,29 @@ class EvaluationForm extends Form
         $this->implementations[$implementation_id]['requirements'][$requirement_id]['remove_file'] = true;
     }
 
+    private function activeImplementations(): Collection
+    {
+        return collect($this->implementations)
+            ->filter(
+                fn($implementation) => !($implementation['is_exempt'] ?? false)
+            );
+    }
+
+    public function hasActiveImplementations(): bool
+    {
+        return $this->activeImplementations()->isNotEmpty();
+    }
+
+    public function allNotEvaluated(): bool
+    {
+        $active = $this->activeImplementations();
+
+        return $active->isNotEmpty()
+            && $active->every(
+                fn($implementation) => $implementation['score']['is_not_evaluated'] ?? false
+            );
+    }
+
     public function markAllAsNotEvaluated(bool $not_evaluated): void
     {
         foreach ($this->implementations as &$implementation) {
@@ -161,7 +217,11 @@ class EvaluationForm extends Form
     /**
      * @throws Throwable
      */
-    public function update(Participation $participation, ScoreService $score_service): void
+    public function update(
+        Participation     $participation,
+        ScoreService      $score_service,
+        ImpressionService $impression_service
+    ): void
     {
         $this->validate($this->rulesFor($participation));
 
@@ -172,6 +232,7 @@ class EvaluationForm extends Form
             DB::transaction(function () use (
                 $participation,
                 $score_service,
+                $impression_service,
                 &$uploaded_paths,
                 &$old_paths
             ) {
@@ -276,6 +337,14 @@ class EvaluationForm extends Form
                         }
                     }
                 }
+
+                if ($this->hasActiveImplementations() && !$this->allNotEvaluated()) {
+                    $impression_service->save(
+                        $participation,
+                        $participation->exam->user,
+                        $this->impression
+                    );
+                }
             });
         } catch (Throwable $exception) {
             Storage::disk(config('filesystems.uploads_disk'))->delete($old_paths);
@@ -292,7 +361,8 @@ class EvaluationForm extends Form
                 'implementations.resources',
                 'implementations.submissions',
                 'implementations.scores',
-                'exam.user'
+                'exam.user',
+                'impressions'
             ])
         );
     }
