@@ -210,6 +210,12 @@ return [
             'all_exempt' => 'Exempt from all assignments',
             'all_not_evaluated' => 'No assignments evaluated',
         ],
+        'completion' => [
+            'missing_submission' => 'This requirement must be filled in or declared as not handed in.',
+            'missing_score' => 'This assignment must be given a grade or declared as not evaluated.',
+            'missing_general_grade' => 'The general grade is required to end the evaluation.',
+            'missing_general_comment' => 'The general comment is required to end the evaluation.',
+        ],
     ],
 
     'settings' => [

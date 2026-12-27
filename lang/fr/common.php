@@ -210,6 +210,12 @@ return [
             'all_exempt' => 'Dispensé·e de tous les projets',
             'all_not_evaluated' => 'Aucun projet évalué',
         ],
+        'completion' => [
+            'missing_submission' => 'Ce livrable doit être renseigné ou déclaré non remis.',
+            'missing_score' => 'Ce projet doit être noté ou déclaré non évalué.',
+            'missing_general_grade' => 'La note générale est obligatoire pour terminer l’évaluation.',
+            'missing_general_comment' => 'Le commentaire général est obligatoire pour terminer l’évaluation.',
+        ],
     ],
 
     'settings' => [
