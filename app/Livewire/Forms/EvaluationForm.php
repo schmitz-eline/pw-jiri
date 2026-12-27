@@ -273,6 +273,10 @@ class EvaluationForm extends Form
                             $url = trim($data['url'] ?? '');
 
                             if ($url === '') {
+                                if ($existing?->type === 'file' && $existing->url) {
+                                    $old_paths[] = $existing->url;
+                                }
+
                                 $existing?->delete();
                                 continue;
                             }
@@ -285,7 +289,11 @@ class EvaluationForm extends Form
                             ];
 
                             if ($existing) {
-                                continue;
+                                if ($existing?->type === 'file' && $existing->url) {
+                                    $old_paths[] = $existing->url;
+                                }
+
+                                $existing->update($values);
                             } else {
                                 $implementation->resources()->create($values);
                             }
@@ -320,7 +328,7 @@ class EvaluationForm extends Form
                                 ];
 
                                 if ($existing) {
-                                    continue;
+                                    $existing->update($values);
                                 } else {
                                     $implementation->resources()->create($values);
                                 }
@@ -347,7 +355,7 @@ class EvaluationForm extends Form
                 }
             });
         } catch (Throwable $exception) {
-            Storage::disk(config('filesystems.uploads_disk'))->delete($old_paths);
+            Storage::disk(config('filesystems.uploads_disk'))->delete($uploaded_paths);
             throw $exception;
         }
 
