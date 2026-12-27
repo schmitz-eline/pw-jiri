@@ -3,6 +3,7 @@
 namespace App\Livewire\Forms;
 
 use App\Models\Participation;
+use App\Services\ImpressionService;
 use App\Services\ScoreService;
 use RuntimeException;
 use Illuminate\Support\Facades\DB;
@@ -15,6 +16,11 @@ class EvaluationForm extends Form
 {
     public array $implementations = [];
 
+    public array $impression = [
+        'grade' => null,
+        'comment' => ''
+    ];
+
     private const array ALLOWED_RESOURCE_TYPES = [
         'pdf',
         'doc', 'docx',
@@ -26,6 +32,19 @@ class EvaluationForm extends Form
     public function setParticipation(Participation $participation): void
     {
         $this->implementations = [];
+
+        $evaluator = $participation->exam->user;
+
+        $impression = $participation->impressions
+            ->first(fn($impression) =>
+                $impression->evaluator_type === $evaluator->getMorphClass()
+                && $impression->evaluator_id === $evaluator->id
+            );
+
+        $this->impression = [
+            'grade' => $impression?->grade,
+            'comment' => $impression?->comment ?? ''
+        ];
 
         foreach ($participation->implementations as $implementation) {
             $requirements = [];
@@ -67,7 +86,17 @@ class EvaluationForm extends Form
     public function rulesFor(Participation $participation): array
     {
         $rules = [
-            'implementations' => ['array']
+            'implementations' => ['array'],
+            'impression.grade' => [
+                'nullable',
+                'numeric',
+                'between:0,20',
+                'decimal:0,2'
+            ],
+            'impression.comment' => [
+                'nullable',
+                'string'
+            ]
         ];
 
         foreach ($participation->implementations as $implementation) {
@@ -161,7 +190,11 @@ class EvaluationForm extends Form
     /**
      * @throws Throwable
      */
-    public function update(Participation $participation, ScoreService $score_service): void
+    public function update(
+        Participation $participation,
+        ScoreService $score_service,
+        ImpressionService $impression_service
+    ): void
     {
         $this->validate($this->rulesFor($participation));
 
@@ -172,6 +205,7 @@ class EvaluationForm extends Form
             DB::transaction(function () use (
                 $participation,
                 $score_service,
+                $impression_service,
                 &$uploaded_paths,
                 &$old_paths
             ) {
@@ -276,6 +310,25 @@ class EvaluationForm extends Form
                         }
                     }
                 }
+
+                $active_implementations = collect($this->implementations)
+                    ->filter(fn($implementation) =>
+                        !($implementation['is_exempt'] ?? false)
+                    );
+
+                $all_not_evaluated = $active_implementations->isNotEmpty()
+                    && $active_implementations->every(
+                        fn($implementation) =>
+                            $implementation['score']['is_not_evaluated'] ?? false
+                    );
+
+                if ($active_implementations->isNotEmpty() && !$all_not_evaluated) {
+                    $impression_service->save(
+                        $participation,
+                        $participation->exam->user,
+                        $this->impression
+                    );
+                }
             });
         } catch (Throwable $exception) {
             Storage::disk(config('filesystems.uploads_disk'))->delete($old_paths);
@@ -292,7 +345,8 @@ class EvaluationForm extends Form
                 'implementations.resources',
                 'implementations.submissions',
                 'implementations.scores',
-                'exam.user'
+                'exam.user',
+                'impressions'
             ])
         );
     }

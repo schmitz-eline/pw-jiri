@@ -3,6 +3,7 @@
 use App\Livewire\Forms\EvaluationForm;
 use App\Models\Exam;
 use App\Models\Participation;
+use App\Services\ImpressionService;
 use App\Services\ScoreService;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Attributes\Computed;
@@ -38,7 +39,8 @@ class extends Component {
             'implementations.assignment.requirements',
             'implementations.resources',
             'implementations.submissions',
-            'implementations.scores'
+            'implementations.scores',
+            'impressions'
         ]);
 
         $this->form->setParticipation($this->participation);
@@ -70,18 +72,38 @@ class extends Component {
             );
     }
 
-    public function save(ScoreService $score_service): void
+    #[Computed]
+    public function canEvaluateImpression(): bool
+    {
+        $active = collect($this->form->implementations)
+            ->filter(fn($implementation) => !($implementation['is_exempt'] ?? false));
+
+        return $active->isNotEmpty()
+            && !$active->every(
+                fn($implementation) => $implementation['score']['is_not_evaluated'] ?? false
+            );
+    }
+
+    public function save(
+        ScoreService      $score_service,
+        ImpressionService $impression_service
+    ): void
     {
         $this->authorize('update', $this->exam);
 
-        $this->form->update($this->participation, $score_service);
+        $this->form->update(
+            $this->participation,
+            $score_service,
+            $impression_service
+        );
 
         $this->participation->load([
             'implementations.assignment.project',
             'implementations.assignment.requirements',
             'implementations.resources',
             'implementations.submissions',
-            'implementations.scores'
+            'implementations.scores',
+            'impressions'
         ]);
 
         $this->dispatch(

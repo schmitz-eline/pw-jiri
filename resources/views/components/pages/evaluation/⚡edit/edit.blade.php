@@ -57,12 +57,12 @@
                 @if($has_active_implementations)
                     <label
                         class="flex items-center gap-2 cursor-pointer text-ash-brown text-xl font-semibold leading-none w-fit">
-                        {{ __('common.evaluation.score.student_not_evaluated') }}
+                        {{ __('common.evaluation.score.do_not_evaluate_student') }}
                         <input
                             type="checkbox"
                             @checked($this->allNotEvaluated)
                             wire:change="markAllAsNotEvaluated($event.target.checked)"
-                            class="cursor-pointer w-5 h-5 rounded-lg border-3 border-ash-brown form-checkbox focus:ring-ash-brown text-ash-brown"
+                            class="cursor-pointer w-5 h-5 rounded-lg border-2 border-ash-brown form-checkbox focus:ring-ash-brown text-ash-brown"
                         >
                     </label>
                 @endif
@@ -84,10 +84,39 @@
                     </li>
                 @endforeach
             </ul>
-
-            <x-form.submit-btn class="btn--default self-end">
-                {{ __('common.actions.save') }}
-            </x-form.submit-btn>
         </section>
+
+        <section class="flex flex-col gap-5 mt-10">
+            <h2
+                class="secondary-title"
+                id="impression-{{ $participation->id }}-title"
+            >
+                {{ __('common.evaluation.impression.title') }}
+            </h2>
+
+            @php
+                $active_implementations = collect($this->form->implementations)
+                    ->filter(fn($implementation) => !($implementation['is_exempt'] ?? false)
+                    );
+            @endphp
+
+            @if($active_implementations->isEmpty())
+                <span class="text-ash-brown text-[14px] leading-none uppercase px-2 py-1 rounded-full w-fit bg-pale-oak">
+                    {{ __('common.evaluation.impression.all_exempt') }}
+                </span>
+            @elseif($this->allNotEvaluated)
+                <span class="text-ash-brown text-[14px] leading-none uppercase px-2 py-1 rounded-full w-fit bg-pale-oak">
+                    {{ __('common.evaluation.impression.all_not_evaluated') }}
+                </span>
+            @else
+                <x-crud.evaluation.impression-card
+                    :participation="$participation"
+                />
+            @endif
+        </section>
+
+        <x-form.submit-btn class="btn--default self-end">
+            {{ __('common.actions.save') }}
+        </x-form.submit-btn>
     </x-crud.form>
 </main>

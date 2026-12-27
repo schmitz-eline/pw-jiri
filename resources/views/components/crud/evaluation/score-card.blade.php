@@ -26,7 +26,7 @@
         <input
             type="checkbox"
             wire:model.live="{{ $field }}.is_not_evaluated"
-            class="cursor-pointer w-5 h-5 rounded-lg border-3 border-ash-brown form-checkbox focus:ring-ash-brown text-ash-brown"
+            class="cursor-pointer w-5 h-5 rounded-lg border-2 border-ash-brown form-checkbox focus:ring-ash-brown text-ash-brown"
         >
     </label>
 
@@ -47,10 +47,6 @@
                             x-data="{
                                 change(step) {
                                     const input = this.$refs.grade;
-
-                                    if (input.disabled) {
-                                        return;
-                                    }
 
                                     if (step > 0) {
                                         input.stepUp();
@@ -81,6 +77,7 @@
                                 max="20"
                                 step="0.01"
                                 wire:model.blur="{{ $field }}.grade"
+                                autocomplete="off"
                                 placeholder="14"
                                 class="w-24"
                             >
@@ -119,12 +116,12 @@
                 <div class="crud-field__content">
                     <label for="score-{{ $id }}-comment">{{ __('common.evaluation.score.comment') }}</label>
                     <div class="relative">
-                <textarea
-                    id="score-{{ $id }}-comment"
-                    rows="4"
-                    wire:model="{{ $field }}.comment"
-                    placeholder="{{ __('common.form.placeholders.evaluation_comment') }}"
-                ></textarea>
+                        <textarea
+                            id="score-{{ $id }}-comment"
+                            rows="4"
+                            wire:model="{{ $field }}.comment"
+                            placeholder="{{ __('common.form.placeholders.evaluation_comment') }}"
+                        ></textarea>
                         <x-icons.textarea-resize
                             width="36"
                             height="36"

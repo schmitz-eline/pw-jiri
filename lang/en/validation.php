@@ -220,6 +220,7 @@ return [
         'assignments.*.requirements.*.name' => 'name',
         'assignments.*.coefficient' => 'coefficient',
         'implementations.*.score.grade' => 'grade',
+        'impression.grade' => 'general grade',
     ],
 
 ];

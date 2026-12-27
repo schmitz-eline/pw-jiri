@@ -198,10 +198,17 @@ return [
             'comment' => 'Comment',
             'do_not_evaluate' => 'Do not evaluate this assignment',
             'not_evaluated' => 'Not evaluated',
-            'student_not_evaluated' => 'Student not evaluated',
+            'do_not_evaluate_student' => 'Do not evaluate this student',
             'exempt' => 'Impossible to rate an assignment from which the student is exempt.',
             'increase' => 'Increase grade',
             'decrease' => 'Decrease grade',
+        ],
+        'impression' => [
+            'title' => 'General evaluation',
+            'grade' => 'General grade',
+            'comment' => 'General comment',
+            'all_exempt' => 'Exempt from all assignments',
+            'all_not_evaluated' => 'No assignments evaluated',
         ],
     ],
 
@@ -308,6 +315,7 @@ return [
             'resource_name' => 'GitHub repository',
             'resource_url' => 'https://laravel.com/php/docs',
             'evaluation_comment' => 'A short comment on this assignment.',
+            'impression_comment' => 'Your general impression of the student.',
         ]
     ],
 

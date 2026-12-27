@@ -62,7 +62,7 @@
                 <input
                     type="checkbox"
                     wire:model.live="{{ $field }}.is_missing"
-                    class="cursor-pointer w-5 h-5 rounded-lg border-3 border-ash-brown form-checkbox focus:ring-ash-brown text-ash-brown"
+                    class="cursor-pointer w-5 h-5 rounded-lg border-2 border-ash-brown form-checkbox focus:ring-ash-brown text-ash-brown"
                 >
             </label>
         </div>
