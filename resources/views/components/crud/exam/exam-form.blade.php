@@ -79,7 +79,7 @@
     @elseif($action === 'edit')
         <div class="flex gap-5 items-center self-end w-fit mt-auto">
             <x-form.submit-btn class="btn--default border-2 border-ash-brown">
-                {{ __('common.actions.save') }}
+                {{ __('common.actions.save_changes') }}
             </x-form.submit-btn>
 
             <x-ui.delete-btn-w-confirm-modal
