@@ -50,7 +50,8 @@ class Exam extends Model
 
     public function assignments(): HasMany
     {
-        return $this->hasMany(Assignment::class);
+        return $this->hasMany(Assignment::class)
+            ->orderBy('position');
     }
 
     public function projects(): BelongsToMany

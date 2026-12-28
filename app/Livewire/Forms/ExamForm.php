@@ -144,10 +144,13 @@ class ExamForm extends Form
             ->values()
             ->all();
 
-        foreach ($this->assignments as $item) {
+        foreach ($this->assignments as $position => $item) {
             $assignment = $exam->assignments()->updateOrCreate(
                 ['project_id' => $item['id']],
-                ['coefficient' => $item['coefficient']]
+                [
+                    'coefficient' => $item['coefficient'],
+                    'position' => $position
+                ]
             );
 
             $this->syncRequirements($assignment, $item['requirements']);
@@ -208,7 +211,7 @@ class ExamForm extends Form
 
         foreach ($participations as $participation) {
             foreach ($assignments as $assignment) {
-                $participation->implementations()::firstOrCreate([
+                $participation->implementations()->firstOrCreate([
                     'assignment_id' => $assignment->id
                 ]);
             }
