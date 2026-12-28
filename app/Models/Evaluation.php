@@ -15,7 +15,7 @@ class Evaluation extends Model
 
     public function casts(): array
     {
-        return ['submissions_validated_at' => 'datetime'];
+        return ['completed_at' => 'datetime'];
     }
 
     public function participation(): BelongsTo

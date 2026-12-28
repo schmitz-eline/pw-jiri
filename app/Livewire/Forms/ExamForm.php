@@ -208,7 +208,7 @@ class ExamForm extends Form
 
         foreach ($participations as $participation) {
             foreach ($assignments as $assignment) {
-                $participation->implementations()::firstOrCreate([
+                $participation->implementations()->firstOrCreate([
                     'assignment_id' => $assignment->id
                 ]);
             }
