@@ -70,7 +70,12 @@
                         $exam->assignments
                     );
                 @endphp
-                @foreach($participation->implementations as $index => $implementation)
+                @foreach(
+                    $participation->implementations
+                        ->sortBy(fn($implementation) => $implementation->assignment->position)
+                        ->values()
+                    as $index => $implementation
+                )
                     <li wire:key="implementation-{{ $implementation['id'] }}">
                         <x-crud.evaluation.implementation-card
                             :idx="$index"
@@ -108,6 +113,33 @@
         </section>
 
         <div class="flex flex-col gap-3 w-fit items-end self-end">
+            @if(
+                collect($errors->keys())->contains(
+                    fn($key) => preg_match(
+                        '/^form\.implementations\.[^.]+\.requirements\.[^.]+$/',
+                        $key
+                    )
+                )
+            )
+                <p class="field__error">
+                    {{ __('common.evaluation.completion.submissions_incomplete') }}
+                </p>
+            @endif
+
+            @error('submissions')
+            <p class="field__error">{{ $message }}</p>
+            @enderror
+
+            <p class="explain mt-10">
+                @if(!$participation->submissions_validated_at)
+                    {{ __('common.evaluation.explain.validate_submissions') }}
+                @elseif(!$this->isEvaluationCompleted())
+                    {{ __('common.evaluation.explain.complete_evaluation') }}
+                @else
+                    {{ __('common.evaluation.explain.completed') }}
+                @endif
+            </p>
+
             <div class="flex gap-5 items-center">
                 @if(!$participation->submissions_validated_at)
                     <button
@@ -131,33 +163,6 @@
                     {{ __('common.actions.save_changes') }}
                 </x-form.submit-btn>
             </div>
-
-            <p class="explain">
-                @if(!$participation->submissions_validated_at)
-                    {{ __('common.evaluation.explain.validate_submissions') }}
-                @elseif(!$this->isEvaluationCompleted())
-                    {{ __('common.evaluation.explain.complete_evaluation') }}
-                @else
-                    {{ __('common.evaluation.explain.completed') }}
-                @endif
-            </p>
-
-            @if(
-                collect($errors->keys())->contains(
-                    fn($key) => preg_match(
-                        '/^form\.implementations\.[^.]+\.requirements\.[^.]+$/',
-                        $key
-                    )
-                )
-            )
-                <p class="field__error">
-                    {{ __('common.evaluation.completion.submissions_incomplete') }}
-                </p>
-            @endif
-
-            @error('submissions')
-            <p class="field__error">{{ $message }}</p>
-            @enderror
         </div>
     </x-crud.form>
 </main>

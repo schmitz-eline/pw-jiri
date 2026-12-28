@@ -25,6 +25,11 @@
         expand: @js(__('common.actions.expand_acc')),
         collapse: @js(__('common.actions.collapse_acc'))
     }"
+    x-effect="
+        if (@js($has_errors)) {
+            open = true;
+        }
+    "
 >
     <div class="grid grid-cols-[auto_1fr] items-center">
         <div class="flex items-center gap-5 text-xl font-semibold leading-none">

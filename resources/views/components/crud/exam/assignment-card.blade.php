@@ -4,10 +4,19 @@
     'percentage' => 0
 ])
 
+@php
+    $has_errors = collect($errors->keys())->contains(
+        fn($key) => str_starts_with(
+            $key,
+            "form.assignments.$idx."
+        )
+    );
+@endphp
+
 <section
     class="bg-white shadow-[2px_2px_4px_rgba(45,38,35,0.25)] border-pale-oak border-2 rounded-lg flex flex-col gap-10"
     x-data="{
-        open: false,
+        open: @js($has_errors),
         expand: @js(__('common.actions.expand_acc')),
         collapse: @js(__('common.actions.collapse_acc'))
     }"
@@ -22,7 +31,8 @@
             :aria-expanded="open.toString()"
             aria-controls="assignment-{{ $assignment['id'] }}-content"
         >
-            <span class="flex items-center justify-center text-xl font-semibold text-ash-brown bg-linen rounded-full w-8 min-h-8">
+            <span
+                class="flex items-center justify-center text-xl font-semibold text-ash-brown bg-linen rounded-full w-8 min-h-8">
                 {{ $idx+1 }}
             </span>
 
