@@ -232,6 +232,7 @@ return [
         'resources.*.name' => 'nom',
         'resources.*.type' => 'type',
         'resources.*.url' => 'url',
+        'implementations.*.requirements.*.url' => 'url',
         'resources.*.file' => 'fichier',
         'contact_first_name' => 'prénom',
         'contact_last_name' => 'nom',

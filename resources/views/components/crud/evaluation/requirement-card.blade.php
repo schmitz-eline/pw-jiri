@@ -26,7 +26,10 @@
         ? $resource->url
         : null;
 
-    $has_file = $uploaded_file instanceof TemporaryUploadedFile || (!empty($existing_file) && !$remove_file);
+    $has_file = !$remove_file && (
+        $uploaded_file instanceof TemporaryUploadedFile
+        || !empty($existing_file)
+        );
 
     $filename = $uploaded_file instanceof TemporaryUploadedFile
         ? $uploaded_file->getClientOriginalName()
@@ -52,7 +55,7 @@
                 <span class="flex items-center justify-center text-ash-brown bg-pale-oak rounded-full w-8 min-h-8">
                     {{ $idx + 1 }}
                 </span>
-                    <span class="text-shadow-grey">
+                <span class="text-shadow-grey">
                     {{ $requirement->name }}
                 </span>
             </div>
@@ -82,7 +85,8 @@
 
                             @if($has_file)
                                 <div class="flex items-center gap-2 text-ash-brown text-xl font-semibold">
-                                <span class="text-[14px] font-normal uppercase px-2 py-1 rounded-full w-fit bg-pale-oak">
+                                <span
+                                    class="text-[14px] font-normal uppercase px-2 py-1 rounded-full w-fit bg-pale-oak">
                                     .{{ $extension }}
                                 </span>
                                     @if($download_url && !$uploaded_file)
@@ -127,6 +131,10 @@
                     <p class="field__error">{{ $message }}</p>
                     @enderror
 
+                    @error($field)
+                    <p class="field__error">{{ $message }}</p>
+                    @enderror
+
                 @else
                     <x-crud.input-w-label
                         label="{{ __('common.form.labels.resource_url') }}"
@@ -136,7 +144,12 @@
                         wire:model="{{ $field }}.url"
                         :required="false"
                     />
+
                     @error("$field.url")
+                    <p class="field__error">{{ $message }}</p>
+                    @enderror
+
+                    @error($field)
                     <p class="field__error">{{ $message }}</p>
                     @enderror
                 @endif

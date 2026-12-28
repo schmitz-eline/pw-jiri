@@ -45,7 +45,7 @@
     <div class="flex gap-5 items-center self-end w-fit mt-auto">
         <button
             type="button"
-            class="btn btn--cancel"
+            class="btn btn--secondary"
             @click="$dispatch('close-drawer')"
         >
             {{ __('common.actions.cancel') }}

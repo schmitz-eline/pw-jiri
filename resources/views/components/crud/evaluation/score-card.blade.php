@@ -4,12 +4,6 @@
     $id = $implementation->id;
     $field = "form.implementations.$id.score";
 
-    $is_exempt = (bool) data_get(
-        $this->form->implementations,
-        "$id.is_exempt",
-        false
-    );
-
     $is_not_evaluated = (bool) data_get(
         $this->form->implementations,
         "$id.score.is_not_evaluated",

@@ -8,12 +8,20 @@
     $assignment = $implementation->assignment;
     $project = $assignment->project;
     $field = "form.implementations.$implementation->id.is_exempt";
+
+    $has_errors = collect($errors->keys())->contains(
+    fn($key) =>
+        str_starts_with(
+            $key,
+            "form.implementations.$implementation->id."
+        )
+);
 @endphp
 
 <section
     class="bg-white shadow-[2px_2px_4px_rgba(45,38,35,0.25)] border-pale-oak border-2 rounded-lg flex flex-col gap-10"
     x-data="{
-        open: false,
+        open: @js($has_errors),
         expand: @js(__('common.actions.expand_acc')),
         collapse: @js(__('common.actions.collapse_acc'))
     }"

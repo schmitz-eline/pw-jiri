@@ -56,7 +56,7 @@
         @apply text-linen bg-ash-brown
     }
 
-    .btn--delete, .btn--cancel {
+    .btn--delete, .btn--secondary {
         @apply text-ash-brown border-2 border-ash-brown
     }
 
@@ -64,7 +64,7 @@
         @apply bg-soft-blush
     }
 
-    .btn--cancel {
+    .btn--secondary {
         @apply bg-white
     }
 

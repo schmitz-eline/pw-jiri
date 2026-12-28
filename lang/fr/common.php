@@ -215,6 +215,13 @@ return [
             'missing_score' => 'Ce projet doit être noté ou déclaré non évalué.',
             'missing_general_grade' => 'La note générale est obligatoire pour terminer l’évaluation.',
             'missing_general_comment' => 'Le commentaire général est obligatoire pour terminer l’évaluation.',
+            'submissions_incomplete' => 'Tous les livrables doivent être renseignés ou déclarés comme non remis avant de pouvoir être validés.',
+            'submissions_not_validated' => 'Les livrables doivent être validés avant de terminer l’évaluation.',
+        ],
+        'explain' => [
+            'validate_submissions' => 'Valider les livrables enregistre également vos modifications.',
+            'complete_evaluation' => 'Terminer l’évaluation enregistre vos modifications et confirme que l’évaluation est complète.',
+            'completed' => 'L’évaluation est terminée. Vous pouvez encore la modifier jusqu’à la délibération.',
         ],
     ],
 
@@ -254,6 +261,7 @@ return [
         'back_to_contacts' => 'Tous les contacts',
 
         'save' => 'Enregistrer',
+        'save_changes' => 'Enregistrer les modifications',
         'delete' => 'Supprimer',
         'confirm_delete' => 'Oui, supprimer',
         'cancel' => 'Annuler',
@@ -276,6 +284,9 @@ return [
         'chose_file' => 'Choisir un fichier',
         'chose_other_file' => 'Choisir un autre fichier',
         'remove_file' => 'Retirer ce fichier',
+
+        'validate_submissions' => 'Valider les livrables',
+        'complete_evaluation' => 'Terminer l’évaluation',
     ],
 
     'form' => [
@@ -347,6 +358,9 @@ return [
         'delete_contact' => 'Voulez-vous vraiment supprimer ce contact ?',
 
         'evaluation_saved' => 'Évaluation enregistrée avec succès.',
+        'evaluation_completed' => 'Évaluation terminée avec succès.',
+
+        'submissions_validated' => 'Livrables validés avec succès.',
     ],
 
     'loading' => 'Chargement…',

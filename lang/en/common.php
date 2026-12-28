@@ -101,7 +101,7 @@ return [
             'remove_contact' => 'Remove :full_name from the list of :role',
             'add_participant' => 'Add :full_name to :role',
 
-            'create_project' => 'Create the projet',
+            'create_project' => 'Create the project',
             'show_project' => 'View project “:name”',
             'remove_project' => 'Remove project “:name” from the list of assignments',
             'add_assignment' => 'Add project “:name” to assignments',
@@ -213,8 +213,15 @@ return [
         'completion' => [
             'missing_submission' => 'This requirement must be filled in or declared as not handed in.',
             'missing_score' => 'This assignment must be given a grade or declared as not evaluated.',
-            'missing_general_grade' => 'The general grade is required to end the evaluation.',
-            'missing_general_comment' => 'The general comment is required to end the evaluation.',
+            'missing_general_grade' => 'The general grade is required to complete the evaluation.',
+            'missing_general_comment' => 'The general comment is required to complete the evaluation.',
+            'submissions_incomplete' => 'All requirements must be filled in or declared as not handed in before they can be validated.',
+            'submissions_not_validated' => 'The requirements must be validated before completing the evaluation.',
+        ],
+        'explain' => [
+            'validate_submissions' => 'Validating requirements also saves your changes.',
+            'complete_evaluation' => 'Completing the evaluation saves your changes and confirms that the evaluation is complete.',
+            'completed' => 'The evaluation is complete. You can still make changes until deliberation.',
         ],
     ],
 
@@ -254,6 +261,7 @@ return [
         'back_to_contacts' => 'All contacts',
 
         'save' => 'Save',
+        'save_changes' => 'Save changes',
         'delete' => 'Delete',
         'confirm_delete' => 'Yes, delete',
         'cancel' => 'Cancel',
@@ -262,7 +270,7 @@ return [
         'change_photo' => 'Change photo',
         'delete_photo' => 'Delete photo',
 
-        'add' => 'Ajouter',
+        'add' => 'Add',
         'add_resource' => 'Add resource',
         'remove_resource' => 'Remove this resource',
         'remove_contact' => 'Remove this contact',
@@ -276,6 +284,9 @@ return [
         'chose_file' => 'Chose a file',
         'chose_other_file' => 'Chose another file',
         'remove_file' => 'Remove this file',
+
+        'validate_submissions' => 'Validate requirements',
+        'complete_evaluation' => 'Complete evaluation'
     ],
 
     'form' => [
@@ -347,6 +358,9 @@ return [
         'delete_contact' => 'Are you sure you want to delete this contact?',
 
         'evaluation_saved' => 'Evaluation saved successfully.',
+        'evaluation_completed' => 'Evaluation completed successfully.',
+
+        'submissions_validated' => 'Requirements validated successfully.',
     ],
 
     'loading' => 'Loading…',

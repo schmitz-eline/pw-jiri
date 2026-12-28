@@ -91,11 +91,13 @@
             </h2>
 
             @if(!$this->form->hasActiveImplementations())
-                <span class="text-ash-brown text-[14px] leading-none uppercase px-2 py-1 rounded-full w-fit bg-pale-oak">
+                <span
+                    class="text-ash-brown text-[14px] leading-none uppercase px-2 py-1 rounded-full w-fit bg-pale-oak">
                     {{ __('common.evaluation.impression.all_exempt') }}
                 </span>
             @elseif($this->form->allNotEvaluated())
-                <span class="text-ash-brown text-[14px] leading-none uppercase px-2 py-1 rounded-full w-fit bg-pale-oak">
+                <span
+                    class="text-ash-brown text-[14px] leading-none uppercase px-2 py-1 rounded-full w-fit bg-pale-oak">
                     {{ __('common.evaluation.impression.all_not_evaluated') }}
                 </span>
             @else
@@ -105,8 +107,57 @@
             @endif
         </section>
 
-        <x-form.submit-btn class="btn--default self-end">
-            {{ __('common.actions.save') }}
-        </x-form.submit-btn>
+        <div class="flex flex-col gap-3 w-fit items-end self-end">
+            <div class="flex gap-5 items-center">
+                @if(!$participation->submissions_validated_at)
+                    <button
+                        type="button"
+                        class="btn btn--default border-2 border-ash-brown"
+                        wire:click="validateSubmissions"
+                    >
+                        {{ __('common.actions.validate_submissions') }}
+                    </button>
+                @elseif(!$this->isEvaluationCompleted())
+                    <button
+                        type="button"
+                        class="btn btn--default border-2 border-ash-brown"
+                        wire:click="completeEvaluation"
+                    >
+                        {{ __('common.actions.complete_evaluation') }}
+                    </button>
+                @endif
+
+                <x-form.submit-btn class="btn--secondary">
+                    {{ __('common.actions.save_changes') }}
+                </x-form.submit-btn>
+            </div>
+
+            <p class="explain">
+                @if(!$participation->submissions_validated_at)
+                    {{ __('common.evaluation.explain.validate_submissions') }}
+                @elseif(!$this->isEvaluationCompleted())
+                    {{ __('common.evaluation.explain.complete_evaluation') }}
+                @else
+                    {{ __('common.evaluation.explain.completed') }}
+                @endif
+            </p>
+
+            @if(
+                collect($errors->keys())->contains(
+                    fn($key) => preg_match(
+                        '/^form\.implementations\.[^.]+\.requirements\.[^.]+$/',
+                        $key
+                    )
+                )
+            )
+                <p class="field__error">
+                    {{ __('common.evaluation.completion.submissions_incomplete') }}
+                </p>
+            @endif
+
+            @error('submissions')
+            <p class="field__error">{{ $message }}</p>
+            @enderror
+        </div>
     </x-crud.form>
 </main>

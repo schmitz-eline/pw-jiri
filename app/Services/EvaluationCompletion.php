@@ -2,9 +2,7 @@
 
 namespace App\Services;
 
-use App\Models\Implementation;
 use App\Models\Participation;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 
 class EvaluationCompletion
@@ -25,7 +23,7 @@ class EvaluationCompletion
             }
 
             foreach ($implementation->assignment->requirements as $requirement) {
-                $submission = $requirement->submissions
+                $submission = $implementation->submissions
                     ->firstWhere('requirement_id', $requirement->id);
 
                 if ($submission?->is_missing) {
@@ -35,21 +33,13 @@ class EvaluationCompletion
                 $resource = $implementation->resources
                     ->firstWhere('requirement_id', $requirement->id);
 
-                $is_valid = match ($requirement->type) {
-                    'link' => $resource
-                        && $resource->type === 'link'
-                        && filter_var($resource->url, FILTER_VALIDATE_URL),
-
-                    'file' => $resource
-                        && $resource->type === 'file'
-                        && !empty($resource->url)
-                        && Storage::disk(config('filesystems.uploads_disk'))->exists($resource->url),
-
-                    default => false
-                };
-
-                if (!$is_valid) {
-                    $errors["implementations.$implementation->id.requirements.$requirement->id"] = __('common.evaluation.completion.missing_submission');
+                if (
+                    !$submission
+                    || !$resource
+                    || $resource->type !== $requirement->type
+                    || blank($resource->url)
+                ) {
+                    $errors["form.implementations.$implementation->id.requirements.$requirement->id"] = __('common.evaluation.completion.missing_submission');
                 }
             }
         }
@@ -57,10 +47,20 @@ class EvaluationCompletion
         if ($errors) {
             throw ValidationException::withMessages($errors);
         }
+
+        $participation->update([
+            'submissions_validated_at' => now()
+        ]);
     }
 
-    public function validateEvaluation(Participation $participation): void
+    private function validateEvaluation(Participation $participation): void
     {
+        if (!$participation->submissions_validated_at) {
+            throw ValidationException::withMessages([
+                'submissions' => __('common.evaluation.completion.submissions_not_validated')
+            ]);
+        }
+
         $participation->load([
             'exam.user',
             'implementations.scores',
@@ -83,7 +83,7 @@ class EvaluationCompletion
                     $score->grade === null
                     && !$score->is_not_evaluated
                 )) {
-                $errors["implementations.$implementation->id.score.grade"] = __('common.evaluation.completion.missing_score');
+                $errors["form.implementations.$implementation->id.score.grade"] = __('common.evaluation.completion.missing_score');
             }
         }
 
@@ -103,16 +103,36 @@ class EvaluationCompletion
                 );
 
             if ($impression?->grade === null) {
-                $errors['impression.grade'] = __('common.evaluation.completion.missing_general_grade');
+                $errors['form.impression.grade'] = __('common.evaluation.completion.missing_general_grade');
             }
 
             if (!filled($impression?->comment ?? '')) {
-                $errors['impression.comment'] = __('common.evaluation.completion.missing_general_comment');
+                $errors['form.impression.comment'] = __('common.evaluation.completion.missing_general_comment');
             }
         }
 
         if ($errors) {
             throw ValidationException::withMessages($errors);
+        }
+    }
+
+    public function completeEvaluation(Participation $participation): void
+    {
+        $this->validateEvaluation($participation);
+
+        $evaluator = $participation->exam->user;
+
+        $evaluation = $participation->evaluations()->firstOrCreate(
+            [
+                'evaluator_type' => $evaluator->getMorphClass(),
+                'evaluator_id' => $evaluator->id
+            ]
+        );
+
+        if (!$evaluation->completed_at) {
+            $evaluation->update([
+                'completed_at' => now()
+            ]);
         }
     }
 }

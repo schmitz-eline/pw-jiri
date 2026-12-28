@@ -59,7 +59,7 @@
             <div class="flex items-center gap-4">
                 <button
                     type="button"
-                    class="btn btn--cancel"
+                    class="btn btn--secondary"
                     @click="open = false"
                 >
                     {{ __('common.actions.cancel') }}

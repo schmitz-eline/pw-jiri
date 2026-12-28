@@ -6,8 +6,12 @@ use App\Models\Participation;
 use App\Services\ImpressionService;
 use App\Services\ScoreService;
 use App\Services\SubmissionResource;
+use Closure;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\Form;
 use Throwable;
 
@@ -65,8 +69,8 @@ class EvaluationForm extends Form
             }
 
             $score = $implementation->scores
-                ->first(fn($score) => $score->evaluator_type === $participation->exam->user->getMorphClass()
-                    && $score->evaluator_id === $participation->exam->user_id
+                ->first(fn($score) => $score->evaluator_type === $evaluator->getMorphClass()
+                    && $score->evaluator_id === $evaluator->id
                 );
 
             $this->implementations[$implementation->id] = [
@@ -212,6 +216,93 @@ class EvaluationForm extends Form
         unset($implementation);
     }
 
+    private function normalizeGrade(mixed $grade): ?string
+    {
+        return $grade === null
+            ? null
+            : number_format((float)$grade, 2, '.', '');
+    }
+
+    private function evaluationSnapshot(Participation $participation): array
+    {
+        $participation->load([
+            'exam.user',
+            'implementations.scores',
+            'impressions'
+        ]);
+
+        $evaluator = $participation->exam->user;
+        $scores = [];
+
+        foreach ($participation->implementations as $implementation) {
+            $score = $implementation->scores
+                ->first(fn($score) => $score->evaluator_type === $evaluator->getMorphClass()
+                    && $score->evaluator_id === $evaluator->id
+                );
+
+            $scores[$implementation->id] = [
+                'grade' => $this->normalizeGrade($score?->grade),
+                'comment' => $score?->comment ?? '',
+                'is_not_evaluated' => (bool)($score?->is_not_evaluated ?? false)
+            ];
+        }
+
+        $impression = $participation->impressions
+            ->first(fn($impression) => $impression->evaluator_type === $evaluator->getMorphClass()
+                && $impression->evaluator_id === $evaluator->id
+            );
+
+        return [
+            'scores' => $scores,
+            'impression' => [
+                'grade' => $this->normalizeGrade($impression?->grade),
+                'comment' => $impression?->comment ?? ''
+            ]
+        ];
+    }
+
+    private function validateSubmissionsInput(Participation $participation): array
+    {
+        $errors = [];
+
+        foreach ($participation->implementations as $implementation) {
+            $data = $this->implementations[$implementation->id] ?? [];
+
+            if ($data['is_exempt'] ?? false) {
+                continue;
+            }
+
+            foreach ($implementation->assignment->requirements as $requirement) {
+                $requirement_data = $data['requirements'][$requirement->id] ?? [];
+
+                if ($requirement_data['is_missing'] ?? false) {
+                    continue;
+                }
+
+                $resource = $implementation->resources
+                    ->firstWhere('requirement_id', $requirement->id);
+
+                $has_resource = match ($requirement->type) {
+                    'link' => filled(trim($requirement_data['url'] ?? '')),
+                    'file' => ($requirement_data['file'] ?? null) instanceof TemporaryUploadedFile
+                        || (
+                            $resource?->type === 'file'
+                            && filled($resource->url)
+                            && !($requirement_data['remove_file'] ?? false)
+                        ),
+                    default => false
+                };
+
+                if (!$has_resource) {
+                    $errors["form.implementations.$implementation->id.requirements.$requirement->id"] =
+                        __('common.evaluation.completion.missing_submission');
+                }
+            }
+        }
+
+        return $errors;
+    }
+
     /**
      * @throws Throwable
      */
@@ -219,20 +310,64 @@ class EvaluationForm extends Form
         Participation      $participation,
         ScoreService       $score_service,
         ImpressionService  $impression_service,
-        SubmissionResource $resource_service
+        SubmissionResource $resource_service,
+        ?Closure           $after_save = null,
+        bool               $validate_submissions = false
     ): void
     {
-        $this->validate($this->rulesFor($participation));
+        $validator = Validator::make(
+            [
+                'implementations' => $this->implementations,
+                'impression' => $this->impression
+            ],
+            $this->rulesFor($participation)
+        );
+
+        $errors = $validate_submissions
+            ? $this->validateSubmissionsInput($participation)
+            : [];
+
+        if ($validator->fails()) {
+            foreach ($validator->errors()->messages() as $field => $messages) {
+                $errors["form.$field"] = $messages;
+            }
+        }
+
+        if ($errors) {
+            throw ValidationException::withMessages($errors);
+        }
 
         try {
             DB::transaction(function () use (
                 $participation,
                 $score_service,
                 $impression_service,
-                $resource_service
+                $resource_service,
+                $after_save
             ) {
+                $submissions_changed = false;
+
+                $participation = Participation::query()
+                    ->lockForUpdate()
+                    ->findOrFail($participation->id);
+
+                $participation->load([
+                    'exam.user',
+                    'implementations.assignment.requirements',
+                    'implementations.resources',
+                    'implementations.submissions',
+                    'implementations.scores',
+                    'impressions'
+                ]);
+
+                $before = $this->evaluationSnapshot($participation);
+
                 foreach ($participation->implementations as $implementation) {
                     $is_exempt = $this->implementations[$implementation->id]['is_exempt'] ?? false;
+
+                    if ((bool)$implementation->is_exempt !== (bool)$is_exempt) {
+                        $submissions_changed = true;
+                    }
 
                     $implementation->update(['is_exempt' => $is_exempt]);
 
@@ -248,7 +383,13 @@ class EvaluationForm extends Form
 
                     foreach ($implementation->assignment->requirements as $requirement) {
                         $data = $this->implementations[$implementation->id]['requirements'][$requirement->id] ?? [];
-                        $resource_service->save($implementation, $requirement, $data);
+                        if ($resource_service->save(
+                            $implementation,
+                            $requirement,
+                            $data
+                        )) {
+                            $submissions_changed = true;
+                        }
                     }
                 }
 
@@ -258,6 +399,31 @@ class EvaluationForm extends Form
                         $participation->exam->user,
                         $this->impression
                     );
+                }
+
+                $after = $this->evaluationSnapshot(
+                    $participation->fresh()
+                );
+
+                $evaluation_changed = $before !== $after;
+
+                if ($submissions_changed) {
+                    $participation->update([
+                        'submissions_validated_at' => null
+                    ]);
+                }
+
+                if ($submissions_changed || $evaluation_changed) {
+                    $evaluator = $participation->exam->user;
+
+                    $participation->evaluations()
+                        ->where('evaluator_type', $evaluator->getMorphClass())
+                        ->where('evaluator_id', $evaluator->id)
+                        ->update(['completed_at' => null]);
+                }
+
+                if ($after_save !== null) {
+                    $after_save($participation);
                 }
             });
         } catch (Throwable $exception) {
