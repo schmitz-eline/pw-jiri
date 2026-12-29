@@ -48,6 +48,10 @@
         @apply text-ash-brown text-[14px] font-semibold leading-[1.4]
     }
 
+    .incomplete-result {
+        @apply text-ash-brown text-xl font-semibold leading-[1.4] max-w-150
+    }
+
     .btn {
         @apply font-semibold text-xl px-3 py-2 rounded-sm w-fit cursor-pointer flex gap-3 items-center
     }
@@ -437,16 +441,32 @@
         @apply min-w-full
     }
 
+    .evaluation-progress table {
+        @apply table-fixed border-separate border-spacing-0
+    }
+
+    .evaluation-progress tbody th,
+    .evaluation-progress tbody td,
+    .evaluation-progress tfoot th,
+    .evaluation-progress tfoot td,
     tbody tr {
         @apply border-t-2 border-t-dusty-taupe
     }
 
+    .evaluation-progress tr {
+        @apply divide-x-2 divide-dusty-taupe
+    }
+
     th, td {
-        @apply p-3 text-shadow-grey text-xl text-left font-semibold
+        @apply p-3 text-shadow-grey text-xl text-left font-semibold leading-none
     }
 
     th {
         @apply bg-pale-oak
+    }
+
+    .evaluation-progress thead th {
+        @apply w-50 min-w-50 leading-[1.4]
     }
 
     td {
@@ -455,6 +475,20 @@
 
     td.actions {
         @apply flex items-center justify-end gap-4
+    }
+
+    .evaluation-progress tfoot th {
+        @apply bg-pale-oak whitespace-nowrap sticky left-0 z-1
+    }
+
+    td.exempt,
+    td.weighted-average {
+        @apply bg-dusty-taupe
+    }
+
+    td.assignment-average,
+    td.not_evaluated {
+        @apply bg-linen
     }
 
     /* Pagination */

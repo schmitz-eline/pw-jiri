@@ -223,6 +223,14 @@ return [
             'complete_evaluation' => 'Terminer l’évaluation enregistre vos modifications et confirme que l’évaluation est complète.',
             'completed' => 'L’évaluation est terminée. Vous pouvez encore la modifier jusqu’à la délibération.',
         ],
+        'progress' => [
+            'title' => 'Suivi de l’évaluation',
+            'lead_teacher' => 'Moi',
+            'coeff' => 'Coeff.',
+            'assignment_average' => 'Moyenne',
+            'weighted_average' => 'Moyenne pondérée provisoire',
+            'incomplete' => 'Résultat provisoire incomplet : certains projets ne possèdent aucune note.',
+        ],
     ],
 
     'settings' => [

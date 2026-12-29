@@ -5,6 +5,7 @@ use App\Models\Evaluation;
 use App\Models\Exam;
 use App\Models\Participation;
 use App\Services\EvaluationCompletion;
+use App\Services\EvaluationProgress;
 use App\Services\ImpressionService;
 use App\Services\PerformanceService;
 use App\Services\ScoreService;
@@ -22,6 +23,8 @@ class extends Component {
     public Participation $participation;
 
     public EvaluationForm $form;
+
+    public array $evaluation_progress = [];
 
     use AuthorizesRequests, WithFileUploads;
 
@@ -48,6 +51,9 @@ class extends Component {
         ]);
 
         $this->form->setParticipation($this->participation);
+
+        $this->evaluation_progress = app(EvaluationProgress::class)
+            ->build($this->participation);
     }
 
     public function removeRequirementFile(string $implementation_id, string $requirement_id): void
@@ -92,6 +98,9 @@ class extends Component {
             'impressions',
             'evaluations'
         ]);
+
+        $this->evaluation_progress = app(EvaluationProgress::class)
+            ->build($this->participation);
     }
 
     public function validateSubmissions(
@@ -172,6 +181,13 @@ class extends Component {
         $requirement_id = $matches[2];
 
         $this->form->implementations[$implementation_id]['requirements'][$requirement_id]['remove_file'] = false;
+    }
+
+    public function refreshEvaluationProgress(EvaluationProgress $progress_service): void
+    {
+        $this->authorize('update', $this->exam);
+        $this->evaluation_progress = $progress_service
+            ->build($this->participation);
     }
 
     public function save(

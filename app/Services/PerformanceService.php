@@ -5,10 +5,10 @@ namespace App\Services;
 use App\Models\Participation;
 use App\Models\Performance;
 
-class PerformanceService
+readonly class PerformanceService
 {
     public function __construct(
-        private readonly WeightedGradeCalculator $calculator
+        private WeightedGradeCalculator $calculator
     )
     {
     }
@@ -22,9 +22,9 @@ class PerformanceService
         $previous_grade = $performance->calculated_grade;
         $previous_incomplete = $performance->is_incomplete;
 
-        $new_grade = $result['grade'] === null
+        $new_grade = $result['weighted_average'] === null
             ? null
-            : number_format($result['grade'], 2, '.', '');
+            : number_format($result['weighted_average'], 2, '.', '');
 
         $grade_changed = $previous_grade !== $new_grade;
 
