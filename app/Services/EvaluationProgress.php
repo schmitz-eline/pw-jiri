@@ -17,6 +17,7 @@ readonly class EvaluationProgress
     {
         $participation->load([
             'exam.user',
+            'exam.assignments',
             'exam.participations.contact',
             'implementations.assignment.project',
             'implementations.scores'
@@ -24,18 +25,23 @@ readonly class EvaluationProgress
 
         $exam = $participation->exam;
         $lead_teacher = $exam->user;
+
+        $percentages = AssignmentWeights::percentages(
+            $exam->assignments
+        );
+
         $evaluators = collect([
             [
                 'type' => $lead_teacher->getMorphClass(),
                 'id' => $lead_teacher->id,
-                'name' => mb_strtoupper($lead_teacher->last_name, 'UTF-8') . ' ' . $lead_teacher->first_name . ' (' . __('common.exams.participants.lead_teacher') . ')'
+                'name' => __('common.evaluation.progress.lead_teacher')
             ]
         ]);
 
         $external_evaluators = $exam->participations
             ->where('role', Participation::ROLE_EVALUATOR)
             ->sortBy(
-                fn($evaluator) => $evaluator->contact->last_name . ' ' . $evaluator->contact->first_name
+                fn($evaluator) => mb_strtolower($evaluator->contact->last_name . ' ' . $evaluator->contact->first_name, 'UTF-8')
             );
 
         foreach ($external_evaluators as $evaluator) {
@@ -75,7 +81,7 @@ readonly class EvaluationProgress
             $assignments[] = [
                 'name' => $assignment->project->name,
                 'coefficient' => $result['coefficient'],
-                'effective_coefficient' => $result['effective_coefficient'],
+                'percentage' => $percentages[$assignment->id] ?? 0,
                 'is_exempt' => $result['is_exempt'],
                 'assignment_average' => $result['assignment_average'],
                 'scores' => $scores

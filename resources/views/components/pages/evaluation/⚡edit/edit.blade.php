@@ -165,4 +165,17 @@
             </div>
         </div>
     </x-crud.form>
+
+    <section
+        class="flex flex-col gap-5"
+        wire:poll.visible.15s="refreshEvaluationProgress"
+    >
+        <h2 class="secondary-title" id="evaluation-progress-title">
+            {{ __('common.evaluation.progress.title') }}
+        </h2>
+        <x-ui.evaluation-progress
+            :participation="$participation"
+            :progress="$evaluation_progress"
+        />
+    </section>
 </main>

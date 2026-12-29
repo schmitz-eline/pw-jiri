@@ -223,6 +223,14 @@ return [
             'complete_evaluation' => 'Completing the evaluation saves your changes and confirms that the evaluation is complete.',
             'completed' => 'The evaluation is complete. You can still make changes until deliberation.',
         ],
+        'progress' => [
+            'title' => 'Evaluation progress',
+            'lead_teacher' => 'Me',
+            'coeff' => 'Coeff.',
+            'assignment_average' => 'Average',
+            'weighted_average' => 'Provisional weighted average',
+            'incomplete' => 'Incomplete provisional result: some assignments do not have any grade.',
+        ],
     ],
 
     'settings' => [
