@@ -6,6 +6,7 @@ use App\Models\Exam;
 use App\Models\Participation;
 use App\Services\EvaluationCompletion;
 use App\Services\ImpressionService;
+use App\Services\PerformanceService;
 use App\Services\ScoreService;
 use App\Services\SubmissionResource;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
@@ -65,6 +66,7 @@ class extends Component {
         ScoreService       $score_service,
         ImpressionService  $impression_service,
         SubmissionResource $resource_service,
+        PerformanceService $performance_service,
         ?Closure           $after_save = null,
         bool               $validate_submissions = false
     ): void
@@ -76,6 +78,7 @@ class extends Component {
             $score_service,
             $impression_service,
             $resource_service,
+            $performance_service,
             $after_save,
             $validate_submissions
         );
@@ -95,6 +98,7 @@ class extends Component {
         ScoreService         $score_service,
         ImpressionService    $impression_service,
         SubmissionResource   $resource_service,
+        PerformanceService   $performance_service,
         EvaluationCompletion $completion_service
     ): void
     {
@@ -102,6 +106,7 @@ class extends Component {
             $score_service,
             $impression_service,
             $resource_service,
+            $performance_service,
             fn($participation) => $completion_service->validateSubmissions($participation),
             true
         );
@@ -116,6 +121,7 @@ class extends Component {
         ScoreService         $score_service,
         ImpressionService    $impression_service,
         SubmissionResource   $resource_service,
+        PerformanceService   $performance_service,
         EvaluationCompletion $completion_service
     ): void
     {
@@ -123,6 +129,7 @@ class extends Component {
             $score_service,
             $impression_service,
             $resource_service,
+            $performance_service,
             fn($participation) => $completion_service->completeEvaluation($participation),
             true
         );
@@ -170,13 +177,15 @@ class extends Component {
     public function save(
         ScoreService       $score_service,
         ImpressionService  $impression_service,
-        SubmissionResource $resource_service
+        SubmissionResource $resource_service,
+        PerformanceService $performance_service,
     ): void
     {
         $this->persistEvaluation(
             $score_service,
             $impression_service,
-            $resource_service
+            $resource_service,
+            $performance_service
         );
 
         $this->dispatch(
