@@ -4,6 +4,7 @@ namespace App\Livewire\Forms;
 
 use App\Models\Participation;
 use App\Services\ImpressionService;
+use App\Services\PerformanceService;
 use App\Services\ScoreService;
 use App\Services\SubmissionResource;
 use Closure;
@@ -311,6 +312,7 @@ class EvaluationForm extends Form
         ScoreService       $score_service,
         ImpressionService  $impression_service,
         SubmissionResource $resource_service,
+        PerformanceService $performance_service,
         ?Closure           $after_save = null,
         bool               $validate_submissions = false
     ): void
@@ -343,6 +345,7 @@ class EvaluationForm extends Form
                 $score_service,
                 $impression_service,
                 $resource_service,
+                $performance_service,
                 $after_save
             ) {
                 $submissions_changed = false;
@@ -400,6 +403,8 @@ class EvaluationForm extends Form
                         $this->impression
                     );
                 }
+
+                $performance_service->sync($participation);
 
                 $after = $this->evaluationSnapshot(
                     $participation->fresh()

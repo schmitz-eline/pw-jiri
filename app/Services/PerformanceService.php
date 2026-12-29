@@ -31,6 +31,11 @@ class PerformanceService
         $incomplete_changed = $performance->exists
             && $previous_incomplete !== $result['is_incomplete'];
 
+        $performance->fill([
+            'calculated_grade' => $new_grade,
+            'is_incomplete' => $result['is_incomplete']
+        ]);
+
         if (
             $performance->exists
             && $performance->deliberated_grade !== null
