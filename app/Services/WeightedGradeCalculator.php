@@ -14,7 +14,7 @@ class WeightedGradeCalculator
         ]);
 
         $assignments = [];
-        $weighted_sum = 0.0;
+        $weighted_grades_sum = 0.0;
         $total_coefficient = 0;
         $has_missing_grades = false;
 
@@ -24,7 +24,7 @@ class WeightedGradeCalculator
 
             if ($implementation->is_exempt) {
                 $assignments[$assignment->id] = [
-                    'average' => null,
+                    'assignment_average' => null,
                     'coefficient' => $coefficient,
                     'effective_coefficient' => 0,
                     'is_exempt' => true,
@@ -33,20 +33,20 @@ class WeightedGradeCalculator
                 continue;
             }
 
-            $grades = $implementation->scores
+            $assignment_grades = $implementation->scores
                 ->filter(
                     fn($score) => !$score->is_not_evaluated && $score->grade !== null
                 )
                 ->map(fn($score) => (float)$score->grade);
 
-            $has_grades = $grades->isNotEmpty();
+            $has_grades = $assignment_grades->isNotEmpty();
 
             if (!$has_grades) {
                 $has_missing_grades = true;
             }
 
-            $average = $has_grades
-                ? $grades->avg()
+            $assignment_average = $has_grades
+                ? $assignment_grades->avg()
                 : null;
 
             $effective_coefficient = $has_grades
@@ -54,14 +54,14 @@ class WeightedGradeCalculator
                 : 0;
 
             if ($has_grades) {
-                $weighted_sum += $average * $coefficient;
+                $weighted_grades_sum += $assignment_average * $coefficient;
                 $total_coefficient += $coefficient;
             }
 
             $assignments[$assignment->id] = [
-                'average' => $average === null
+                'assignment_average' => $assignment_average === null
                     ? null
-                    : round($average, 2),
+                    : round($assignment_average, 2),
                 'coefficient' => $coefficient,
                 'effective_coefficient' => $effective_coefficient,
                 'is_exempt' => false,
@@ -70,8 +70,8 @@ class WeightedGradeCalculator
         }
 
         return [
-            'grade' => $total_coefficient > 0
-                ? round($weighted_sum / $total_coefficient, 2)
+            'weighted_average' => $total_coefficient > 0
+                ? round($weighted_grades_sum / $total_coefficient, 2)
                 : null,
             'is_incomplete' => $has_missing_grades || $total_coefficient === 0,
             'assignments' => $assignments
