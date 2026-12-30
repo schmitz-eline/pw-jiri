@@ -41,6 +41,14 @@ class ExamPolicy
     }
 
     /**
+     * Determine whether the user can update the model status.
+     */
+    public function transition(User $user, Exam $exam): bool
+    {
+        return $user->id === $exam->user_id;
+    }
+
+    /**
      * Determine whether the user can delete the model.
      */
     public function delete(User $user, Exam $exam): bool

@@ -239,11 +239,11 @@
     }
 
     .field__error, .feedback {
-        @apply text-error text-xl font-semibold
+        @apply text-xl font-semibold leading-[1.4]
     }
 
     .field__error {
-        @apply text-error leading-[1.4]
+        @apply text-error
     }
 
     .feedback {
@@ -265,8 +265,7 @@
         @apply mt-10
     }
 
-    .resources__section,
-    .assignment-picker__section {
+    .resources__section {
         @apply mb-10
     }
 

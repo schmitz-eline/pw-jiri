@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\ExamStatus;
 use App\Livewire\Concerns\HasAssignments;
 use App\Livewire\Concerns\HasParticipants;
 use App\Livewire\Concerns\HasRequirements;
@@ -7,7 +8,11 @@ use App\Livewire\Forms\ContactForm;
 use App\Livewire\Forms\ExamForm;
 use App\Livewire\Forms\ProjectForm;
 use App\Models\Exam;
+use App\Services\ExamLifecycle;
+use App\Services\ExamReadiness;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
@@ -83,10 +88,54 @@ class extends Component {
         $project = $this->projectForm->store();
         $this->addProject($project->id);
         $this->dispatch(
-            'success',
+            'success-message',
             message: __('common.modal_messages.project_created')
         );
         $this->dispatch('close-drawer');
+    }
+
+    public function completePreparation(
+        ExamReadiness $readiness,
+        ExamLifecycle $lifecycle
+    ): void
+    {
+        $this->authorize('transition', $this->exam);
+        $this->authorize('update', $this->exam);
+
+        DB::transaction(function () use ($readiness, $lifecycle) {
+            $exam = Exam::query()
+                ->whereKey($this->exam->getKey())
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($exam->status !== ExamStatus::Draft) {
+                throw ValidationException::withMessages([
+                    'lifecycle' => __('common.exams.transitions.invalid_status')
+                ]);
+            }
+
+            $this->form->exam = $exam;
+            $this->form->update();
+
+            $issues = $readiness->issues($exam);
+
+            if ($issues !== []) {
+                throw ValidationException::withMessages(
+                    collect($issues)->mapWithKeys(
+                        fn($message, $key) => ["form.$key" => $message]
+                    )->all()
+                );
+            }
+
+            $lifecycle->transitionTo($exam, ExamStatus::Upcoming);
+        });
+
+        $this->exam->refresh();
+
+        $this->dispatch(
+            'success-message',
+            message: __('common.modal_messages.exam_preparation_completed')
+        );
     }
 
     public function delete(): void
