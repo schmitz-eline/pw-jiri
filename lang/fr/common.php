@@ -110,6 +110,13 @@ return [
             'remove_requirement' => 'Retirer ce livrable',
         ],
         'aria_results' => 'résultat(s)',
+
+        'transitions' => [
+            'readiness' => [
+                'no_students' => 'Ajoutez au moins un étudiant avant de poursuivre.',
+                'no_assignments' => 'Ajoutez au moins un projet avant de poursuivre.',
+            ],
+        ],
     ],
 
     'projects' => [
