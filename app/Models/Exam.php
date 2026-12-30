@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\ExamStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -18,7 +19,8 @@ class Exam extends Model
     protected $casts = [
         'date' => 'date',
         'start_time' => 'datetime',
-        'end_time' => 'datetime'
+        'end_time' => 'datetime',
+        'status' => ExamStatus::class
     ];
 
     public function user(): BelongsTo

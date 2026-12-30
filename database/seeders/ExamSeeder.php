@@ -11,7 +11,7 @@ class ExamSeeder extends Seeder
     public function run(): void
     {
         User::all()->each(function ($user) {
-            Exam::factory()->count(rand(5, 10))->for($user)->create();
+            Exam::factory()->count(3)->for($user)->create();
         });
     }
 }
