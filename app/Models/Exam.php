@@ -16,6 +16,9 @@ class Exam extends Model
 {
     use HasUuids, HasFactory;
 
+    /**
+     * @property ExamStatus $status
+     */
     protected $casts = [
         'date' => 'date',
         'start_time' => 'datetime',
