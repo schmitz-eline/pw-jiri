@@ -52,12 +52,17 @@
         </div>
     </div>
 
-    <x-crud.exam.participant-picker
-        section_title="{{ trans_choice('common.exams.participants.student', count($form->students)) }}"
-        :selected_contacts="$form->students"
-        label="{{ __('common.form.labels.search_contact') }}"
-        participant_role="student"
-    />
+    <div class="flex flex-col gap-3">
+        <x-crud.exam.participant-picker
+            section_title="{{ trans_choice('common.exams.participants.student', count($form->students)) }}"
+            :selected_contacts="$form->students"
+            label="{{ __('common.form.labels.search_contact') }}"
+            participant_role="student"
+        />
+        @error('form.students')
+        <p class="field__error">{{ $message }}</p>
+        @enderror
+    </div>
 
     <x-crud.exam.participant-picker
         section_title="{{ trans_choice('common.exams.participants.evaluator', count($form->evaluators) + 1) }}"
@@ -66,11 +71,16 @@
         participant_role="evaluator"
     />
 
-    <x-crud.exam.assignment-picker
-        section_title="{{ trans_choice('common.exams.assignments.assignment', count($form->assignments)) }}"
-        :selected_projects="$form->assignments"
-        label="{{ __('common.form.labels.search_project') }}"
-    />
+    <div class="flex flex-col gap-3 mb-10">
+        <x-crud.exam.assignment-picker
+            section_title="{{ trans_choice('common.exams.assignments.assignment', count($form->assignments)) }}"
+            :selected_projects="$form->assignments"
+            label="{{ __('common.form.labels.search_project') }}"
+        />
+        @error('form.assignments')
+        <p class="field__error">{{ $message }}</p>
+        @enderror
+    </div>
 
     @if($action === 'create')
         <x-form.submit-btn class="btn--default self-end mt-auto">

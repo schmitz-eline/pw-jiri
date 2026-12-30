@@ -112,6 +112,7 @@ return [
         'aria_results' => 'result(s)',
 
         'transitions' => [
+            'invalid_status' => 'This action is no longer available for the current status of the exam.',
             'readiness' => [
                 'no_students' => 'Add at least one student before proceeding.',
                 'no_assignments' => 'Add at least one assignment before proceeding.',
@@ -269,6 +270,8 @@ return [
         'create_exam' => 'Prepare a new exam',
         'back_to_exams' => 'All exams',
 
+        'complete_preparation' => 'Complete preparation',
+
         'create_project' => 'Create a new project',
         'back_to_projects' => 'All projects',
 
@@ -357,10 +360,13 @@ return [
     ],
 
     'modal_messages' => [
-        'exam_created' => 'Exam prepared successfully.',
+        'exam_created' => 'Exam created successfully.',
         'exam_updated' => 'Exam updated successfully.',
         'exam_deleted' => 'Exam deleted successfully.',
         'delete_exam' => 'Are you sure you want to delete this exam?',
+
+        'complete_preparation' => 'Please confirm that the preparation for this exam is complete.',
+        'exam_preparation_completed' => 'Exam preparation is complete.',
 
         'project_created' => 'Project created successfully.',
         'project_updated' => 'Project updated successfully.',

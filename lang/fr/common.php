@@ -112,6 +112,7 @@ return [
         'aria_results' => 'résultat(s)',
 
         'transitions' => [
+            'invalid_status' => 'Cette action n’est plus disponible pour le statut actuel de l’épreuve.',
             'readiness' => [
                 'no_students' => 'Ajoutez au moins un étudiant avant de poursuivre.',
                 'no_assignments' => 'Ajoutez au moins un projet avant de poursuivre.',
@@ -269,6 +270,8 @@ return [
         'create_exam' => 'Préparer une nouvelle épreuve',
         'back_to_exams' => 'Toutes les épreuves',
 
+        'complete_preparation' => 'Terminer la préparation',
+
         'create_project' => 'Créer un nouveau projet',
         'back_to_projects' => 'Tous les projets',
 
@@ -357,10 +360,13 @@ return [
     ],
 
     'modal_messages' => [
-        'exam_created' => 'Épreuve préparée avec succès.',
+        'exam_created' => 'Épreuve créée avec succès.',
         'exam_updated' => 'Épreuve mise à jour avec succès.',
         'exam_deleted' => 'Épreuve supprimée avec succès.',
         'delete_exam' => 'Voulez-vous vraiment supprimer cette épreuve ?',
+
+        'complete_preparation' => 'Confirmez-vous que la préparation de cette épreuve est terminée ?',
+        'exam_preparation_completed' => 'La préparation de l’épreuve est terminée.',
 
         'project_created' => 'Projet créé avec succès.',
         'project_updated' => 'Projet mis à jour avec succès.',

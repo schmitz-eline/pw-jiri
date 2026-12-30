@@ -1,5 +1,22 @@
+@php use App\Enums\ExamStatus; @endphp
+
 <main class="app__main-content relative">
-    <h1 class="primary-title">{{ $exam->name }}</h1>
+    <div class="grid grid-cols-[auto_1fr] gap-10">
+        <h1 class="primary-title">{{ $exam->name }}</h1>
+
+        <div class="flex flex-col gap-3">
+            @if($exam->status === ExamStatus::Draft)
+                <x-ui.lifecycle-action
+                    message="{{ __('common.modal_messages.complete_preparation') }}"
+                    action="completePreparation"
+                    label="{{ __('common.actions.complete_preparation') }}"
+                />
+            @endif
+            @error('lifecycle')
+            <p class="field__error self-end">{{ $message }}</p>
+            @enderror
+        </div>
+    </div>
 
     <x-crud.exam.exam-form action="edit" :form="$form"/>
 
