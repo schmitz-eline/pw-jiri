@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\ExamStatus;
 use App\Models\Exam;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -43,6 +44,8 @@ class ExamFactory extends Factory
             'date' => $date->format('Y-m-d'),
             'start_time' => '08:30',
             'end_time' => '17:30',
+
+            'status' => ExamStatus::Draft->value
         ];
     }
 }
