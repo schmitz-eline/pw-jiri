@@ -110,6 +110,13 @@ return [
             'remove_requirement' => 'Remove this requirement',
         ],
         'aria_results' => 'result(s)',
+
+        'transitions' => [
+            'readiness' => [
+                'no_students' => 'Add at least one student before proceeding.',
+                'no_assignments' => 'Add at least one assignment before proceeding.',
+            ],
+        ],
     ],
 
     'projects' => [
