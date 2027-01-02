@@ -2,10 +2,14 @@
 
 namespace App\Livewire\Concerns;
 
+use App\Enums\ExamStatus;
 use App\Models\Contact;
 use Illuminate\Support\Collection;
 use Livewire\Attributes\Computed;
 
+/**
+ * @method void authorizeExamChange(string $ability)
+ */
 trait HasParticipants
 {
     public string $students_search = '';
@@ -58,27 +62,31 @@ trait HasParticipants
 
     public function addStudent(string $contact_id): void
     {
+        $this->authorizeExamChange('updateParticipants');
         $this->addContact($contact_id, 'students');
     }
 
     public function addEvaluator(string $contact_id): void
     {
+        $this->authorizeExamChange('updateParticipants');
         $this->addContact($contact_id, 'evaluators');
     }
 
     public function removeStudent(string $contact_id): void
     {
+        $this->authorizeExamChange('updateParticipants');
         $this->removeContact($contact_id, 'students');
     }
 
     public function removeEvaluator(string $contact_id): void
     {
+        $this->authorizeExamChange('updateParticipants');
         $this->removeContact($contact_id, 'evaluators');
     }
 
     private function addContact(string $contact_id, string $target): void
     {
-        $contact = Contact::findOrFail($contact_id);
+        $contact = auth()->user()->contacts()->findOrFail($contact_id);
 
         if (collect($this->form->{$target})->contains('id', $contact->id)) {
             return;
@@ -97,6 +105,22 @@ trait HasParticipants
 
     private function removeContact(string $contact_id, string $target): void
     {
+        $this->authorizeExamChange('updateParticipants');
+
+        $contact = collect($this->form->{$target})
+            ->firstWhere('id', $contact_id);
+
+        if (!$contact) {
+            return;
+        }
+
+        if (
+            $this->form->exam?->status === ExamStatus::Ongoing
+            && !empty($contact['participation_id'])
+        ) {
+            return;
+        }
+
         $this->form->{$target} = collect($this->form->{$target})
             ->reject(
                 fn($student) => $student['id'] === $contact_id

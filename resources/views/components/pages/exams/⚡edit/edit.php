@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\ExamStatus;
+use App\Livewire\Concerns\AuthorizesExamChanges;
 use App\Livewire\Concerns\HasAssignments;
 use App\Livewire\Concerns\HasParticipants;
 use App\Livewire\Concerns\HasRequirements;
@@ -19,7 +20,11 @@ use Livewire\Component;
 new #[Title('common.exams.page_titles.edit')]
 class extends Component {
 
-    use AuthorizesRequests, HasParticipants, HasAssignments, HasRequirements;
+    use AuthorizesRequests,
+        AuthorizesExamChanges,
+        HasParticipants,
+        HasAssignments,
+        HasRequirements;
 
     public Exam $exam;
     public ExamForm $form;
@@ -30,7 +35,7 @@ class extends Component {
 
     public function mount(Exam $exam): void
     {
-        $this->authorize('update', $exam);
+        $this->authorize('view', $exam);
 
         $this->form->setExam(
             $exam->load([
@@ -44,8 +49,26 @@ class extends Component {
 
     public function save(): void
     {
-        $this->authorize('update', $this->form->exam);
-        $this->form->update();
+        $this->exam->refresh();
+
+        if ($this->exam->status === ExamStatus::Ongoing) {
+            $this->authorize('updateParticipants', $this->exam);
+
+            $this->form->updateParticipants();
+
+            $this->form->setExam(
+                $this->exam->fresh()->load([
+                    'students',
+                    'evaluators',
+                    'assignments.project',
+                    'assignments.requirements'
+                ])
+            );
+        } else {
+            $this->authorize('update', $this->exam);
+            $this->form->update();
+        }
+
         $this->dispatch(
             'success-message',
             message: __('common.modal_messages.exam_updated')
@@ -110,7 +133,7 @@ class extends Component {
 
             if ($exam->status !== ExamStatus::Draft) {
                 throw ValidationException::withMessages([
-                    'lifecycle' => __('common.exams.transitions.invalid_status')
+                    'lifecycle' => __('common.exams.lifecycle.invalid_status')
                 ]);
             }
 

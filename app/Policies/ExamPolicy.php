@@ -2,9 +2,9 @@
 
 namespace App\Policies;
 
+use App\Enums\ExamStatus;
 use App\Models\Exam;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
 
 class ExamPolicy
 {
@@ -37,7 +37,32 @@ class ExamPolicy
      */
     public function update(User $user, Exam $exam): bool
     {
-        return $user->id === $exam->user_id;
+        return $user->id === $exam->user_id
+            && in_array(
+                $exam->status,
+                [
+                    ExamStatus::Draft,
+                    ExamStatus::Upcoming
+                ],
+                true
+            );
+    }
+
+    /**
+     * Determine whether the user can update the model participants.
+     */
+    public function updateParticipants(User $user, Exam $exam): bool
+    {
+        return $user->id === $exam->user_id
+            && in_array(
+                $exam->status,
+                [
+                    ExamStatus::Draft,
+                    ExamStatus::Upcoming,
+                    ExamStatus::Ongoing
+                ],
+                true
+            );
     }
 
     /**

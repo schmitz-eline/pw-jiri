@@ -3,6 +3,9 @@
     'selected_contacts',
     'label',
     'participant_role',
+    'can_add' => true,
+    'can_remove' => true,
+    'can_remove_new' => false
 ])
 
 @php
@@ -59,109 +62,111 @@
             ({{ $participant_role === 'student' ? count($selected_contacts) : count($selected_contacts)+1 }})
         </h2>
 
-        <div
-            class="participant-picker__search"
-            @click.outside="
-                highlightedIndex = null;
-                open = false;
-            "
-        >
-            <div class="relative">
-                <div class="participant-picker__search-field">
-                    <label for="{{ $id }}" class="sr-only">{{ $label }}</label>
-                    <input
-                        type="search"
-                        id="{{ $id }}"
-                        class="bg-white"
-                        placeholder="{{ __('common.form.placeholders.search_contact') }}"
-                        wire:model.live.debounce.300ms="{{ $search_model }}"
-                        enterkeyhint="search"
-                        role="combobox"
-                        autocomplete="off"
-                        aria-autocomplete="list"
-                        aria-haspopup="listbox"
-                        :aria-expanded="open"
-                        aria-controls="{{ $id }}-results"
-                        x-ref="search"
-                        @input="
-                            highlightedIndex = null;
-                            open = true;
-                        "
-                        @keydown.enter.prevent="
-                            const buttons = $refs.results?.querySelectorAll('.search-result');
-                            buttons?.[highlightedIndex]?.click();
-                        "
-                        @keydown.escape.prevent="
-                            highlightedIndex = null;
-                            open = false;
-                        "
-                    />
-                    <x-icons.search width="20" height="20" color="var(--color-dusty-taupe)"/>
+        @if($can_add)
+            <div
+                class="participant-picker__search"
+                @click.outside="
+                    highlightedIndex = null;
+                    open = false;
+                "
+            >
+                <div class="relative">
+                    <div class="participant-picker__search-field">
+                        <label for="{{ $id }}" class="sr-only">{{ $label }}</label>
+                        <input
+                            type="search"
+                            id="{{ $id }}"
+                            class="bg-white"
+                            placeholder="{{ __('common.form.placeholders.search_contact') }}"
+                            wire:model.live.debounce.300ms="{{ $search_model }}"
+                            enterkeyhint="search"
+                            role="combobox"
+                            autocomplete="off"
+                            aria-autocomplete="list"
+                            aria-haspopup="listbox"
+                            :aria-expanded="open"
+                            aria-controls="{{ $id }}-results"
+                            x-ref="search"
+                            @input="
+                                highlightedIndex = null;
+                                open = true;
+                            "
+                            @keydown.enter.prevent="
+                                const buttons = $refs.results?.querySelectorAll('.search-result');
+                                buttons?.[highlightedIndex]?.click();
+                            "
+                            @keydown.escape.prevent="
+                                highlightedIndex = null;
+                                open = false;
+                            "
+                        />
+                        <x-icons.search width="20" height="20" color="var(--color-dusty-taupe)"/>
+                    </div>
+
+                    @if(strlen(trim($this->{$search_model})) >= 2 && $available_contacts->isNotEmpty())
+                        <ul
+                            class="participant-picker__search-results"
+                            id="{{ $id }}-results"
+                            role="listbox"
+                            x-ref="results"
+                            x-show="open"
+                        >
+                            @foreach($available_contacts as $index => $contact)
+                                <li role="option">
+                                    <button
+                                        type="button"
+                                        wire:click="{{ $add_method }}('{{ $contact->id }}')"
+                                        aria-label="{{ __('common.exams.actions.add_participant', ['full_name' => mb_strtoupper($contact['last_name'], 'UTF-8') . ' ' . $contact['first_name'], 'role' => mb_strtolower($role, 'UTF-8')]) }}"
+                                        title="{{ __('common.exams.actions.add_participant', ['full_name' => mb_strtoupper($contact['last_name'], 'UTF-8') . ' ' . $contact['first_name'], 'role' => mb_strtolower($role, 'UTF-8')]) }}"
+                                        class="search-result"
+                                        :class="{
+                                            'search-result--active': highlightedIndex === {{ $index }}
+                                        }"
+                                        :tabindex="highlightedIndex === {{ $index }} ? 0 : -1"
+                                        :aria-selected="highlightedIndex === {{ $index }}"
+                                        @mouseenter="highlightedIndex = {{ $index }}"
+                                    >
+                                        {{ mb_strtoupper($contact->last_name, 'UTF-8') }} {{ $contact->first_name }}
+                                        <x-icons.add-circle width="24" height="24" color="var(--color-feedback)"/>
+                                    </button>
+                                </li>
+                            @endforeach
+                        </ul>
+                    @endif
                 </div>
 
-                @if(strlen(trim($this->{$search_model})) >= 2 && $available_contacts->isNotEmpty())
-                    <ul
-                        class="participant-picker__search-results"
-                        id="{{ $id }}-results"
-                        role="listbox"
-                        x-ref="results"
+                @if(strlen(trim($this->{$search_model})) >= 2 && $available_contacts->isEmpty())
+                    <div
+                        class="participant-picker__search-empty"
                         x-show="open"
                     >
-                        @foreach($available_contacts as $index => $contact)
-                            <li role="option">
-                                <button
-                                    type="button"
-                                    wire:click="{{ $add_method }}('{{ $contact->id }}')"
-                                    aria-label="{{ __('common.exams.actions.add_participant', ['full_name' => mb_strtoupper($contact['last_name'], 'UTF-8') . ' participant-picker.blade.php' . $contact['first_name'], 'role' => mb_strtolower($role, 'UTF-8')]) }}"
-                                    title="{{ __('common.exams.actions.add_participant', ['full_name' => mb_strtoupper($contact['last_name'], 'UTF-8') . ' participant-picker.blade.php' . $contact['first_name'], 'role' => mb_strtolower($role, 'UTF-8')]) }}"
-                                    class="search-result"
-                                    :class="{
-                                        'search-result--active': highlightedIndex === {{ $index }}
-                                    }"
-                                    :tabindex="highlightedIndex === {{ $index }} ? 0 : -1"
-                                    :aria-selected="highlightedIndex === {{ $index }}"
-                                    @mouseenter="highlightedIndex = {{ $index }}"
-                                >
-                                    {{ mb_strtoupper($contact->last_name, 'UTF-8') }} {{ $contact->first_name }}
-                                    <x-icons.add-circle width="24" height="24" color="var(--color-feedback)"/>
-                                </button>
-                            </li>
-                        @endforeach
-                    </ul>
+                        <p class="participant-picker__search-empty-text">
+                            {{ __('common.exams.participants.empty_text') }}
+                        </p>
+                        <button
+                            type="button"
+                            class="btn btn--default"
+                            @click="
+                                $wire.openContactDrawer(
+                                    '{{ $participant_role }}',
+                                    @js($this->{$search_model})
+                                );
+                                $dispatch(
+                                    'open-contact-drawer',
+                                    { role: '{{ $participant_role }}' }
+                                );
+                            "
+                        >
+                            {{ __('common.exams.actions.create_contact') }}
+                        </button>
+                    </div>
+
+                    <div class="sr-only" aria-live="polite" aria-atomic="true">
+                        {{ $available_contacts->count() }} {{ __('common.exams.aria_results') }}
+                    </div>
                 @endif
             </div>
-
-            @if(strlen(trim($this->{$search_model})) >= 2 && $available_contacts->isEmpty())
-                <div
-                    class="participant-picker__search-empty"
-                    x-show="open"
-                >
-                    <p class="participant-picker__search-empty-text">
-                        {{ __('common.exams.participants.empty_text') }}
-                    </p>
-                    <button
-                        type="button"
-                        class="btn btn--default"
-                        @click="
-                            $wire.openContactDrawer(
-                                '{{ $participant_role }}',
-                                @js($this->{$search_model})
-                            );
-                            $dispatch(
-                                'open-contact-drawer',
-                                { role: '{{ $participant_role }}' }
-                            );
-                        "
-                    >
-                        {{ __('common.exams.actions.create_contact') }}
-                    </button>
-                </div>
-
-                <div class="sr-only" aria-live="polite" aria-atomic="true">
-                    {{ $available_contacts->count() }} {{ __('common.exams.aria_results') }}
-                </div>
-            @endif
-        </div>
+        @endif
     </div>
 
     @if(!empty($selected_contacts))
@@ -191,15 +196,18 @@
                         {{-- TODO: bouton pour ouvrir un drawer pour mettre un commentaire éventuel de l’évaluateur pour l’examen --}}
                         <span>{{ $contact['full_name'] }}</span>
                     @endif
-                    <button
-                        type="button"
-                        wire:click="{{ $remove_method }}('{{ $contact['id'] }}')"
-                        aria-label="{{ __('common.exams.actions.remove_contact', ['full_name' => $contact['full_name'], 'role' => $role]) }}"
-                        title="{{ __('common.exams.actions.remove_contact', ['full_name' => $contact['full_name'], 'role' => $role]) }}"
-                        class="cursor-pointer w-fit"
-                    >
-                        <x-icons.close width="20" height="20" color="var(--color-error)"/>
-                    </button>
+
+                    @if($can_remove || ($can_remove_new && empty($contact['participation_id'])))
+                        <button
+                            type="button"
+                            wire:click="{{ $remove_method }}('{{ $contact['id'] }}')"
+                            aria-label="{{ __('common.exams.actions.remove_contact', ['full_name' => $contact['full_name'], 'role' => $role]) }}"
+                            title="{{ __('common.exams.actions.remove_contact', ['full_name' => $contact['full_name'], 'role' => $role]) }}"
+                            class="cursor-pointer w-fit"
+                        >
+                            <x-icons.close width="20" height="20" color="var(--color-error)"/>
+                        </button>
+                    @endif
                 </li>
             @endforeach
         </ul>

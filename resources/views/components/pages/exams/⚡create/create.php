@@ -1,5 +1,6 @@
 <?php
 
+use App\Livewire\Concerns\AuthorizesExamChanges;
 use App\Livewire\Concerns\HasAssignments;
 use App\Livewire\Concerns\HasParticipants;
 use App\Livewire\Concerns\HasRequirements;
@@ -14,7 +15,11 @@ use Livewire\Component;
 new #[Title('common.exams.page_titles.create')]
 class extends Component {
 
-    use AuthorizesRequests, HasParticipants, HasAssignments, HasRequirements;
+    use AuthorizesRequests,
+        AuthorizesExamChanges,
+        HasParticipants,
+        HasAssignments,
+        HasRequirements;
 
     public ExamForm $form;
     public ContactForm $contactForm;
@@ -73,7 +78,7 @@ class extends Component {
         $project = $this->projectForm->store();
         $this->addProject($project->id);
         $this->dispatch(
-            'success',
+            'success-message',
             message: __('common.modal_messages.project_created')
         );
         $this->dispatch('close-drawer');
