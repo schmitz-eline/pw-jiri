@@ -84,8 +84,6 @@ return [
             'assignment' => '{0} Projet à évaluer|{1} Projet à évaluer|[2,*] Projets à évaluer',
             'empty_text' => 'Aucun projet ne correspond à votre recherche.',
             'coeff' => [
-                'coeff' => 'Coefficient',
-                'coeff_of' => 'Coefficient de :assignment_name',
                 'increase' => 'Augmenter le coefficient',
                 'decrease' => 'Diminuer le coefficient',
                 'explain' => 'Par défaut, chaque projet a un coefficient de 1. Vous pouvez entrer des valeurs jusqu’à 10 pour leur donner plus d’importance.',
@@ -111,11 +109,15 @@ return [
         ],
         'aria_results' => 'résultat(s)',
 
-        'transitions' => [
+        'lifecycle' => [
             'invalid_status' => 'Cette action n’est plus disponible pour le statut actuel de l’épreuve.',
             'readiness' => [
                 'no_students' => 'Ajoutez au moins un étudiant avant de poursuivre.',
                 'no_assignments' => 'Ajoutez au moins un projet avant de poursuivre.',
+            ],
+            'ongoing' => [
+                'cannot_remove_participant' => 'Impossible de retirer un participant pendant une épreuve en cours.',
+                'cannot_change_role' => 'Impossible de modifier le rôle d’un participant pendant une épreuve en cours.',
             ],
         ],
     ],
@@ -333,6 +335,9 @@ return [
             'resource_file' => 'Fichier',
 
             'search_contact' => 'Rechercher un contact',
+
+            'coefficient' => 'Coefficient',
+            'coeff_of' => 'Coefficient de :assignment_name',
         ],
 
         'placeholders' => [

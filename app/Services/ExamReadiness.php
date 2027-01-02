@@ -11,11 +11,11 @@ class ExamReadiness
         $issues = [];
 
         if (!$exam->students()->exists()) {
-            $issues['students'] = __('common.exams.transitions.readiness.no_students');
+            $issues['students'] = __('common.exams.lifecycle.readiness.no_students');
         }
 
         if (!$exam->assignments()->exists()) {
-            $issues['assignments'] = __('common.exams.transitions.readiness.no_assignments');
+            $issues['assignments'] = __('common.exams.lifecycle.readiness.no_assignments');
         }
 
         return $issues;

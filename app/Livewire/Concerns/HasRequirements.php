@@ -4,10 +4,15 @@ namespace App\Livewire\Concerns;
 
 use Illuminate\Support\Str;
 
+/**
+ * @method void authorizeExamChange(string $ability)
+ */
 trait HasRequirements
 {
     public function addRequirement(int $assignment_index): void
     {
+        $this->authorizeExamChange('update');
+
         if (!isset($this->form->assignments[$assignment_index])) {
             return;
         }
@@ -22,6 +27,8 @@ trait HasRequirements
 
     public function removeRequirement(int $assignmentIndex, int $requirementIndex): void
     {
+        $this->authorizeExamChange('update');
+
         if (!isset($this->form->assignments[$assignmentIndex])) {
             return;
         }

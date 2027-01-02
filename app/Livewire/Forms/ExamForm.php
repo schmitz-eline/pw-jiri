@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Forms;
 
+use App\Enums\ExamStatus;
 use App\Models\Assignment;
 use App\Models\Contact;
 use App\Models\Exam;
@@ -9,6 +10,7 @@ use App\Models\Participation;
 use App\Models\Requirement;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
@@ -76,7 +78,8 @@ class ExamForm extends Form
             ->map(fn(Contact $contact) => [
                 'id' => $contact->id,
                 'full_name' => mb_strtoupper($contact->last_name, 'UTF-8') . ' ' . $contact->first_name,
-                'email' => $contact->email
+                'email' => $contact->email,
+                'participation_id' => $contact->pivot->id
             ])->toArray();
 
         $this->assignments = $exam->assignments
@@ -248,12 +251,42 @@ class ExamForm extends Form
         }
     }
 
+    private function validateOwnership(bool $include_assignments = true): void
+    {
+        $rules = [
+            'students.*.id' => [
+                'required',
+                'distinct',
+                Rule::exists('contacts', 'id')
+                    ->where('user_id', auth()->id())
+            ],
+            'evaluators.*.id' => [
+                'required',
+                'distinct',
+                Rule::exists('contacts', 'id')
+                    ->where('user_id', auth()->id())
+            ]
+        ];
+
+        if ($include_assignments) {
+            $rules['assignments.*.id'] = [
+                'required',
+                'distinct',
+                Rule::exists('projects', 'id')
+                    ->where('user_id', auth()->id())
+            ];
+        }
+
+        $this->validate($rules);
+    }
+
     /**
      * @throws Throwable
      */
     public function store(): Exam
     {
         $this->validate();
+        $this->validateOwnership();
         $this->validateParticipantsRoles();
         $this->validateRequirementsNames();
 
@@ -281,10 +314,27 @@ class ExamForm extends Form
     public function update(): void
     {
         $this->validate();
+        $this->validateOwnership();
         $this->validateParticipantsRoles();
         $this->validateRequirementsNames();
 
         DB::transaction(function () {
+            $exam = Exam::query()
+                ->whereKey($this->exam->getKey())
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if (!in_array($exam->status, [
+                ExamStatus::Draft,
+                ExamStatus::Upcoming
+            ], true)) {
+                throw ValidationException::withMessages([
+                    'lifecycle' => __('common.exams.lifecycle.invalid_status')
+                ]);
+            }
+
+            $this->exam = $exam;
+
             $this->exam->update(
                 [
                     'name' => $this->exam_name,
@@ -297,6 +347,76 @@ class ExamForm extends Form
             $this->syncParticipations($this->exam);
             $this->syncAssignments($this->exam);
             $this->syncImplementations($this->exam);
+        });
+    }
+
+    /**
+     * @throws Throwable
+     */
+    public function updateParticipants(): void
+    {
+        $contact_rule = Rule::exists('contacts', 'id')
+            ->where('user_id', auth()->id());
+
+        $this->validate([
+            'students' => ['array'],
+            'evaluators' => ['array']
+        ]);
+
+        $this->validateOwnership(false);
+        $this->validateParticipantsRoles();
+
+        DB::transaction(function () {
+            $exam = Exam::query()
+                ->whereKey($this->exam->getKey())
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($exam->status !== ExamStatus::Ongoing) {
+                throw ValidationException::withMessages([
+                    'lifecycle' => __('common.exams.lifecycle.invalid_status')
+                ]);
+            }
+
+            $existing = $exam->participations()->get()->keyBy('contact_id');
+
+            $participants = collect($this->students)
+                ->mapWithKeys(fn($student) => [
+                    $student['id'] => Participation::ROLE_STUDENT
+                ])
+                ->merge(
+                    collect($this->evaluators)
+                        ->mapWithKeys(fn($evaluator) => [
+                            $evaluator['id'] => Participation::ROLE_EVALUATOR
+                        ])
+                );
+
+            foreach ($existing as $contact_id => $participation) {
+                if (!isset($participants[$contact_id])) {
+                    throw ValidationException::withMessages([
+                        'form.students' => __('common.exams.lifecycle.ongoing.cannot_remove_participant')
+                    ]);
+                }
+
+                if ($participants[$contact_id] !== $participation->role) {
+                    throw ValidationException::withMessages([
+                        'form.students' => __('common.exams.lifecycle.ongoing.cannot_change_role')
+                    ]);
+                }
+            }
+
+            foreach ($participants as $contact_id => $role) {
+                if ($existing->has($contact_id)) {
+                    continue;
+                }
+
+                $exam->participations()->create([
+                    'contact_id' => $contact_id,
+                    'role' => $role
+                ]);
+            }
+
+            $this->syncImplementations($exam);
         });
     }
 

@@ -54,7 +54,7 @@
         <x-form.submit-btn class="btn--default self-end mt-auto">
             {{ __('common.actions.save') }}
         </x-form.submit-btn>
-    @elseif($action === 'edit')
+    @else
         <div class="flex gap-5 items-center self-end w-fit mt-auto">
             <x-form.submit-btn class="btn--default border-2 border-ash-brown">
                 {{ __('common.actions.save_changes') }}

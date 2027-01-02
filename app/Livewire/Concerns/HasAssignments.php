@@ -7,6 +7,9 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
 
+/**
+ * @method void authorizeExamChange(string $ability)
+ */
 trait HasAssignments
 {
     public string $assignments_search = '';
@@ -35,7 +38,9 @@ trait HasAssignments
 
     public function addProject(string $project_id): void
     {
-        $project = Project::findOrFail($project_id);
+        $this->authorizeExamChange('update');
+
+        $project = auth()->user()->projects()->findOrFail($project_id);
 
         if (collect($this->form->assignments)->contains('id', $project->id)) {
             return;

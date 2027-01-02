@@ -84,8 +84,6 @@ return [
             'assignment' => '{0} Assignment|{1} Assignment|[2,*] Assignments',
             'empty_text' => 'No projects found based on your search.',
             'coeff' => [
-                'coeff' => 'Coefficient',
-                'coeff_of' => 'Coefficient of :assignment_name',
                 'increase' => 'Increase coefficient',
                 'decrease' => 'Decrease coefficient',
                 'explain' => 'By default, each assignment has a coefficient of 1. You can enter values up to 10 to give them higher importance.',
@@ -111,11 +109,15 @@ return [
         ],
         'aria_results' => 'result(s)',
 
-        'transitions' => [
+        'lifecycle' => [
             'invalid_status' => 'This action is no longer available for the current status of the exam.',
             'readiness' => [
                 'no_students' => 'Add at least one student before proceeding.',
                 'no_assignments' => 'Add at least one assignment before proceeding.',
+            ],
+            'ongoing' => [
+                'cannot_remove_participant' => 'Participants cannot be removed while an exam is ongoing.',
+                'cannot_change_role' => 'Participant roles cannot be changed while an exam is ongoing.',
             ],
         ],
     ],
@@ -333,6 +335,9 @@ return [
             'resource_file' => 'File',
 
             'search_contact' => 'Search for a contact',
+
+            'coefficient' => 'Coefficient',
+            'coeff_of' => 'Coefficient of :assignment_name',
         ],
 
         'placeholders' => [

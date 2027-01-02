@@ -1,7 +1,8 @@
 @props([
     'idx',
     'assignment',
-    'percentage' => 0
+    'percentage' => 0,
+    'can_edit' => true
 ])
 
 @php
@@ -48,25 +49,30 @@
             </div>
         </button>
 
-        <div class="flex items-center gap-3 mr-10 text-shadow-grey text-xl font-semibold">
-            <span>{{ __('common.exams.assignments.coeff.coeff') }} *</span>
-            <x-crud.coeff-input
-                id="assignment-{{ $assignment['id'] }}-coefficient"
-                :label="__('common.exams.assignments.coeff.coeff_of', ['assignment_name' => $assignment['name']])"
-                model="form.assignments.{{ $idx }}.coefficient"
-            />
-            <span class="text-ash-brown">{{ number_format($percentage) }} %</span>
-        </div>
-
-        <button
-            type="button"
-            wire:click="removeProject('{{ $assignment['id'] }}')"
-            aria-label="{{ __('common.exams.actions.remove_project', ['name' => $assignment['name']]) }}"
-            title="{{ __('common.exams.actions.remove_project', ['name' => $assignment['name']]) }}"
-            class="cursor-pointer"
-        >
-            <x-icons.close width="24" height="24" color="var(--color-error)"/>
-        </button>
+        @if($can_edit)
+            <div class="flex items-center gap-3 mr-10 text-shadow-grey text-xl font-semibold">
+                <span>{{ __('common.form.labels.coefficient') }} *</span>
+                <x-crud.coeff-input
+                    id="assignment-{{ $assignment['id'] }}-coefficient"
+                    :label="__('common.form.labels.coeff_of', ['assignment_name' => $assignment['name']])"
+                    model="form.assignments.{{ $idx }}.coefficient"
+                />
+                <span class="text-ash-brown">{{ number_format($percentage) }} %</span>
+            </div>
+            <button
+                type="button"
+                wire:click="removeProject('{{ $assignment['id'] }}')"
+                aria-label="{{ __('common.exams.actions.remove_project', ['name' => $assignment['name']]) }}"
+                title="{{ __('common.exams.actions.remove_project', ['name' => $assignment['name']]) }}"
+                class="cursor-pointer"
+            >
+                <x-icons.close width="24" height="24" color="var(--color-error)"/>
+            </button>
+        @else
+            <p class="text-shadow-grey text-xl font-semibold shrink-0">
+                {{ __('common.form.labels.coefficient') }} {{ $assignment['coefficient'] }} <span class="text-ash-brown">({{ number_format($percentage) }} %)</span>
+            </p>
+        @endif
     </div>
 
     <section
@@ -81,13 +87,15 @@
                 {{ __('common.exams.requirements.requirements') }} ({{ count($assignment['requirements'] ?? []) }})
             </h4>
 
-            <x-ui.add-btn wire:click="addRequirement({{ $idx }})">
-                {{ __('common.exams.actions.add_requirement') }}
-            </x-ui.add-btn>
+            @if($can_edit)
+                <x-ui.add-btn wire:click="addRequirement({{ $idx }})">
+                    {{ __('common.exams.actions.add_requirement') }}
+                </x-ui.add-btn>
+            @endif
         </div>
 
         @if(!empty($assignment['requirements']))
-            <ol class="flex flex-col gap-5">
+            <ol @if($can_edit) class="flex flex-col gap-5" @else class="grid grid-cols-2 gap-5" @endif>
                 @foreach($assignment['requirements'] as $requirement_index => $requirement)
                     <li wire:key="requirement-{{ $assignment['id'] }}-{{ $requirement['id'] }}">
                         <x-crud.exam.requirement-card
@@ -95,6 +103,7 @@
                             :requirement_index="$requirement_index"
                             :requirement="$requirement"
                             :requirements_count="count($assignment['requirements'])"
+                            :can_edit="$can_edit"
                         />
                     </li>
                 @endforeach
